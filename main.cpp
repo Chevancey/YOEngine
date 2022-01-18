@@ -134,10 +134,11 @@ int main()
 
 	//Lamp lamp;
 	DirLight dirLight(shader, true, true, true);
-	PointLight pointLight(shader, true, true, true);
+	PointLight pointLight(shader, true, false, true);
 	ShadowMap shadowMap;
 	ShadowCubeMap shadowCubeMap;
 	SetScene sceneOne;
+
 	char tmpd[] = "res/models/floor/woodsurface.obj";
 	Model floorModel (tmpd);
 
@@ -267,13 +268,13 @@ int main()
 		}
 
 		// Draw to depth shader _____________________________________________________________________________
-		
 		//seting up necessary passes to the shadow shaderand them then drawing the scene to the shadow shader
 		
 		shadowMap.ShadowRender(lightPos, shadow);
 		sceneOne.DisplayScene(shadow);
-		
+
 		//-------------------------------------------------------------------------------------------------------
+
 		shadowCubeMap.ShadowRender(pointLightPositions, shadowCube);
 		sceneOne.DisplayScene(shadowCube);
 		
@@ -302,7 +303,7 @@ int main()
 		{
 
 			dirLight.state(true);
-			dirLight.changePosition(lightPos);
+			dirLight.setPosition(lightPos);
 			dirLight.lamp();
 			dirLight.draw();
 			shadowMap.ModelShadowRender(lightPos, shader);

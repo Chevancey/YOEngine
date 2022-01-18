@@ -2,9 +2,9 @@
 #include <glm/gtx/string_cast.hpp>
 
 DirLight::DirLight(Shader &shader_, bool shadowsOn_, bool ifOn_, bool lampOn_, glm::vec3 position_, glm::vec3 diffuse_, glm::vec3 specular_, 
-				   glm::vec3 ambient_) : shader(shader_) //shadowsOn(shadowsOn_) //, shadowsOn(shadowsOn_), position(position)
+				   glm::vec3 ambient_) //shadowsOn(shadowsOn_) //, shadowsOn(shadowsOn_), position(position)
 {
-	shader = shader_;
+	shader = new Shader("model.vs", "model.frag");
 	//lampObj = new Lamp;
 
 	char tmpa[] = "res/models/lamp/uploads_files_2558223_Lightbulb.obj";
@@ -12,15 +12,15 @@ DirLight::DirLight(Shader &shader_, bool shadowsOn_, bool ifOn_, bool lampOn_, g
 
 	this->ifOn = ifOn_;
 
-	if (shadowsOn_) 
-	{
-		this->shadowsOn = 1.0f;
-		shadow = new Shader("shadow.vs", "shadow.frag");
-	}
-	else 
-	{
-		this->shadowsOn = 0.0f;
-	}
+	//if (shadowsOn_) 
+	//{
+	//	this->shadowsOn = 1.0f;
+	//	shadow = new Shader("shadow.vs", "shadow.frag");
+	//}
+	//else 
+	//{
+	//	this->shadowsOn = 0.0f;
+	//}
 
 	this->lampOn = lampOn_;
 
@@ -33,29 +33,29 @@ DirLight::DirLight(Shader &shader_, bool shadowsOn_, bool ifOn_, bool lampOn_, g
 
 
 
-void DirLight::dirLight(Shader& shader_, bool shadowsOn_, bool ifOn_, bool lampOn_, glm::vec3 position_, 
-				   glm::vec3 diffuse_, glm::vec3 specular_, glm::vec3 ambient_) 
-{
-	if (ifOn)
-	{
-		glUniform3f(glGetUniformLocation(shader.Program, "dirLight.position"), position.x, position.y, position.z);
-		glUniform3f(glGetUniformLocation(shader.Program, "dirLight.ambient"), ambient.x, ambient.y, ambient.z);
-		glUniform3f(glGetUniformLocation(shader.Program, "dirLight.diffuse"), diffuse.x, diffuse.y, diffuse.z);
-		glUniform3f(glGetUniformLocation(shader.Program, "dirLight.specular"), diffuse.x, diffuse.y, diffuse.z);
-
-
-		glUniform1i(glGetUniformLocation(shader.Program, "dirLight.shadows"), 1);
-	}
-	else
-	{
-		glUniform3f(glGetUniformLocation(shader.Program, "dirLight.position"), position.x, position.y, position.z);
-		glUniform3f(glGetUniformLocation(shader.Program, "dirLight.ambient"), 0.1f, 0.1f, 0.1f);
-		glUniform3f(glGetUniformLocation(shader.Program, "dirLight.diffuse"), 0.0f, 0.0f, 0.0f);
-		glUniform3f(glGetUniformLocation(shader.Program, "dirLight.specular"), 0.0f, 0.0f, 0.0f);
-
-		glUniform1i(glGetUniformLocation(shader.Program, "dirLight.shadows"), 0);
-	}
-}
+//void DirLight::dirLight(Shader& shader_, bool shadowsOn_, bool ifOn_, bool lampOn_, glm::vec3 position_, 
+//				   glm::vec3 diffuse_, glm::vec3 specular_, glm::vec3 ambient_) 
+//{
+//	if (ifOn)
+//	{
+//		glUniform3f(glGetUniformLocation(shader.Program, "dirLight.position"), position.x, position.y, position.z);
+//		glUniform3f(glGetUniformLocation(shader.Program, "dirLight.ambient"), ambient.x, ambient.y, ambient.z);
+//		glUniform3f(glGetUniformLocation(shader.Program, "dirLight.diffuse"), diffuse.x, diffuse.y, diffuse.z);
+//		glUniform3f(glGetUniformLocation(shader.Program, "dirLight.specular"), diffuse.x, diffuse.y, diffuse.z);
+//
+//
+//		glUniform1i(glGetUniformLocation(shader.Program, "dirLight.shadows"), 1);
+//	}
+//	else
+//	{
+//		glUniform3f(glGetUniformLocation(shader.Program, "dirLight.position"), position.x, position.y, position.z);
+//		glUniform3f(glGetUniformLocation(shader.Program, "dirLight.ambient"), 0.1f, 0.1f, 0.1f);
+//		glUniform3f(glGetUniformLocation(shader.Program, "dirLight.diffuse"), 0.0f, 0.0f, 0.0f);
+//		glUniform3f(glGetUniformLocation(shader.Program, "dirLight.specular"), 0.0f, 0.0f, 0.0f);
+//
+//		glUniform1i(glGetUniformLocation(shader.Program, "dirLight.shadows"), 0);
+//	}
+//}
 
 void DirLight::config() 
 {
@@ -65,22 +65,22 @@ void DirLight::draw()
 {
 	if (ifOn)
 	{
-		glUniform3f(glGetUniformLocation(shader.Program, "dirLight.position"), position.x, position.y, position.z);
-		glUniform3f(glGetUniformLocation(shader.Program, "dirLight.ambient"), ambient.x, ambient.y, ambient.z);
-		glUniform3f(glGetUniformLocation(shader.Program, "dirLight.diffuse"), diffuse.x, diffuse.y, diffuse.z);
-		glUniform3f(glGetUniformLocation(shader.Program, "dirLight.specular"), diffuse.x, diffuse.y, diffuse.z);
+		glUniform3f(glGetUniformLocation((*shader).Program, "dirLight.position"), position.x, position.y, position.z);
+		glUniform3f(glGetUniformLocation((*shader).Program, "dirLight.ambient"), ambient.x, ambient.y, ambient.z);
+		glUniform3f(glGetUniformLocation((*shader).Program, "dirLight.diffuse"), diffuse.x, diffuse.y, diffuse.z);
+		glUniform3f(glGetUniformLocation((*shader).Program, "dirLight.specular"), diffuse.x, diffuse.y, diffuse.z);
 		
 
-		glUniform1i(glGetUniformLocation(shader.Program, "dirLight.shadows"), 1);
+		glUniform1i(glGetUniformLocation((*shader).Program, "dirLight.shadows"), 1);
 	}
 	else
 	{
-		glUniform3f(glGetUniformLocation(shader.Program, "dirLight.position"), position.x, position.y, position.z);
-		glUniform3f(glGetUniformLocation(shader.Program, "dirLight.ambient"), 0.1f, 0.1f, 0.1f);
-		glUniform3f(glGetUniformLocation(shader.Program, "dirLight.diffuse"), 0.0f, 0.0f, 0.0f);
-		glUniform3f(glGetUniformLocation(shader.Program, "dirLight.specular"), 0.0f, 0.0f, 0.0f);
+		glUniform3f(glGetUniformLocation((*shader).Program, "dirLight.position"), position.x, position.y, position.z);
+		glUniform3f(glGetUniformLocation((*shader).Program, "dirLight.ambient"), 0.1f, 0.1f, 0.1f);
+		glUniform3f(glGetUniformLocation((*shader).Program, "dirLight.diffuse"), 0.0f, 0.0f, 0.0f);
+		glUniform3f(glGetUniformLocation((*shader).Program, "dirLight.specular"), 0.0f, 0.0f, 0.0f);
 
-		glUniform1i(glGetUniformLocation(shader.Program, "dirLight.shadows"), 0);
+		glUniform1i(glGetUniformLocation((*shader).Program, "dirLight.shadows"), 0);
 	}
 }
 
@@ -96,10 +96,10 @@ void DirLight::state(bool ifOn_)
 	this->ifOn = ifOn_;
 }
 
-void DirLight::changePosition(glm::vec3 position_)
-{
-	this->position = position_;
-}
+//void DirLight::changePosition(glm::vec3 position_)
+//{
+//	this->position = position_;
+//}
 
 void DirLight::print() 
 {

@@ -107,7 +107,7 @@ glm::vec3 Camera::GetFront() {
 
 void Camera::UpdateCameraVectors()
 {
-		// calculations for movement of the camera
+	// calculations for movement of the camera
 	glm::vec3 front;
 	front.x = cos(glm::radians(this->yaw)) * cos(glm::radians(this->pitch));
 	front.y = sin(glm::radians(this->pitch));

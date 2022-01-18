@@ -185,7 +185,7 @@ vec3 CalcDirLight(DirLight light, vec3 normal, vec3 viewDir)
     // results
     vec3 ambient = light.ambient * vec3(texture(texture_diffuse, TexCoords));
     vec3 diffuse = light.diffuse * diff * vec3(texture(texture_diffuse, TexCoords));
-    vec3 specular = light.specular * spec * vec3(texture(texture_specular, TexCoords) );
+    vec3 specular = light.specular * spec * vec3(texture(texture_specular, TexCoords));
 
 	//float shadow = CalcDirShadow(dotLightNormal);
 	//return (shadow * (diffuse + specular) + ambient);
@@ -216,8 +216,9 @@ vec3 CalcPointLight(PointLight light, vec3 normal, vec3 fragPos, vec3 viewDir)
     float spec = pow(max(dot(viewDir, reflectDir), 0.0), material.shininess);
     
     // Attenuation
-    float distance = length(light.position - fragPos);
-    float attenuation = 1.0f / (light.constant + light.linear * distance + light.quadratic * (distance * distance));
+	
+    float distance = ((1.0f) * (length(light.position - fragPos)));
+    float attenuation = 1.0f / (light.constant + light.linear * distance + light.quadratic * (distance * distance);
     
     // Combine
     vec3 ambient = light.ambient * vec3(texture(texture_diffuse, TexCoords));

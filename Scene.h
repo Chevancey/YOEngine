@@ -2,7 +2,7 @@
 
 #include <memory>
 
-#include "Model.h"
+#include "GameObject.h"
 #include "Shader.h"
 #include "Camera.h"
 
@@ -20,7 +20,13 @@ private:
 
 	//std::shared_ptr<Model> model;
 	//std::shared_ptr<Model> crateModel;
-	std::shared_ptr<Model> model;
+	std::shared_ptr<GameObject> model;
+
+	//std::shared_ptr<GameObject> crateModel;
+	//std::shared_ptr<GameObject> barnModel;
+	//std::shared_ptr<GameObject> chickenModel;
+	//std::shared_ptr<GameObject> floorModel;
+	//std::shared_ptr<GameObject> fenceModel;
 
 	std::shared_ptr<Model> crateModel;
 	std::shared_ptr<Model> barnModel;

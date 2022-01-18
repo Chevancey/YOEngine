@@ -12,8 +12,8 @@ class PointLight
 public:
 	
 	PointLight(Shader &shader_, bool ifOn_ = true, bool shadowsOn_ = true, bool lampOn_ = true, glm::vec3 position_ = glm::vec3(0.0f, 1.0f, 0.0f), 
-		glm::vec3 diffuse_ = glm::vec3(0.7f, 0.7f, 0.7f), glm::vec3 specular_ = glm::vec3(0.0f, 0.0f, 0.0f), 
-		glm::vec3 ambient_ = glm::vec3(0.25f, 0.25f, 0.25f), GLfloat constant_ = 1.0f, GLfloat linear_ = 0.09f, GLfloat quadratic_ = 0.032f);
+		glm::vec3 diffuse_ = glm::vec3(0.7f, 0.7f, 0.7f), glm::vec3 specular_ = glm::vec3(0.0f, 0.0f, 0.0f), glm::vec3 ambient_ = glm::vec3(0.0f, 0.0f, 0.0f), 
+		GLfloat constant_ = 1.0f, GLfloat linear_ = 0.09f, GLfloat quadratic_ = 0.032f);
 
 	void lamp();
 

@@ -44,8 +44,9 @@ void ShadowCubeMap::ShadowConfig()
 void ShadowCubeMap::ShadowRender(glm::vec3 lightPos, Shader &shaderProgram)
 {
 	// here is where we calculate the shadow transforms with perspectieve
+
 	float near_plane = 1.0f;
-	float far_plane = 25.0f;
+	float far_plane = 100.0f;
 	glm::mat4 shadowProj = glm::perspective(glm::radians(90.0f), (float)SHADOW_WIDTH / (float)SHADOW_HEIGHT, near_plane, far_plane);
 
 	std::vector<glm::mat4> shadowTransforms;
@@ -79,7 +80,7 @@ void ShadowCubeMap::ModelShadowRender(glm::vec3 lightPos, Shader &shaderProgram)
 {
 	shaderProgram.Use();
 	// this time the far plane and light position is sent to the Model shader
-	float far_plane = 25.0f;
+	float far_plane = 100.0f;
 	shaderProgram.setFloat("far_plane", far_plane);
 	shaderProgram.setVec3("lightPos", lightPos);
 	// and we set the texture to the 3 position after the specular, diffuse and shadow 2d samplers
