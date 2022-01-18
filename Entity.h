@@ -24,7 +24,9 @@ public:
 	void setScale(glm::vec3 scale_);
 
 protected:
-	Shader* shader;
+	std::shared_ptr<Shader> shader = std::make_shared<Shader>("model.vs", "model.frag");
+	
+	//Shader *shader;
 
 	glm::vec3 position;
 	glm::vec3 rotation;

@@ -1,14 +1,17 @@
 #include "DirLight.h"
 #include <glm/gtx/string_cast.hpp>
 
-DirLight::DirLight(Shader &shader_, bool shadowsOn_, bool ifOn_, bool lampOn_, glm::vec3 position_, glm::vec3 diffuse_, glm::vec3 specular_, 
-				   glm::vec3 ambient_) //shadowsOn(shadowsOn_) //, shadowsOn(shadowsOn_), position(position)
+DirLight::DirLight( bool shadowsOn_, bool ifOn_, bool lampOn_, glm::vec3 position_, glm::vec3 diffuse_, glm::vec3 specular_, 
+				   glm::vec3 ambient_) : shadowsOn(shadowsOn_) //, shadowsOn(shadowsOn_), position(position)
 {
-	shader = new Shader("model.vs", "model.frag");
+	//shader = new Shader("model.vs", "model.frag");
+	
+	//dirShader = shader;
+
 	//lampObj = new Lamp;
 
 	char tmpa[] = "res/models/lamp/uploads_files_2558223_Lightbulb.obj";
-	lampModel = new Model(tmpa);
+	lampModel = new GameObject(tmpa);
 
 	this->ifOn = ifOn_;
 

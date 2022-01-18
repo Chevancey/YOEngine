@@ -133,8 +133,9 @@ int main()
 	Shader shadowCube("shadowCube.vs", "shadowCube.frag", "shadowCube.geom");
 
 	//Lamp lamp;
-	DirLight dirLight(shader, true, true, true);
-	PointLight pointLight(shader, true, false, true);
+	DirLight dirLight(true, true, true);
+	PointLight pointLight(true, true, true);
+	PointLight pointLight2(true, true, true);
 	ShadowMap shadowMap;
 	ShadowCubeMap shadowCubeMap;
 	SetScene sceneOne;
@@ -182,7 +183,7 @@ int main()
 	//std::chrono::steady_clock::time_point time2 = std::chrono::high_resolution_clock::now();
 	//std::chrono::milliseconds milliseconds = std::chrono::duration_cast<std::chrono::milliseconds>(time2 - time1);
 	//std::cout << "Time taken: " << milliseconds.count() << std::endl;
-
+	float a = 0.0f;
 	// Game loop
 	while (!glfwWindowShouldClose(window))
 	{
@@ -298,7 +299,8 @@ int main()
 		
 		//floorModel.renderObj(shader, glm::vec3(0.0f, 0.0f, 0.0f), glm::vec3(5.0f, 5.0f, 5.0f), glm::vec3(0.0f, 0.0f, 0.0f));
 		//Dir light
-
+		
+		a += .01f;
 		if (isSun) 
 		{
 
@@ -312,6 +314,9 @@ int main()
 			pointLight.state(false);
 			pointLight.draw();
 
+			pointLight2.state(false);
+			pointLight2.draw();
+
 			// draw lamp for direction light
 			//lamp.DrawLamp(lampShader, 30.0f * (lightPos), view, projection);
 		}
@@ -323,10 +328,20 @@ int main()
 			////dirLight.dirLight(shader, false, false);
 
 			pointLight.state(true);
-			pointLight.changePosition(pointLightPositions);
+			pointLight.setPosition(pointLightPositions);
+			pointLight.setScale(a);
 			pointLight.lamp();
 			pointLight.draw();
+
+			pointLight2.state(true);
+			pointLight2.setPosition(pointLightPositions + glm::vec3(10.0f, 0.0f, 0.0f));
+			//pointLight2.setScale();
+			pointLight2.lamp();
+			pointLight2.draw();
+
+			//pointLight.showCount();
 			shadowCubeMap.ModelShadowRender(pointLightPositions, shader);
+			//sceneOne.barnModel->Draw
 			// draw lamp for position light
 			//lamp.DrawLamp(lampShader, pointLightPositions, view, projection);
 		}

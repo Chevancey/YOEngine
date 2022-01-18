@@ -1,13 +1,14 @@
 #pragma once
 #include "Shader.h"
 #include "Entity.h"
-#include "Model.h"
+//#include "Model.h"
 #include "ShadowMap.h"
+#include "GameObject.h"
 
 class DirLight : public Entity
 {
 public:
-	DirLight(Shader &shader_, bool shadowsOn_ = true, bool ifOn_ = true, bool lampOn_ = true, glm::vec3 position_ = glm::vec3(0.0f, 1.0f, 0.0f),
+	DirLight(bool shadowsOn_ = true, bool ifOn_ = true, bool lampOn_ = true, glm::vec3 position_ = glm::vec3(0.0f, 1.0f, 0.0f),
 			 glm::vec3 diffuse_ = glm::vec3(0.7f, 0.7f, 0.7f), glm::vec3 specular_ = glm::vec3(0.0f, 0.0f, 0.0f), 
 			 glm::vec3 ambient_ = glm::vec3(0.25f, 0.25f, 0.25f));
 
@@ -25,13 +26,13 @@ public:
 	void draw();
 	void config();
 
-private:	
+protected:	
 	//Shader shader;
 	//ShadowMap* shadowMap;
 	//Shader* shadow;
-	Model* lampModel;
+	GameObject* lampModel;
 	//Shader shader;
-
+	//std::shared_ptr<Shader> dirShader;
 	bool ifOn;
 	float shadowsOn;
 	bool lampOn;

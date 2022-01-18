@@ -1,7 +1,6 @@
 
 #version 330 core
 
-#define NUMBER_OF_POINT_LIGHTS 1
 
 
 uniform sampler2D texture_diffuse;
@@ -31,6 +30,8 @@ struct PointLight
     float linear;
     float quadratic;
     
+	float scale;
+
     vec3 ambient;
     vec3 diffuse;
     vec3 specular;
@@ -51,10 +52,14 @@ uniform vec3 lightPos;
 
 uniform float far_plane;
 
-uniform int numberPointLights;
+uniform int numberOfPointLights;
+
+//uniform int numberPointLights;
+
+const int MAX_NUMBER_OF_POINT_LIGHTS = 16;
 
 uniform DirLight dirLight;
-uniform PointLight pointLights[NUMBER_OF_POINT_LIGHTS];
+uniform PointLight pointLights[MAX_NUMBER_OF_POINT_LIGHTS];
 uniform Material material;
 
 // Function prototypes
@@ -89,7 +94,7 @@ void main()
     vec3 result = CalcDirLight(dirLight, norm, viewDir);
 
     // number of point and results
-    for (int i = 0; i < NUMBER_OF_POINT_LIGHTS; i++)
+    for (int i = 0; i < numberOfPointLights; i++)
     {
         result += CalcPointLight(pointLights[i], norm, FragPos, viewDir);
     }
@@ -216,9 +221,8 @@ vec3 CalcPointLight(PointLight light, vec3 normal, vec3 fragPos, vec3 viewDir)
     float spec = pow(max(dot(viewDir, reflectDir), 0.0), material.shininess);
     
     // Attenuation
-	
-    float distance = ((1.0f) * (length(light.position - fragPos)));
-    float attenuation = 1.0f / (light.constant + light.linear * distance + light.quadratic * (distance * distance);
+    float distance = (1.0f / light.scale) * (length(light.position - fragPos));
+    float attenuation = 1.0f / (light.constant + light.linear * distance + light.quadratic * (distance * distance));
     
     // Combine
     vec3 ambient = light.ambient * vec3(texture(texture_diffuse, TexCoords));

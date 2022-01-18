@@ -8,6 +8,7 @@ class ObjectCount
 public:
 
 	void static showCount();
+	int getCount();
 
 protected:
 	ObjectCount();

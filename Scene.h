@@ -16,6 +16,12 @@ public:
 	void DisplayScene(Shader &shader);
 
 	void renderObj(Shader& shaderProgram, Model& model, glm::vec3 pos, glm::vec3 scale, glm::vec3 angles);
+
+	std::shared_ptr<Model> crateModel;
+	std::shared_ptr<Model> barnModel;
+	std::shared_ptr<Model> chickenModel;
+	std::shared_ptr<Model> floorModel;
+	std::shared_ptr<Model> fenceModel;
 private:
 
 	//std::shared_ptr<Model> model;
@@ -28,11 +34,7 @@ private:
 	//std::shared_ptr<GameObject> floorModel;
 	//std::shared_ptr<GameObject> fenceModel;
 
-	std::shared_ptr<Model> crateModel;
-	std::shared_ptr<Model> barnModel;
-	std::shared_ptr<Model> chickenModel;
-	std::shared_ptr<Model> floorModel;
-	std::shared_ptr<Model> fenceModel;
+
 
 	//Model* crateModel;
 	//Model* barnModel;
