@@ -1,6 +1,6 @@
 #include "Scene.h"
 
-void SetScene::LoadScene()
+SetScene::SetScene()
 {
 	//char tmpa[] = "res/models/crate/box 01.obj";
 	//crateModel = std::make_shared<GameObject>(tmpa);
@@ -50,7 +50,7 @@ void SetScene::LoadScene()
 
 }
 
-SetScene::SetScene() {}
+//SetScene::SetScene() {}
 
 SetScene::~SetScene() 
 {
@@ -69,7 +69,14 @@ void SetScene::DisplayScene(Shader &shaderProgram)
 	// Here is where we render the objects in the scene.
 
 	renderObj(shaderProgram, (*floorModel), glm::vec3(0.0f, 0.0f, 0.0f), glm::vec3(5.0f, 5.0f, 5.0f), glm::vec3(0.0f, 0.0f, 0.0f));
+	
+	//floorModel->draw();
+	//floorModel->setPosition(glm::vec3(0.0f, 0.0f, 0.0f));
+	//floorModel->setScale(glm::vec3(5.0f, 5.0f, 5.0f));
 
+	//barnModel->draw();
+	//barnModel->setPosition(glm::vec3(20.0f, 0.0f, 0.0f));
+	//barnModel->setScale(glm::vec3(0.01f, 0.01f, 0.01f));
 
 	renderObj(shaderProgram, (*barnModel), glm::vec3(20.0f, 0.0f, 0.0f), glm::vec3(0.01f, 0.01f, 0.01f), glm::vec3(0.0f, 0.0f, 0.0f));
 

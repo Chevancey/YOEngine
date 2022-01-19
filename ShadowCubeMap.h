@@ -24,7 +24,7 @@ public:
 
 	void ShadowRender(glm::vec3 lightPos, Shader &shaderProgram);
 
-	void ModelShadowRender(glm::vec3 lightPos, Shader &shaderProgram);
+	void ModelShadowRender(glm::vec3 lightPos, Shader &shaderProgram, int index);
 	
 private:
 

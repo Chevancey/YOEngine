@@ -5,19 +5,6 @@ Model::Model(GLchar* path)
 	this->loadModel(path);
 }
 
-//void Model::renderObj(Shader& shaderProgram, glm::vec3 pos, glm::vec3 scale, glm::vec3 angles)
-//{
-//	glm::mat4 obj(1);
-//	obj = glm::translate(obj, pos);
-//	obj = glm::rotate(obj, angles.x, glm::vec3(1.0, 0.0, 0.0));
-//	obj = glm::rotate(obj, angles.y, glm::vec3(0.0, 1.0, 0.0));
-//	obj = glm::rotate(obj, angles.z, glm::vec3(0.0, 0.0, 1.0));
-//	obj = glm::scale(obj, scale);
-//
-//	glUniformMatrix4fv(glGetUniformLocation(shaderProgram.Program, "model"), 1, GL_FALSE, glm::value_ptr(obj));
-//	this->Draw(shaderProgram);
-//}
-
 void Model::Draw(Shader shader)
 {
 	for (GLuint i = 0; i < this->meshes.size(); i++)

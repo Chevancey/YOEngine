@@ -127,17 +127,22 @@ int main()
 	Shader lampShader("lamp.vs", "lamp.frag");
 	// Creating the model shader Programs
 	Shader shader("model.vs", "model.frag");
+	//extern Shader shader;
 	// Creating the shadow shader Programs
 	Shader shadow("shadow.vs", "shadow.frag");
 	//shadow program shadowCube shader program
 	Shader shadowCube("shadowCube.vs", "shadowCube.frag", "shadowCube.geom");
+	//Shader shadowCube2("shadowCube.vs", "shadowCube.frag", "shadowCube.geom");
 
 	//Lamp lamp;
-	DirLight dirLight(true, true, true);
-	PointLight pointLight(true, true, true);
-	PointLight pointLight2(true, true, true);
-	ShadowMap shadowMap;
-	ShadowCubeMap shadowCubeMap;
+	DirLight dirLight(true, true);
+	PointLight pointLight(true, true);
+	PointLight pointLight2(false, true);
+	PointLight pointLight3(false, true);
+	//shadows
+	//ShadowMap shadowMap;
+	//ShadowCubeMap shadowCubeMap;
+	//ShadowCubeMap shadowCubeMap2;
 	SetScene sceneOne;
 
 	char tmpd[] = "res/models/floor/woodsurface.obj";
@@ -148,12 +153,13 @@ int main()
 	//lamp.LampConfig();
 
 	//dir shadow frame buffer obj
-	shadowMap.ShadowConfig();
+	//shadowMap.ShadowConfig();
 	//point shadow frame buffer obj
-	shadowCubeMap.ShadowConfig();
+	//shadowCubeMap.ShadowConfig();
+	//shadowCubeMap2.ShadowConfig();
 
 	//load scene
-	sceneOne.LoadScene();
+	//sceneOne.LoadScene();
 
 	// projeciton matrix calculation
 	
@@ -178,7 +184,7 @@ int main()
 	bool fPressed = false;
 
 	glm::vec3 pointLightPositions = glm::vec3(22.0f, 3.25f, 17.0f);
-	dirLight.config();
+	//dirLight.config();
 	//boot up time (see more after start of main)
 	//std::chrono::steady_clock::time_point time2 = std::chrono::high_resolution_clock::now();
 	//std::chrono::milliseconds milliseconds = std::chrono::duration_cast<std::chrono::milliseconds>(time2 - time1);
@@ -271,13 +277,18 @@ int main()
 		// Draw to depth shader _____________________________________________________________________________
 		//seting up necessary passes to the shadow shaderand them then drawing the scene to the shadow shader
 		
-		shadowMap.ShadowRender(lightPos, shadow);
+
+		dirLight.ShadowRender(lightPos, shadow);
+		//shadowMap.ShadowRender(lightPos, shadow);
 		sceneOne.DisplayScene(shadow);
 
 		//-------------------------------------------------------------------------------------------------------
 
-		shadowCubeMap.ShadowRender(pointLightPositions, shadowCube);
+		pointLight.ShadowRender(pointLightPositions, shadowCube);
+		//pointLight2.ShadowRender(pointLightPositions + glm::vec3(20.0f, 0.0f, 0.0f), shadowCube);
+		//shadowCubeMap2.ShadowRender(pointLightPositions + glm::vec3(20.0f,0.0f,0.0f), shadowCube2);
 		sceneOne.DisplayScene(shadowCube);
+		//sceneOne.DisplayScene(shadowCube2);
 		
 		// Draw to normal shader ____________________________________________________________________________
 		
@@ -308,14 +319,18 @@ int main()
 			dirLight.setPosition(lightPos);
 			dirLight.lamp();
 			dirLight.draw();
-			shadowMap.ModelShadowRender(lightPos, shader);
-			//dirLight.dirLight(shader, true, true);
+			dirLight.ModelShadowRender(lightPos, shader);
+			//shadowMap.ModelShadowRender(lightPos, shader);
+
 
 			pointLight.state(false);
 			pointLight.draw();
 
 			pointLight2.state(false);
 			pointLight2.draw();
+
+			pointLight3.state(false);
+			pointLight3.draw();
 
 			// draw lamp for direction light
 			//lamp.DrawLamp(lampShader, 30.0f * (lightPos), view, projection);
@@ -334,13 +349,21 @@ int main()
 			pointLight.draw();
 
 			pointLight2.state(true);
-			pointLight2.setPosition(pointLightPositions + glm::vec3(10.0f, 0.0f, 0.0f));
-			//pointLight2.setScale();
+			pointLight2.setPosition(pointLightPositions + glm::vec3(-20.0f, 0.0f, 0.0f));
+			pointLight2.setScale(a);
 			pointLight2.lamp();
 			pointLight2.draw();
 
+			pointLight3.state(true);
+			pointLight3.setPosition(pointLightPositions + glm::vec3(20.0f, 0.0f, 0.0f));
+			pointLight3.setScale(a);
+			pointLight3.lamp();
+			pointLight3.draw();
+
 			//pointLight.showCount();
-			shadowCubeMap.ModelShadowRender(pointLightPositions, shader);
+			pointLight.ModelShadowRender(pointLightPositions, shader, 0);
+			//pointLight2.ModelShadowRender(pointLightPositions + glm::vec3(20.0f, 0.0f, 0.0f), shader, 0);
+			//shadowCubeMap2.ModelShadowRender(pointLightPositions + glm::vec3(20.0f, 0.0f, 0.0f), shader, 1);
 			//sceneOne.barnModel->Draw
 			// draw lamp for position light
 			//lamp.DrawLamp(lampShader, pointLightPositions, view, projection);

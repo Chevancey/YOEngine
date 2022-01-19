@@ -76,7 +76,7 @@ void ShadowCubeMap::ShadowRender(glm::vec3 lightPos, Shader &shaderProgram)
 	shaderProgram.setVec3("lightPos", lightPos);
 }
 
-void ShadowCubeMap::ModelShadowRender(glm::vec3 lightPos, Shader &shaderProgram) 
+void ShadowCubeMap::ModelShadowRender(glm::vec3 lightPos, Shader &shaderProgram, int index) 
 {
 	shaderProgram.Use();
 	// this time the far plane and light position is sent to the Model shader
@@ -84,8 +84,8 @@ void ShadowCubeMap::ModelShadowRender(glm::vec3 lightPos, Shader &shaderProgram)
 	shaderProgram.setFloat("far_plane", far_plane);
 	shaderProgram.setVec3("lightPos", lightPos);
 	// and we set the texture to the 3 position after the specular, diffuse and shadow 2d samplers
-	glUniform1i(glGetUniformLocation(shaderProgram.Program, "shadowCubeMap"), 3);
-	glActiveTexture(GL_TEXTURE0 + 3);
+	glUniform1i(glGetUniformLocation(shaderProgram.Program, "shadowCubeMap"), (3 + index));
+	glActiveTexture(GL_TEXTURE0 + (3 + index));
 	glBindTexture(GL_TEXTURE_CUBE_MAP, depthCubeMap);
 }
 

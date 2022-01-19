@@ -12,7 +12,8 @@ public:
 
 private:
 	Model* model;
-	Shader* shadow;
-	Shader* shadowCube;
+
+	//Shader* shadow;
+	//Shader* shadowCube;
 	//GLchar *path;
 };

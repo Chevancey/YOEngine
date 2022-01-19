@@ -19,7 +19,7 @@ class ShadowMap
 {
 public:
 
-	void ShadowConfig();
+	ShadowMap();
 
 	void ShadowRender(glm::vec3 lightPos, Shader &shaderProgram);
 

@@ -1,13 +1,14 @@
 #include "GameObject.h"
 
+extern Shader shader;
 
 GameObject::GameObject(GLchar *path_) {
 	//char path[] = {path_};
 	model = new Model(path_);
 
-	//shader = new Shader("model.vs", "model.frag");
-	shadow = new Shader("shadow.vs", "shadow.frag");
-	shadowCube = new Shader("shadowCube.vs", "shadowCube.frag", "shadowCube.geom");
+	shader = new Shader("model.vs", "model.frag");
+	//shadow = new Shader("shadow.vs", "shadow.frag");
+	//shadowCube = new Shader("shadowCube.vs", "shadowCube.frag", "shadowCube.geom");
 
 	this->rotation = glm::vec3(0.0, 0.0, 0.0);
 }

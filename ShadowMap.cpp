@@ -14,7 +14,7 @@
 #include "ShadowMap.h"
 
 
-void ShadowMap::ShadowConfig() 
+ShadowMap::ShadowMap()
 {
 	// generate frame buffer object for depthmap
 	glGenFramebuffers(1, &depthMapFBO);

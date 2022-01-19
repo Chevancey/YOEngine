@@ -170,6 +170,7 @@
     <ClCompile Include="Model.cpp" />
     <ClCompile Include="Scene.cpp" />
     <ClCompile Include="Shader.cpp" />
+    <ClCompile Include="ShaderTypes.cpp" />
     <ClCompile Include="ShadowCubeMap.cpp" />
     <ClCompile Include="ShadowMap.cpp" />
     <ClCompile Include="ObjectCount.cpp" />
@@ -191,6 +192,7 @@
     <ClInclude Include="lamp.frag" />
     <ClInclude Include="Mesh.h" />
     <ClInclude Include="Model.h" />
+    <ClInclude Include="ShaderTypes.h" />
     <ClInclude Include="ShadowCubeMap.h" />
     <ClInclude Include="ShadowMap.h" />
     <ClInclude Include="Window.h" />
