@@ -23,24 +23,13 @@ public:
 	void print();
 	void draw();
 
-
 	void ShadowRender(glm::vec3 lightPos, Shader& shadow);
 	void ModelShadowRender(glm::vec3 lightPos, Shader& shader);
 
-	//Shader* shadowShader();
-
 protected:
-
-
-
-	//Shader shader;
-	//ShadowMap* shadowMap;
+	Shader *lampShader;
 	//Shader* shadow;
 	GameObject* lampModel;
-	//Shader* shadow = new Shader("shadow.vs", "shadow.frag");
-	//SetScene scene;
-	//ShadowMap shadowMap;
-	//SetScene scene;
 
 	bool ifOn;
 	int shadowsOn;
@@ -50,7 +39,6 @@ protected:
 	glm::vec3 ambient;
 
 	//shadow stuff herre:
-
 	unsigned int depthMapFBO;
 	unsigned int depthMap;
 

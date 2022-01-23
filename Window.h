@@ -1,29 +1,23 @@
 #pragma once
 #include <iostream>
+//GLFW
+#include <GL/glew.h>
 #include <GLFW/glfw3.h>
 
-//GLM
-#include <glm/glm.hpp>
-#include <glm/gtc/matrix_transform.hpp>
-#include <glm/gtc/type_ptr.hpp>
-#include <glm/gtx/string_cast.hpp>
-
-class Window {
+class Window
+{
 public:
 
-	GLuint WIDTH, HEIGHT;
-	GLFWwindow* windowDef;
+    GLFWwindow* windowDef;
+    Window(const char* title, int width, int height);
+    ~Window();
+    void Clear(float r, float g, float b);
+    void Update();
+    void ResetViewport();
+    bool closed() { return glfwWindowShouldClose(windowDef); };
 
-	// Window dimensions
-	Window(GLuint width = 1920, GLuint height = 1080);
-	
-	void InitWindow();
-
-	// not private because it needs to be accessed by inheritance as private
-
-	int getWidth();
-	int getHeight();
-	GLFWwindow* GetGLFWwindow();
 private:
-
+    int Width, Height;
+    const char* Title;
+    bool Init();
 };

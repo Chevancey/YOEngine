@@ -3,6 +3,8 @@
 #include <memory>
 
 #include "GameObject.h"
+//#include "DirLight.h"
+//#include "PointLight.h"
 #include "Shader.h"
 #include "Camera.h"
 
@@ -17,11 +19,21 @@ public:
 
 	void renderObj(Shader& shaderProgram, Model& model, glm::vec3 pos, glm::vec3 scale, glm::vec3 angles);
 
-	std::shared_ptr<Model> crateModel;
-	std::shared_ptr<Model> barnModel;
-	std::shared_ptr<Model> chickenModel;
-	std::shared_ptr<Model> floorModel;
-	std::shared_ptr<Model> fenceModel;
+	std::shared_ptr<GameObject> crateModel;
+	std::shared_ptr<GameObject> barnModel;
+	std::shared_ptr<GameObject> chickenModel;
+	std::shared_ptr<GameObject> floorModel;
+	std::shared_ptr<GameObject> fenceModel;
+
+	std::shared_ptr<Model> streetModel;
+
+	std::shared_ptr<GameObject> carModel;
+	std::shared_ptr<GameObject> carModel2;
+	
+	//GameObject *carModel;
+	//GameObject *carModel2;
+
+	//std::shared_ptr<Model> carModel;
 private:
 
 	//std::shared_ptr<Model> model;
@@ -39,7 +51,7 @@ private:
 	//Model* crateModel;
 	//Model* barnModel;
 	//Model* chickenModel;
-	//Model* floorModel;
+	//GameObject* floorModel;
 	//Model* fenceModel;
 	//Model* treeModel;
 

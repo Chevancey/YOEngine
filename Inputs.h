@@ -35,7 +35,7 @@
 //	bool keys[1024];
 //	bool firstMouse = true;
 //
-//	std::shared_ptr<Window> window_ = std::make_shared;
+//	//std::shared_ptr<Window> window_ = std::make_shared;
 //
 //	void InitInputs();
 //

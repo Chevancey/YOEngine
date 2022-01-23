@@ -10,6 +10,9 @@ PointLight::PointLight(bool shadowsOn_, bool ifOn_, glm::vec3 position_, float s
 	char tmpa[] = "res/models/lamp/uploads_files_2558223_Lightbulb.obj";
 	lampModel = new GameObject(tmpa);
 
+	shader = new Shader("model.vs", "model.frag");
+	lampShader = new Shader("lamp.vs", "lamp.frag");
+
 	index = getCount() - 1;
 
 	this->ifOn = ifOn_;
@@ -63,7 +66,7 @@ void PointLight::draw()
 {
 	if (ifOn)
 	{
-		std::cout<< index <<std::endl;
+		//std::cout<< index <<std::endl;
 
 		shader->setInt("numberOfPointLights", getCount());
 
@@ -150,7 +153,7 @@ void PointLight::ModelShadowRender(glm::vec3 lightPos, Shader& shaderProgram, in
 }
 
 void PointLight::lamp() {
-	lampModel->draw();
+	lampModel->draw(*lampShader);
 	lampModel->setPosition(position - glm::vec3(0.0f, 0.5f, 0.0f));
 	lampModel->setScale(glm::vec3(3.0f, 3.0f, 3.0f));
 }

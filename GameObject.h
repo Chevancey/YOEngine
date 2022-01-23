@@ -8,7 +8,7 @@ class GameObject : public Entity
 {
 public:
 	GameObject(GLchar* path_);
-	void draw();
+	void draw(Shader &shaderProgram);
 
 private:
 	Model* model;

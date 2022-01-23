@@ -28,10 +28,15 @@
 #include "Camera.h"
 #include "Model.h"
 #include "Lamp.h"
-#include "ShadowMap.h"
-#include "ShadowCubeMap.h"
+#include "Window.h"
+//#include "ShadowMap.h"
+//#include "ShadowCubeMap.h"
 #include "DirLight.h"
 #include "PointLight.h"
+#include "SoundDevice.h"
+#include "SoundBuffer.h"
+#include "SoundSource.h"
+
 
 void KeyCallback(GLFWwindow* window, int key, int scancode, int action, int mode);
 void MouseCallback(GLFWwindow* window, double xPos, double yPos);
@@ -70,61 +75,17 @@ int main()
 	// boot up time (uncoment this as well as the results before the while loop if you want the time)
 	//std::chrono::steady_clock::time_point time1 = std::chrono::high_resolution_clock::now();
 
-	// Initialise the GLFW functions
-	glfwInit();
+	Window windowOne("Yo Game Engine", 1920 / 1.25, 1080 / 1.25);
+	//windowOne.InitWindow();
 
-	// required options for GLFW
-	glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
-	glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
-	glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
-	glfwWindowHint(GLFW_OPENGL_FORWARD_COMPAT, GL_TRUE);
-	glfwWindowHint(GLFW_RESIZABLE, GL_FALSE);
+	glfwSetKeyCallback(windowOne.windowDef, KeyCallback);
 
-	// Creating the window object from GLFW with parameters
-	GLFWwindow *window = glfwCreateWindow(WIDTH, HEIGHT, "Yo Game Engine", nullptr, nullptr);
-
-	// catch for errors in creating a window
-	if (nullptr == window)
-	{
-		std::cout << "Failed to create GLFW window" << std::endl;
-		// closes window
-		glfwTerminate();
-
-		return 0;
-	}
-	
-	//GLFW inputs
-
-	glfwMakeContextCurrent(window);
-
-	glfwGetFramebufferSize(window, &SCREEN_WIDTH, &SCREEN_HEIGHT);
-
-	glfwSetKeyCallback(window, KeyCallback);
-	//glfwSetKeyCallback()
-	glfwSetCursorPosCallback(window, MouseCallback);
-
-	glfwSetInputMode(window, GLFW_CURSOR, GLFW_CURSOR_DISABLED);
-
-
-	// To enable experimental GLEW extensions
-	glewExperimental = GL_TRUE;
-	// Check if GLEW was initialized properly
-	if (GLEW_OK != glewInit())
-	{
-		std::cout << "Failed to initialize GLEW" << std::endl;
-		return 0;
-	}
-
-	// To display objects and textures correctly and disable overlaping
-	glEnable(GL_DEPTH_TEST);
-
-	glEnable(GL_BLEND);
-	glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+	glfwSetCursorPosCallback(windowOne.windowDef, MouseCallback);
 
 	//---------------------------------------------------------------
 	
 	// Creating the lamp shader program (box)
-	Shader lampShader("lamp.vs", "lamp.frag");
+	//Shader lampShader("lamp.vs", "lamp.frag");
 	// Creating the model shader Programs
 	Shader shader("model.vs", "model.frag");
 	//extern Shader shader;
@@ -132,40 +93,17 @@ int main()
 	Shader shadow("shadow.vs", "shadow.frag");
 	//shadow program shadowCube shader program
 	Shader shadowCube("shadowCube.vs", "shadowCube.frag", "shadowCube.geom");
-	//Shader shadowCube2("shadowCube.vs", "shadowCube.frag", "shadowCube.geom");
 
-	//Lamp lamp;
+
 	DirLight dirLight(true, true);
 	PointLight pointLight(true, true);
 	PointLight pointLight2(false, true);
 	PointLight pointLight3(false, true);
-	//shadows
-	//ShadowMap shadowMap;
-	//ShadowCubeMap shadowCubeMap;
-	//ShadowCubeMap shadowCubeMap2;
+
 	SetScene sceneOne;
 
-	char tmpd[] = "res/models/floor/woodsurface.obj";
-	Model floorModel (tmpd);
-
-
-	// load lamp model
-	//lamp.LampConfig();
-
-	//dir shadow frame buffer obj
-	//shadowMap.ShadowConfig();
-	//point shadow frame buffer obj
-	//shadowCubeMap.ShadowConfig();
-	//shadowCubeMap2.ShadowConfig();
-
-	//load scene
-	//sceneOne.LoadScene();
-
-	// projeciton matrix calculation
-	
-
 	// Setting necessary game loop variables
-
+	
 	//day / night values
 	float xSun = 0.0f;
 	float ySun = 0.0f;
@@ -184,16 +122,33 @@ int main()
 	bool fPressed = false;
 
 	glm::vec3 pointLightPositions = glm::vec3(22.0f, 3.25f, 17.0f);
-	//dirLight.config();
+
+	float carPostition = -80;
+
+
 	//boot up time (see more after start of main)
 	//std::chrono::steady_clock::time_point time2 = std::chrono::high_resolution_clock::now();
 	//std::chrono::milliseconds milliseconds = std::chrono::duration_cast<std::chrono::milliseconds>(time2 - time1);
 	//std::cout << "Time taken: " << milliseconds.count() << std::endl;
 	float a = 0.0f;
+
+	SoundDevice* mySoundDevice = SoundDevice::get();
+
+	uint32_t sound1 = SoundBuffer::get()->addSoundEffect("res/sound/forest.wav");
+	uint32_t sound2 = SoundBuffer::get()->addSoundEffect("res/sound/cock.wav");
+
+	SoundSource mySpeaker;
+	//SoundSource mySpeaker2;
+
+	mySpeaker.Play(sound1);
+	//mySpeaker2.Play(sound2);
+
+	std::cout << "got here";
+
+	glm::mat4 projection = glm::perspective(45.0f, (GLfloat)WIDTH / (GLfloat)HEIGHT, 0.1f, 200.0f);
 	// Game loop
-	while (!glfwWindowShouldClose(window))
+	while (!glfwWindowShouldClose(windowOne.windowDef))
 	{
-		glm::mat4 projection = glm::perspective(45.0f, (GLfloat)WIDTH / (GLfloat)HEIGHT, 0.1f, 200.0f);
 		//handling deltaTime and fps.
 		double initialTime = glfwGetTime();
 		deltaTime = initialTime - finalTime;
@@ -209,13 +164,9 @@ int main()
 			//lastFrame = currentFrame;
 		//}
 
-		// Check for events sucha as Keys pressed
-		glfwPollEvents();
 		DoMovement();
 
-		// background color
-		glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
-		glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+		windowOne.Clear(0.53f,0.81f,0.92f);
 
 		// Day/night calculations
 		xSun = 1.0f * sin(time);
@@ -246,15 +197,13 @@ int main()
 			timeS = timeS;
 		}
 		
-		glEnable(GL_DEPTH_TEST);
-
 		// point light positions
 		glm::vec3 lightPos = glm::vec3(xSun, ySun, zSun);
 
 		// switch light handling
-		bool tCurrentlyPressed = glfwGetKey(window, GLFW_KEY_T) == GLFW_PRESS;
+		bool tCurrentlyPressed = glfwGetKey(windowOne.windowDef, GLFW_KEY_T) == GLFW_PRESS;
 
-		bool rCurrentlyPressed = glfwGetKey(window, GLFW_KEY_R) == GLFW_PRESS;
+		bool rCurrentlyPressed = glfwGetKey(windowOne.windowDef, GLFW_KEY_R) == GLFW_PRESS;
 
 		// on and off torch system, as if it was not done this way it would have caused flickering
 		if (!tPressed && tCurrentlyPressed)
@@ -276,24 +225,15 @@ int main()
 
 		// Draw to depth shader _____________________________________________________________________________
 		//seting up necessary passes to the shadow shaderand them then drawing the scene to the shadow shader
-		
 
 		dirLight.ShadowRender(lightPos, shadow);
-		//shadowMap.ShadowRender(lightPos, shadow);
 		sceneOne.DisplayScene(shadow);
-
 		//-------------------------------------------------------------------------------------------------------
-
 		pointLight.ShadowRender(pointLightPositions, shadowCube);
-		//pointLight2.ShadowRender(pointLightPositions + glm::vec3(20.0f, 0.0f, 0.0f), shadowCube);
-		//shadowCubeMap2.ShadowRender(pointLightPositions + glm::vec3(20.0f,0.0f,0.0f), shadowCube2);
 		sceneOne.DisplayScene(shadowCube);
-		//sceneOne.DisplayScene(shadowCube2);
-		
 		// Draw to normal shader ____________________________________________________________________________
-		
-		glViewport(0, 0, WIDTH, HEIGHT);
-		glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+
+		windowOne.ResetViewport();
 
 		// setting all necessary values in the shader.Program
 		shader.Use();
@@ -311,7 +251,8 @@ int main()
 		//floorModel.renderObj(shader, glm::vec3(0.0f, 0.0f, 0.0f), glm::vec3(5.0f, 5.0f, 5.0f), glm::vec3(0.0f, 0.0f, 0.0f));
 		//Dir light
 		
-		a += .01f;
+		a += 0.01f;
+
 		if (isSun) 
 		{
 
@@ -370,7 +311,21 @@ int main()
 		}
 		//dirLight.print();
 
+		carPostition += 15.0f * deltaTime;
+		if (carPostition > 125.0f) 
+		{
+			carPostition = -125.0f;
+		}
 
+
+		sceneOne.carModel->setPosition(glm::vec3(carPostition,0.2f,24.0f));
+		sceneOne.carModel->setRotation(glm::vec3(0.0f, 1.57079632679f,0.0f));
+		sceneOne.carModel->setScale(glm::vec3(1.5f, 1.5f, 1.5f));
+
+		//sceneOne.carModel2->draw(shader);
+		sceneOne.carModel2->setPosition(glm::vec3(-carPostition, 0.2f, 32.0f));
+		sceneOne.carModel2->setRotation(glm::vec3(0.0f, -1.57079632679f, 0.0f));
+		sceneOne.carModel2->setScale(glm::vec3(1.5f, 1.5f, 1.5f));
 
 
 		//shadowMap.ModelShadowRender(lightPos, shader);
@@ -387,7 +342,8 @@ int main()
 		// time elapsed
 		finalTime = initialTime;
 		// Swap the screen buffers
-		glfwSwapBuffers(window);
+		//glfwSwapBuffers(windowOne.windowDef);
+		windowOne.Update();
 	}
 	// safely closes GLFW window
 	

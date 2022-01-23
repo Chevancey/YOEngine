@@ -1,7 +1,7 @@
 
 #version 330 core
 
-
+const int MAX_NUMBER_OF_POINT_LIGHTS = 16;
 
 uniform sampler2D texture_diffuse;
 uniform sampler2D texture_specular;
@@ -55,8 +55,6 @@ uniform float far_plane;
 uniform int numberOfPointLights;
 
 //uniform int numberPointLights;
-
-const int MAX_NUMBER_OF_POINT_LIGHTS = 16;
 
 uniform DirLight dirLight;
 uniform PointLight pointLights[MAX_NUMBER_OF_POINT_LIGHTS];

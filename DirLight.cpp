@@ -8,6 +8,7 @@ DirLight::DirLight(bool shadowsOn_, bool ifOn_, glm::vec3 position_, glm::vec3 d
 	char tmpa[] = "res/models/lamp/uploads_files_2558223_Lightbulb.obj";
 	lampModel = new GameObject(tmpa);
 
+
 	shader = new Shader("model.vs", "model.frag");
 
 	this->ifOn = ifOn_;
@@ -68,7 +69,7 @@ glm::mat4 DirLight::LightMatSetup(glm::vec3 lightPos)
 
 void DirLight::ShadowRender(glm::vec3 lightPos, Shader& shadow)
 {
-	lightSpaceMatrix = LightMatSetup(lightPos);
+	lightSpaceMatrix = LightMatSetup(position);
 
 	shadow.Use();
 	// send the light space matrix to the shadow shader
@@ -86,12 +87,12 @@ void DirLight::ModelShadowRender(glm::vec3 lightPos, Shader& shaderProgram)
 
 	lightSpaceMatrix = LightMatSetup(position);
 
-	shader->Use();
+	shaderProgram.Use();
 	//set light space matrix in the model shader program
-	glUniformMatrix4fv(glGetUniformLocation(shader->Program, "lightSpaceMatrix"), 1, GL_FALSE, glm::value_ptr(lightSpaceMatrix));
+	glUniformMatrix4fv(glGetUniformLocation(shaderProgram.Program, "lightSpaceMatrix"), 1, GL_FALSE, glm::value_ptr(lightSpaceMatrix));
 
 	// set the gl int of depth buffer to 2nd texture
-	glUniform1i(glGetUniformLocation(shader->Program, "shadowMap"), 2);
+	glUniform1i(glGetUniformLocation(shaderProgram.Program, "shadowMap"), 2);
 	//call texture postion 2 (after diffuse and specular)
 	glActiveTexture(GL_TEXTURE0 + 2);
 	glBindTexture(GL_TEXTURE_2D, depthMap);
@@ -121,7 +122,8 @@ void DirLight::draw()
 
 void DirLight::lamp()
 {
-	lampModel->draw();
+	lampShader = new Shader("model.vs", "lamp.frag");
+	lampModel->draw(*lampShader);
 	lampModel->setPosition(position * 30.0f);
 	lampModel->setScale(glm::vec3(3.0f, 3.0f, 3.0f));
 }
