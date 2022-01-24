@@ -3,18 +3,27 @@
 #include <AL/al.h>
 #include <libsndfile/sndfile.h>
 #include <cstddef>
-#include <AL\alext.h>
+#include <AL/alext.h>
 #include <malloc.h>
 
-class SoundTrackBuffer 
+class SoundTrack
 {
 public:
 	// giving constructor file name and location.
-	SoundTrackBuffer(const char* fileName);
-	~SoundTrackBuffer();
+	SoundTrack(const char* fileName);
+	~SoundTrack();
 
 	void UpdateBufferStream();
+
 	void Play();
+	void Stop();
+	void Pause();
+	void Resume();
+
+	bool isPlaying();
+
+	void SetLooping(const bool& loop);
+
 	ALint getSource();
 
 private:
@@ -35,5 +44,5 @@ private:
 	ALenum p_Format;
 
 	//Only one soundtrack at a time
-	SoundTrackBuffer() = delete;
+	SoundTrack() = delete;
 };

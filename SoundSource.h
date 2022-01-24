@@ -1,5 +1,4 @@
 #pragma once
-#pragma once
 #include <AL\al.h>
 class SoundSource
 {
@@ -8,6 +7,14 @@ public:
 	~SoundSource();
 
 	void Play(const ALuint buffer_to_play);
+	void Stop();
+	void Pause();
+	void Resume();
+
+	void NewPlay(const ALuint buffer_to_play);
+	void SetLooping(const bool& loop);
+
+	bool isPlaying();
 
 private:
 	ALuint p_Source;

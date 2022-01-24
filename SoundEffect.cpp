@@ -1,15 +1,15 @@
-#include "SoundBuffer.h"
+#include "SoundEffect.h"
 #include <libsndfile/sndfile.h>
 #include <inttypes.h>
-#include <AL\alext.h>
+#include <AL/alext.h>
 
-SoundBuffer* SoundBuffer::get()
+SoundEffect* SoundEffect::get()
 {
-	static SoundBuffer* sndbuf = new SoundBuffer();
+	static SoundEffect* sndbuf = new SoundEffect();
 	return sndbuf;
 }
 
-ALuint SoundBuffer::addSoundEffect(const char* filename)
+ALuint SoundEffect::addSoundEffect(const char* filename)
 {
 
 	ALenum err, format;
@@ -95,7 +95,7 @@ ALuint SoundBuffer::addSoundEffect(const char* filename)
 	return buffer;
 }
 
-bool SoundBuffer::removeSoundEffect(const ALuint& buffer)
+bool SoundEffect::removeSoundEffect(const ALuint& buffer)
 {
 	auto it = p_SoundEffectBuffers.begin();
 	while (it != p_SoundEffectBuffers.end())
@@ -116,12 +116,12 @@ bool SoundBuffer::removeSoundEffect(const ALuint& buffer)
 }
 
 
-SoundBuffer::SoundBuffer()
+SoundEffect::SoundEffect()
 {
 	p_SoundEffectBuffers.clear();
 }
 
-SoundBuffer::~SoundBuffer()
+SoundEffect::~SoundEffect()
 {
 	alDeleteBuffers(p_SoundEffectBuffers.size(), p_SoundEffectBuffers.data());
 	p_SoundEffectBuffers.clear();

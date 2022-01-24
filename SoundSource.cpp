@@ -27,14 +27,45 @@ void SoundSource::Play(const ALuint buffer_to_play)
 	}
 
 	alSourcePlay(p_Source);
+}
 
+void SoundSource::Stop() 
+{
+	alSourceStop(p_Source);
+}
 
-	//ALint state = AL_PLAYING;
-	//std::cout << "playing sound\n";
-	//while (state == AL_PLAYING && alGetError() == AL_NO_ERROR)
-	//{
-	//	std::cout << "currently playing sound\n";
-	//	alGetSourcei(p_Source, AL_SOURCE_STATE, &state);
-	//}
-	//std::cout << "done playing sound\n";
+void SoundSource::Pause() 
+{
+	alSourcePause(p_Source);
+}
+
+void SoundSource::Resume() 
+{
+	alSourcePlay(p_Source);
+}
+
+void SoundSource::NewPlay(const ALuint buffer_to_play)
+{
+	// replacing buffer to play new sound
+	if (buffer_to_play != p_Buffer)
+	{
+		p_Buffer = buffer_to_play;
+		alSourcei(p_Source, AL_BUFFER, (ALint)p_Buffer);
+	}
+}
+
+void SoundSource::SetLooping(const bool& loop) 
+{
+	// giving instruction to loop sound effect
+	alSourcei(p_Source, AL_LOOPING, (ALint)loop);
+}
+
+bool SoundSource::isPlaying() 
+{
+	//ALint for return in bool
+	ALint playState;
+	// query: is it playing?
+	alGetSourcei(p_Source, AL_SOURCE_STATE, &playState);
+	// value is Playing
+	return (playState == AL_PLAYING);
 }

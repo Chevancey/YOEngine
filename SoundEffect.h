@@ -1,17 +1,17 @@
 #pragma once
 #include <AL\al.h>
 #include <vector>
-class SoundBuffer
+class SoundEffect
 {
 public:
-	static SoundBuffer* get();
+	static SoundEffect* get();
 
 	ALuint addSoundEffect(const char* filename);
 	bool removeSoundEffect(const ALuint& buffer);
 
 private:
-	SoundBuffer();
-	~SoundBuffer();
+	SoundEffect();
+	~SoundEffect();
 
 	std::vector<ALuint> p_SoundEffectBuffers;
 };

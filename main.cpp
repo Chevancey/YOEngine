@@ -34,9 +34,9 @@
 #include "DirLight.h"
 #include "PointLight.h"
 #include "SoundDevice.h"
-#include "SoundBuffer.h"
+#include "SoundEffect.h"
 #include "SoundSource.h"
-#include "SoundTrackBuffer.h"
+#include "SoundTrack.h"
 #include "Inputs.h"
 
 
@@ -139,23 +139,30 @@ int main()
 	SoundDevice::Init();
 
 	//uint32_t sound1 = SoundBuffer::get()->addSoundEffect("res/sound/forest.wav");
-	uint32_t sound2 = SoundBuffer::get()->addSoundEffect("res/sound/cock.wav");
+	uint32_t sound2 = SoundEffect::get()->addSoundEffect("res/sound/cock.wav");
 
-	SoundTrackBuffer mySoundTrack("res/sound/forest.wav");
+	SoundTrack mySoundTrack("res/sound/forest.wav");
 
 	SoundSource mySpeaker;
 	//SoundSource mySpeaker2;
 
 	mySpeaker.Play(sound2);
+	//mySpeaker.SetLooping(sound2);
 	//mySpeaker2.Play(sound2);
 	mySoundTrack.Play();
-
+	//mySoundTrack.SetLooping(true);
 
 	std::cout << "got here";
 	// Game loop
 	while (!windowOne.closed())
 	{
 		mySoundTrack.UpdateBufferStream();
+		std::cout << mySoundTrack.isPlaying() << std::endl;
+		if (mySoundTrack.isPlaying())
+		{
+			mySoundTrack.Stop();
+			//mySoundTrack.Play();
+		}
 		//handling deltaTime and fps.
 		double initialTime = glfwGetTime();
 		deltaTime = initialTime - finalTime;

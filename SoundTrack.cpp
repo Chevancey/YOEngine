@@ -1,8 +1,6 @@
-#include"SoundTrackBuffer.h"
+#include"SoundTrack.h"
 
-
-
-SoundTrackBuffer::SoundTrackBuffer(const char* fileName)
+SoundTrack::SoundTrack(const char* fileName)
 {
 	alGenSources(1, &p_Source);
 	alGenBuffers(NUM_BUFFERS, p_Buffers);
@@ -39,7 +37,7 @@ SoundTrackBuffer::SoundTrackBuffer(const char* fileName)
 	p_Membuf = static_cast<short*>(malloc(frame_size));
 }
 
-SoundTrackBuffer::~SoundTrackBuffer()
+SoundTrack::~SoundTrack()
 {
 	// delete source
 	alDeleteSources(1, &p_Source);
@@ -59,51 +57,7 @@ SoundTrackBuffer::~SoundTrackBuffer()
 
 }
 
-void SoundTrackBuffer::Play() 
-{
-	ALsizei i;
-
-	//incase of any AL errors
-	alGetError();
-
-	// goes back to 0.0
-	alSourceRewind(p_Source);
-	//clear buffer
-	alSourcei(p_Source, AL_BUFFER, 0);
-
-	// Filling all 4 buffers with data
-	for (i = 0; i < NUM_BUFFERS; i++)
-	{
-		//collecting data for each buffers
-		sf_count_t slen = sf_readf_short(p_SndFile, p_Membuf, BUFFER_SAMPLES);
-		if (slen < 1) break;
-
-		slen *= p_Sfinfo.channels * (sf_count_t)sizeof(short);
-		alBufferData(p_Buffers[i], p_Format, p_Membuf, (ALsizei)slen, p_Sfinfo.samplerate);
-	}
-
-	// check for errors
-	if (alGetError() != AL_NO_ERROR)
-	{
-		throw("Error buffering for playback");
-	}
-
-	// queue and play
-	alSourceQueueBuffers(p_Source, i, p_Buffers);
-	alSourcePlay(p_Source);
-	// check for errors on playback
-	if (alGetError() != AL_NO_ERROR)
-	{
-		throw("Error starting playback");
-	}
-}
-
-ALint SoundTrackBuffer::getSource()
-{
-	return p_Source;
-}
-
-void SoundTrackBuffer::UpdateBufferStream() 
+void SoundTrack::UpdateBufferStream()
 {
 	ALint processed, state;
 
@@ -159,3 +113,74 @@ void SoundTrackBuffer::UpdateBufferStream()
 		}
 	}
 }
+
+void SoundTrack::Play()
+{
+	ALsizei i;
+
+	//incase of any AL errors
+	alGetError();
+
+	// goes back to 0.0
+	alSourceRewind(p_Source);
+	//clear buffer
+	alSourcei(p_Source, AL_BUFFER, 0);
+
+	// Filling all 4 buffers with data
+	for (i = 0; i < NUM_BUFFERS; i++)
+	{
+		//collecting data for each buffers
+		sf_count_t slen = sf_readf_short(p_SndFile, p_Membuf, BUFFER_SAMPLES);
+		if (slen < 1) break;
+
+		slen *= p_Sfinfo.channels * (sf_count_t)sizeof(short);
+		alBufferData(p_Buffers[i], p_Format, p_Membuf, (ALsizei)slen, p_Sfinfo.samplerate);
+	}
+
+	// check for errors
+	if (alGetError() != AL_NO_ERROR)
+	{
+		throw("Error buffering for playback");
+	}
+
+	// queue and play
+	alSourceQueueBuffers(p_Source, i, p_Buffers);
+	alSourcePlay(p_Source);
+	// check for errors on playback
+	if (alGetError() != AL_NO_ERROR)
+	{
+		throw("Error starting playback");
+	}
+}
+
+
+void SoundTrack::Stop()
+{
+	alSourceStop(p_Source);
+}
+
+void SoundTrack::Pause()
+{
+	alSourcePause(p_Source);
+}
+
+void SoundTrack::Resume()
+{
+	alSourcePlay(p_Source);
+}
+
+bool SoundTrack::isPlaying()
+{
+	//ALint for return in bool
+	ALint playState;
+	// query: is it playing?
+	alGetSourcei(p_Source, AL_SOURCE_STATE, &playState);
+	// value is Playing
+	return (playState == AL_PLAYING);
+}
+
+ALint SoundTrack::getSource()
+{
+	return p_Source;
+}
+

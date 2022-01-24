@@ -23,7 +23,7 @@
     <ProjectGuid>{DDDA1B3D-3912-4B07-BF4C-83BD784FEE5E}</ProjectGuid>
     <Keyword>Win32Proj</Keyword>
     <RootNamespace>My3DGraphicsProgramming</RootNamespace>
-    <ProjectName>Yoann_GCP_Shadows</ProjectName>
+    <ProjectName>Game_Engine</ProjectName>
     <WindowsTargetPlatformVersion>10.0.19041.0</WindowsTargetPlatformVersion>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
@@ -173,10 +173,10 @@
     <ClCompile Include="ShadowCubeMap.cpp" />
     <ClCompile Include="ShadowMap.cpp" />
     <ClCompile Include="ObjectCount.cpp" />
-    <ClCompile Include="SoundBuffer.cpp" />
+    <ClCompile Include="SoundEffect.cpp" />
     <ClCompile Include="SoundDevice.cpp" />
     <ClCompile Include="SoundSource.cpp" />
-    <ClCompile Include="SoundTrackBuffer.cpp" />
+    <ClCompile Include="SoundTrack.cpp" />
     <ClCompile Include="Window.cpp" />
   </ItemGroup>
   <ItemGroup>
@@ -197,10 +197,10 @@
     <ClInclude Include="Model.h" />
     <ClInclude Include="ShadowCubeMap.h" />
     <ClInclude Include="ShadowMap.h" />
-    <ClInclude Include="SoundBuffer.h" />
+    <ClInclude Include="SoundEffect.h" />
     <ClInclude Include="SoundDevice.h" />
     <ClInclude Include="SoundSource.h" />
-    <ClInclude Include="SoundTrackBuffer.h" />
+    <ClInclude Include="SoundTrack.h" />
     <ClInclude Include="Window.h" />
   </ItemGroup>
   <ItemGroup>
