@@ -27,6 +27,7 @@ public:
 	void ModelShadowRender(glm::vec3 lightPos, Shader& shader);
 
 protected:
+
 	Shader *lampShader;
 	//Shader* shadow;
 	GameObject* lampModel;

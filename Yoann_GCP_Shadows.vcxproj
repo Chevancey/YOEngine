@@ -170,13 +170,13 @@
     <ClCompile Include="Model.cpp" />
     <ClCompile Include="Scene.cpp" />
     <ClCompile Include="Shader.cpp" />
-    <ClCompile Include="ShaderTypes.cpp" />
     <ClCompile Include="ShadowCubeMap.cpp" />
     <ClCompile Include="ShadowMap.cpp" />
     <ClCompile Include="ObjectCount.cpp" />
     <ClCompile Include="SoundBuffer.cpp" />
     <ClCompile Include="SoundDevice.cpp" />
     <ClCompile Include="SoundSource.cpp" />
+    <ClCompile Include="SoundTrackBuffer.cpp" />
     <ClCompile Include="Window.cpp" />
   </ItemGroup>
   <ItemGroup>
@@ -195,12 +195,12 @@
     <ClInclude Include="lamp.frag" />
     <ClInclude Include="Mesh.h" />
     <ClInclude Include="Model.h" />
-    <ClInclude Include="ShaderTypes.h" />
     <ClInclude Include="ShadowCubeMap.h" />
     <ClInclude Include="ShadowMap.h" />
     <ClInclude Include="SoundBuffer.h" />
     <ClInclude Include="SoundDevice.h" />
     <ClInclude Include="SoundSource.h" />
+    <ClInclude Include="SoundTrackBuffer.h" />
     <ClInclude Include="Window.h" />
   </ItemGroup>
   <ItemGroup>

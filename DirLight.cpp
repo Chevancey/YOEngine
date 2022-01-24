@@ -133,18 +133,8 @@ void DirLight::state(bool ifOn_)
 	this->ifOn = ifOn_;
 }
 
-//void DirLight::changePosition(glm::vec3 position_)
-//{
-//	this->position = position_;
-//}
-
 void DirLight::print() 
 {
 	//std::cout << glm::to_string(this->position) << std::endl;
 	//std::cout << this->lampOn << std::endl;
 }
-
-//Shader* DirLight::shadowShader()
-//{
-//	return shadow;
-//}

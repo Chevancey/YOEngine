@@ -1,12 +1,21 @@
 #include "SoundDevice.h"
 
+static SoundDevice* _instance = nullptr;
+
 SoundDevice* SoundDevice::get()
 {
-	SoundDevice* snd_device = new SoundDevice();
-	return snd_device;
+	Init();
+	return _instance;
 }
 
-SoundDevice::SoundDevice()
+void SoundDevice::Init()
+{
+
+	if (_instance == nullptr)
+		_instance = new SoundDevice();
+}
+
+SoundDevice::SoundDevice() 
 {
 	p_ALCDevice = alcOpenDevice(nullptr); // nullptr = get default device
 	if (!p_ALCDevice)
