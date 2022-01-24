@@ -55,14 +55,6 @@ SetScene::SetScene()
 	//char bruh2[] = "res/models/car/free_car_001.obj";
 	carModel2 = std::make_shared<GameObject>(carPath);
 
-	//char tmpf[] = "res/models/car/free_car_001.obj";
-	//carModel = std::make_shared<Model>(tmpf);
-
-	//std::cout << floorModel.use_count() << std::endl;
-	 
-	//char tmpf[] = "res/models/tree/Prunus_Pendula.obj";
-	//treeModel = new Model(tmpf);
-
 }
 
 //SetScene::SetScene() {}
@@ -170,3 +162,18 @@ void SetScene::renderObj(Shader& shaderProgram, Model& model, glm::vec3 pos, glm
 	glUniformMatrix4fv(glGetUniformLocation(shaderProgram.Program, "model"), 1, GL_FALSE, glm::value_ptr(obj));
 	model.Draw(shaderProgram);
 }
+
+//void SetScene::SetMatrices(Shader& ShaderProgram, Camera& camera, glm::mat4 projection) 
+//{
+//	ShaderProgram.Use();
+//	glm::mat4 view(1);
+//	view = camera.GetViewMatrix();
+//
+//	GLint viewPosLoc = glGetUniformLocation(ShaderProgram.Program, "viewPos");
+//	glUniform3f(viewPosLoc, camera.GetPosition().x, camera.GetPosition().y, camera.GetPosition().z);
+//
+//	glUniformMatrix4fv(glGetUniformLocation(ShaderProgram.Program, "projection"), 1, GL_FALSE, glm::value_ptr(projection));
+//	glUniformMatrix4fv(glGetUniformLocation(ShaderProgram.Program, "view"), 1, GL_FALSE, glm::value_ptr(view));
+//
+//	glUniform1f(glGetUniformLocation(ShaderProgram.Program, "material.shininess"), 32.0f);
+//}

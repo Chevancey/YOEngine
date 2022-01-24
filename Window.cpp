@@ -61,9 +61,6 @@ Window::Window(const char* title_, int width_, int height_)
     Width(width_),
     Height(height_)
 {
-    //Title = title;
-    //Width = width;
-    //Height = height;
     Init();
 }
 
@@ -76,25 +73,36 @@ void Window::Clear(float r, float g, float b)
 
 void Window::Update()
 {
-    int width, height;
-
     glfwGetFramebufferSize(windowDef, &width, &height);
-
     glViewport(0, 0, width, height);
-
     glfwSwapBuffers(windowDef);
     glfwPollEvents();
 }
 
 void Window::ResetViewport()
 {
-    int width, height;
+    glfwGetFramebufferSize(windowDef, &width, &height);
+    glViewport(0, 0, width, height);
+    glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+}
 
+void Window::SetMatrices(Shader& ShaderProgram, Camera& camera)
+{
     glfwGetFramebufferSize(windowDef, &width, &height);
 
-    glViewport(0, 0, width, height);
+	ShaderProgram.Use();
+	glm::mat4 view(1);
+	view = camera.GetViewMatrix();
 
-    glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+    glm::mat4 projection = glm::perspective(45.0f, (GLfloat)width / (GLfloat)height, 0.1f, 200.0f);
+
+	GLint viewPosLoc = glGetUniformLocation(ShaderProgram.Program, "viewPos");
+	glUniform3f(viewPosLoc, camera.GetPosition().x, camera.GetPosition().y, camera.GetPosition().z);
+
+	glUniformMatrix4fv(glGetUniformLocation(ShaderProgram.Program, "projection"), 1, GL_FALSE, glm::value_ptr(projection));
+	glUniformMatrix4fv(glGetUniformLocation(ShaderProgram.Program, "view"), 1, GL_FALSE, glm::value_ptr(view));
+
+	glUniform1f(glGetUniformLocation(ShaderProgram.Program, "material.shininess"), 32.0f);
 }
 
 Window::~Window()

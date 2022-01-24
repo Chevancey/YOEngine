@@ -145,14 +145,15 @@ int main()
 
 	std::cout << "got here";
 
-	glm::mat4 projection = glm::perspective(45.0f, (GLfloat)WIDTH / (GLfloat)HEIGHT, 0.1f, 200.0f);
+
+	
 	// Game loop
-	while (!glfwWindowShouldClose(windowOne.windowDef))
+	while (!windowOne.closed())
 	{
 		//handling deltaTime and fps.
 		double initialTime = glfwGetTime();
 		deltaTime = initialTime - finalTime;
-
+		//glm::mat4 projection = glm::perspective(45.0f, (GLfloat)WIDTH / (GLfloat)HEIGHT, 0.1f, 200.0f);
 		// uncomment this if you want to get the fps (this can differ if you have vsync on or not)
 		//fps count 
 		//double currentFrame = glfwGetTime();
@@ -234,22 +235,7 @@ int main()
 		// Draw to normal shader ____________________________________________________________________________
 
 		windowOne.ResetViewport();
-
-		// setting all necessary values in the shader.Program
-		shader.Use();
-		glm::mat4 view(1);
-		view = camera.GetViewMatrix();
-
-		GLint viewPosLoc = glGetUniformLocation(shader.Program, "viewPos");
-		glUniform3f(viewPosLoc, camera.GetPosition().x, camera.GetPosition().y, camera.GetPosition().z);
-
-		glUniformMatrix4fv(glGetUniformLocation(shader.Program, "projection"), 1, GL_FALSE, glm::value_ptr(projection));
-		glUniformMatrix4fv(glGetUniformLocation(shader.Program, "view"), 1, GL_FALSE, glm::value_ptr(view));
-		
-		glUniform1f(glGetUniformLocation(shader.Program, "material.shininess"), 32.0f);
-		
-		//floorModel.renderObj(shader, glm::vec3(0.0f, 0.0f, 0.0f), glm::vec3(5.0f, 5.0f, 5.0f), glm::vec3(0.0f, 0.0f, 0.0f));
-		//Dir light
+		windowOne.SetMatrices(shader, camera);
 		
 		a += 0.01f;
 
@@ -261,8 +247,6 @@ int main()
 			dirLight.lamp();
 			dirLight.draw();
 			dirLight.ModelShadowRender(lightPos, shader);
-			//shadowMap.ModelShadowRender(lightPos, shader);
-
 
 			pointLight.state(false);
 			pointLight.draw();
@@ -273,15 +257,12 @@ int main()
 			pointLight3.state(false);
 			pointLight3.draw();
 
-			// draw lamp for direction light
-			//lamp.DrawLamp(lampShader, 30.0f * (lightPos), view, projection);
 		}
 		else if (!isSun)
 		{
 
 			dirLight.state(false);
 			dirLight.draw();
-			////dirLight.dirLight(shader, false, false);
 
 			pointLight.state(true);
 			pointLight.setPosition(pointLightPositions);
@@ -301,13 +282,7 @@ int main()
 			pointLight3.lamp();
 			pointLight3.draw();
 
-			//pointLight.showCount();
 			pointLight.ModelShadowRender(pointLightPositions, shader, 0);
-			//pointLight2.ModelShadowRender(pointLightPositions + glm::vec3(20.0f, 0.0f, 0.0f), shader, 0);
-			//shadowCubeMap2.ModelShadowRender(pointLightPositions + glm::vec3(20.0f, 0.0f, 0.0f), shader, 1);
-			//sceneOne.barnModel->Draw
-			// draw lamp for position light
-			//lamp.DrawLamp(lampShader, pointLightPositions, view, projection);
 		}
 		//dirLight.print();
 

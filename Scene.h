@@ -19,6 +19,8 @@ public:
 
 	void renderObj(Shader& shaderProgram, Model& model, glm::vec3 pos, glm::vec3 scale, glm::vec3 angles);
 
+	void SetMatrices(Shader& ShaderProgram, Camera& camera, glm::mat4 projection);
+
 	std::shared_ptr<GameObject> crateModel;
 	std::shared_ptr<GameObject> barnModel;
 	std::shared_ptr<GameObject> chickenModel;
