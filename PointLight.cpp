@@ -13,7 +13,7 @@ PointLight::PointLight(bool shadowsOn_, bool ifOn_, glm::vec3 position_, float s
 	shader = new Shader("model.vs", "model.frag");
 	lampShader = new Shader("lamp.vs", "lamp.frag");
 
-	index = getCount() - 1;
+	index = getPointCount() - 1;
 
 	this->ifOn = ifOn_;
 
@@ -61,6 +61,11 @@ PointLight::PointLight(bool shadowsOn_, bool ifOn_, glm::vec3 position_, float s
 	}
 }
 
+void PointLight::print()
+{
+	//std::cout << index << std::endl;
+	std::cout << getPointCount() << std::endl;
+}
 
 void PointLight::draw()
 {
@@ -68,16 +73,16 @@ void PointLight::draw()
 	{
 		//std::cout<< index <<std::endl;
 
-		shader->setInt("numberOfPointLights", getCount());
+		shader->setInt("numberOfPointLights", getPointCount());
 
 		shader->setVec3("pointLights[" + std::to_string(index) + "].position", position.x, position.y, position.z);
 		shader->setVec3("pointLights[" + std::to_string(index) + "].ambient", ambient.x, ambient.y, ambient.z);
 		shader->setVec3("pointLights[" + std::to_string(index) + "].diffuse", diffuse.x, diffuse.y, diffuse.z);
 		shader->setVec3("pointLights[" + std::to_string(index) + "].specular", specular.x, specular.y, specular.z);
 
-		shader->setFloat("pointLights[" + std::to_string(index) + "].constant", 1.0f);
-		shader->setFloat("pointLights[" + std::to_string(index) + "].linear", 0.09f);
-		shader->setFloat("pointLights[" + std::to_string(index) + "].quadratic", 0.032f);
+		shader->setFloat("pointLights[" + std::to_string(index) + "].constant", constant);
+		shader->setFloat("pointLights[" + std::to_string(index) + "].linear", linear);
+		shader->setFloat("pointLights[" + std::to_string(index) + "].quadratic", quadratic);
 
 		shader->setFloat("pointLights[" + std::to_string(index) + "].scale", scale);
 
@@ -86,7 +91,7 @@ void PointLight::draw()
 	else
 	{
 
-		shader->setInt("numberOfPointLights", getCount());
+		shader->setInt("numberOfPointLights", getPointCount());
 
 		shader->setVec3("pointLights[" + std::to_string(index) + "].position", position.x, position.y, position.z);
 		shader->setVec3("pointLights[" + std::to_string(index) + "].ambient", 0.0f, 0.0f, 0.0f);

@@ -20,7 +20,6 @@ public:
 	
 	void state(bool ifOn_);
 
-	void print();
 	void draw();
 
 	void ShadowRender(glm::vec3 lightPos, Shader& shadow);

@@ -2,15 +2,13 @@
 #include "Shader.h"
 #include "Model.h"
 
-//#include "ShadowMap.h"
-#include "ObjectCount.h"
 #include "DirLight.h"
+#include "PointLightCount.h"
 
-//#include <iostream>
 #include<string>
 
 
-class PointLight : public DirLight, public ObjectCount  // this is just to count the total amout of point lights so it can be passed on to the shader.
+class PointLight : public DirLight, private PointLightCount  // this is just to count the total amout of point lights so it can be passed on to the shader.
 {
 
 public:
@@ -21,47 +19,26 @@ public:
 
 	void lamp();
 
-	//void state(bool ifOn_);
-	//void changePosition(glm::vec3 position_);
-	void setScale(float scale_);
-	//void print();
-	void draw();
+	void setScale (float scale_);
+
+	virtual void draw();
 
 	void ShadowRender(glm::vec3 lightPos, Shader& shaderProgram);
 
 	void ModelShadowRender(glm::vec3 lightPos, Shader& shaderProgram, int index);
-	//void config();
-
-	//void ShadowConfig();
-
-	//void ShadowRender(glm::vec3 lightPos, Shader& shaderProgram);
-
-	//void ModelShadowRender(glm::vec3 lightPos, Shader& shaderProgram, int index);
 
 	void count();
-	//ObjectCount* objCount;
+	void print();
+
 private:
 
-	//Shader shader;
-	//Model* lampModel;
-	//Shader shader;
-
-	//bool ifOn;
-	//float shadowsOn;
-	//bool lampOn;
-	//glm::vec3 position;
-	//glm::vec3 diffuse;
-	//glm::vec3 specular;
-	//glm::vec3 ambient;
-
-	float scale;
 	int index;
+	float scale;
+
 	GLfloat constant; 
 	GLfloat linear; 
 	GLfloat quadratic;
 
-private:
-	const unsigned int SHADOW_WIDTH = 2048, SHADOW_HEIGHT = 2048;
 
-	//inherited
+	const unsigned int SHADOW_WIDTH = 2048, SHADOW_HEIGHT = 2048;
 };

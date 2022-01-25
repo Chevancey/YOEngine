@@ -7,7 +7,7 @@ SoundSource::SoundSource()
 	alSourcef(p_Source, AL_PITCH, p_Pitch);
 	alSourcef(p_Source, AL_GAIN, p_Gain);
 	//position in scene
-	alSource3f(p_Source, AL_POSITION, p_Position[0], p_Position[1], p_Position[2]);
+	alSource3f(p_Source, AL_POSITION, position.x, position.y, position.z);
 	alSource3f(p_Source, AL_VELOCITY, p_Velocity[0], p_Velocity[1], p_Velocity[2]);
 	alSourcei(p_Source, AL_LOOPING, p_LoopSound);
 	alSourcei(p_Source, AL_BUFFER, p_Buffer);
@@ -72,7 +72,7 @@ bool SoundSource::isPlaying()
 
 void SoundSource::Update()
 {
-	alSource3f(p_Source, AL_POSITION, p_Position[0], p_Position[1], p_Position[2]);
+	alSource3f(p_Source, AL_POSITION, position.x, position.y, position.z);
 }
 
 //float SoundSource::p_Position[3]()

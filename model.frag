@@ -2,6 +2,7 @@
 #version 330 core
 
 const int MAX_NUMBER_OF_POINT_LIGHTS = 16;
+const int MAX_NUMBER_OF_SPOT_LIGHTS = 16;
 
 uniform sampler2D texture_diffuse;
 uniform sampler2D texture_specular;
@@ -26,6 +27,7 @@ struct DirLight
 struct PointLight
 {
     vec3 position;
+
     float constant;
     float linear;
     float quadratic;
@@ -37,6 +39,22 @@ struct PointLight
     vec3 specular;
 
 	int shadows;
+};
+
+struct SpotLight
+{
+	vec3 position;
+	vec3 direction;
+	float cutOff;
+    float outerCutOff;
+    
+    float constant;
+    float linear;
+    float quadratic;
+    
+    vec3 ambient;
+    vec3 diffuse;
+    vec3 specular;
 };
 
 in vec3 FragPos;
@@ -53,18 +71,20 @@ uniform vec3 lightPos;
 uniform float far_plane;
 
 uniform int numberOfPointLights;
-
-//uniform int numberPointLights;
+uniform int numberOfSpotLights;
 
 uniform DirLight dirLight;
 uniform PointLight pointLights[MAX_NUMBER_OF_POINT_LIGHTS];
+uniform SpotLight spotLights[MAX_NUMBER_OF_SPOT_LIGHTS];
 uniform Material material;
 
 // Function prototypes
-vec3 CalcDirLight(DirLight light, vec3 normal, vec3 viewDir);
 float CalcDirShadow(float dotLightNormal);
-vec3 CalcPointLight(PointLight light, vec3 normal, vec3 fragPos, vec3 viewDir);
 float CalcPointShadow(vec3 fragPos);
+
+vec3 CalcPointLight(PointLight light, vec3 normal, vec3 fragPos, vec3 viewDir);
+vec3 CalcDirLight(DirLight light, vec3 normal, vec3 viewDir);
+vec3 CalcSpotLight(SpotLight light, vec3 normal, vec3 fragPos, vec3 viewDir);
 
 vec3 offsets[25] = vec3[]
 (
@@ -95,6 +115,12 @@ void main()
     for (int i = 0; i < numberOfPointLights; i++)
     {
         result += CalcPointLight(pointLights[i], norm, FragPos, viewDir);
+    }
+
+    // number of spot and results
+    for (int i = 0; i < numberOfSpotLights; i++)
+    {
+        result += CalcSpotLight(spotLights[i], norm, FragPos, viewDir);
     }
 
     color = vec4(result, 1.0);
@@ -201,9 +227,6 @@ vec3 CalcDirLight(DirLight light, vec3 normal, vec3 viewDir)
 	{
 		return (diffuse + specular + ambient);
 	}
-
-	//return ((shadow) * (diffuse + specular) + ambient);
-	//return (diffuse + specular + ambient);
 }
 
 // calculation for PointLight light
@@ -241,7 +264,36 @@ vec3 CalcPointLight(PointLight light, vec3 normal, vec3 fragPos, vec3 viewDir)
 	{
 		return (diffuse + specular + ambient);
 	}
+}
 
-	//return (shadow * (diffuse + specular) + ambient);
-    //return (diffuse + specular + ambient);
+vec3 CalcSpotLight(SpotLight light, vec3 normal, vec3 fragPos, vec3 viewDir)
+{
+	vec3 lightDir = normalize(light.position - fragPos);
+    
+    // Diffuse
+    float diff = max(dot(normal, lightDir), 0.0);
+    
+    // Specular
+	vec3 reflectDir = reflect(-lightDir, normal);
+    float spec = pow(max(dot(viewDir, reflectDir), 0.0), material.shininess);
+    
+    // Attenuation
+    float distance = length(light.position - fragPos);
+	float attenuation = 1.0f / (light.constant + light.linear * distance + light.quadratic * (distance * distance));
+    
+    // Spotlight
+    float theta = dot(lightDir, normalize(-light.direction));
+    float epsilon = light.cutOff - light.outerCutOff;
+    float intensity = clamp((theta - light.outerCutOff) / epsilon, 0.0, 1.0);
+    
+    // Results
+    vec3 ambient = light.ambient * vec3(texture(texture_diffuse, TexCoords));
+    vec3 diffuse = light.diffuse * diff * vec3(texture(texture_diffuse, TexCoords));
+    vec3 specular = light.specular * spec * vec3(texture(texture_specular, TexCoords));
+    
+    ambient *= attenuation * intensity;
+    diffuse *= attenuation * intensity;
+	specular *= attenuation * intensity;
+    
+    return (ambient + diffuse + specular);
 }

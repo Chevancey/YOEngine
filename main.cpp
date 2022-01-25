@@ -2,10 +2,10 @@
 #include <chrono>
 #include <filesystem>
 
-// GLEW
+//GLEW
 #include <GL/glew.h>
 
-// GLFW
+//GLFW
 #include <GLFW/glfw3.h>
 
 //GLM
@@ -27,12 +27,13 @@
 #include "Shader.h"
 #include "Camera.h"
 #include "Model.h"
-#include "Lamp.h"
+//#include "Lamp.h"
 #include "Window.h"
 //#include "ShadowMap.h"
 //#include "ShadowCubeMap.h"
 #include "DirLight.h"
 #include "PointLight.h"
+#include "SpotLight.h"
 #include "SoundDevice.h"
 #include "SoundEffect.h"
 #include "SoundSource.h"
@@ -49,7 +50,6 @@ Camera camera(glm::vec3(10.0f, 7.0f, 50.0f));
 // Window dimensions
 const GLuint WIDTH = 1920 / 1.25, HEIGHT = 1080 / 1.25;
 int SCREEN_WIDTH, SCREEN_HEIGHT;
-
 
 //Camera and inputs variables set up
 GLfloat lastX = WIDTH / 2.0f;
@@ -83,7 +83,6 @@ int main()
 	//input.setupKeyInputs(windowOne);
 	//input;
 	glfwSetKeyCallback(windowOne.windowDef, KeyCallback);
-
 	glfwSetCursorPosCallback(windowOne.windowDef, MouseCallback);
 
 	//---------------------------------------------------------------
@@ -98,11 +97,13 @@ int main()
 	//shadow program shadowCube shader program
 	Shader shadowCube("shadowCube.vs", "shadowCube.frag", "shadowCube.geom");
 
-
 	DirLight dirLight(true, true);
 	PointLight pointLight(true, true);
 	PointLight pointLight2(false, true);
 	PointLight pointLight3(false, true);
+
+	SpotLight spotLight;
+	SpotLight spotLight2;
 
 	SetScene sceneOne;
 
@@ -129,56 +130,41 @@ int main()
 
 	float carPostition = -80;
 
-
-	//boot up time (see more after start of main)
-	//std::chrono::steady_clock::time_point time2 = std::chrono::high_resolution_clock::now();
-	//std::chrono::milliseconds milliseconds = std::chrono::duration_cast<std::chrono::milliseconds>(time2 - time1);
-	//std::cout << "Time taken: " << milliseconds.count() << std::endl;
 	float a = 0.0f;
 
 	SoundDevice::Init();
-
-	uint32_t sound1 = SoundEffect::get()->addSoundEffect("res/sound/car.wav");
-	//uint32_t sound2 = SoundEffect::get()->addSoundEffect("res/sound/cock.wav");
-
+	SoundDevice::get()->SetAttunation(AL_EXPONENT_DISTANCE_CLAMPED);
+	// Sound Track
 	SoundTrack mySoundTrack("res/sound/forest.wav");
-
-	SoundSource carSound;
-	//SoundSource mySpeaker2;
-
-	//mySpeaker.Play(sound1);
-	//mySpeaker.SetLooping(sound2);
-	carSound.Play(sound1);
 	mySoundTrack.Play();
-	//mySoundTrack.Play();
-	carSound.SetLooping(true);
+	// Sound Effects
+	uint32_t sound1 = SoundEffect::get()->addSoundEffect("res/sound/car.wav");
+	uint32_t sound2 = SoundEffect::get()->addSoundEffect("res/sound/chicken.wav");
 
-	std::cout << "got here";
+	SoundSource car1Sound;
+	car1Sound.Play(sound1);
+	car1Sound.SetLooping(true);
+
+	SoundSource car2Sound;
+	car2Sound.Play(sound1);
+	car2Sound.SetLooping(true);
+
+	SoundSource chickenSound;
+	chickenSound.Play(sound2);
+	chickenSound.SetLooping(true);
+
 	// Game loop
 	while (!windowOne.closed())
 	{
+		SoundDevice::get()->setPosition(camera.GetPosition());
+		SoundDevice::get()->SetOrientation(camera.GetFront(), camera.GetUp());
+		SoundDevice::get()->Update();
+
 		mySoundTrack.UpdateBufferStream();
-		//std::cout << mySoundTrack.isPlaying() << std::endl;
-		//if (mySoundTrack.isPlaying())
-		//{
-		//	mySoundTrack.Stop();
-		//	//mySoundTrack.Play();
-		//}
-		//handling deltaTime and fps.
+
 		double initialTime = glfwGetTime();
 		deltaTime = initialTime - finalTime;
-		//glm::mat4 projection = glm::perspective(45.0f, (GLfloat)WIDTH / (GLfloat)HEIGHT, 0.1f, 200.0f);
-		// uncomment this if you want to get the fps (this can differ if you have vsync on or not)
-		//fps count 
-		//double currentFrame = glfwGetTime();
-		//FPS++;
-		//if (currentFrame - lastFrame >= 1.0f) 
-		//{
-			//std::cout << ((float)FPS / (currentFrame - lastFrame)) / 1.0f << std::endl;
-			//FPS = 0;
-			//lastFrame = currentFrame;
-		//}
-		//glfwPollEvents();
+
 		DoMovement(deltaTime);
 
 		windowOne.Clear(0.53f,0.81f,0.92f);
@@ -298,7 +284,9 @@ int main()
 
 			pointLight.ModelShadowRender(pointLightPositions, shader, 0);
 		}
-		//dirLight.print();
+		//pointLight2.print();
+		spotLight2.print();
+
 
 		carPostition += 15.0f * deltaTime;
 		if (carPostition > 125.0f) 
@@ -308,26 +296,40 @@ int main()
 
 
 		sceneOne.carModel->setPosition(glm::vec3(carPostition,0.2f,24.0f));
-		sceneOne.carModel->setRotation(glm::vec3(0.0f, 1.57079632679f,0.0f));
+		sceneOne.carModel->setRotation(glm::vec3(0.0f, 1.57079632679f, 0.0f));
 		sceneOne.carModel->setScale(glm::vec3(1.5f, 1.5f, 1.5f));
-		carSound.setPosition(glm::vec3(carPostition, 0.2f, 24.0f));
-		carSound.Update();
-		//sceneOne.carModel2->draw(shader);
+
+		car1Sound.setPosition(glm::vec3(carPostition, 0.2f, 24.0f));
+		car1Sound.Update();
 		
+		spotLight.state(true);
+		spotLight.setPosition(glm::vec3(carPostition, 5.0f, 24.0f));
+		spotLight.setDirection(glm::vec3(1.0f, -0.5f, 0.0f));
+		spotLight.lamp();
+		spotLight.draw();
+		
+
+
 		sceneOne.carModel2->setPosition(glm::vec3(-carPostition, 0.2f, 32.0f));
 		sceneOne.carModel2->setRotation(glm::vec3(0.0f, -1.57079632679f, 0.0f));
 		sceneOne.carModel2->setScale(glm::vec3(1.5f, 1.5f, 1.5f));
 
+		car2Sound.setPosition(glm::vec3(-carPostition, 10.0f, 32.0f));
+		car2Sound.Update();
 
-		//shadowMap.ModelShadowRender(lightPos, shader);
-		//shadowCubeMap.ModelShadowRender(pointLightPositions, shader);
-		// binding the shadow and shadowCube textures (cube) and necessary values to the model shader to calculate the shadows [0,1]
+		spotLight2.state(true);
+		spotLight2.setPosition(glm::vec3(-carPostition, 5.0f, 32.0f));
+		spotLight2.setDirection(glm::vec3(-1.0f, -0.5f, 0.0f));
+		spotLight2.lamp();
+		spotLight2.draw();
+
+
+		chickenSound.setPosition(sceneOne.chickenModel->getPosition());
+		chickenSound.Update();
 
 		//finaly, we render the scene as normal!
 		sceneOne.DisplayScene(shader);
-		//light.printLightCount();
-		
-		//a = std::filesystem::directory_iterator
+
 		//---------------------------------------------------------------------------------
 
 		// time elapsed
@@ -336,8 +338,8 @@ int main()
 		//glfwSwapBuffers(windowOne.windowDef);
 		windowOne.Update();
 	}
+
 	// safely closes GLFW window
-	
 	glfwTerminate();
 	return 1;
 }

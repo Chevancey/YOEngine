@@ -46,6 +46,7 @@ public:
 
 	//get front normal vector of camera
 	glm::vec3 GetFront();
+	glm::vec3 GetUp();
 
 private:
 	// setting variables in private

@@ -172,11 +172,13 @@
     <ClCompile Include="Shader.cpp" />
     <ClCompile Include="ShadowCubeMap.cpp" />
     <ClCompile Include="ShadowMap.cpp" />
-    <ClCompile Include="ObjectCount.cpp" />
+    <ClCompile Include="PointLightCount.cpp" />
     <ClCompile Include="SoundEffect.cpp" />
     <ClCompile Include="SoundDevice.cpp" />
     <ClCompile Include="SoundSource.cpp" />
     <ClCompile Include="SoundTrack.cpp" />
+    <ClCompile Include="SpotLight.cpp" />
+    <ClCompile Include="SpotLightCount.cpp" />
     <ClCompile Include="Window.cpp" />
   </ItemGroup>
   <ItemGroup>
@@ -188,7 +190,7 @@
     <ClInclude Include="Lamp.h" />
     <ClInclude Include="PointLight.h" />
     <ClInclude Include="model.vs" />
-    <ClInclude Include="ObjectCount.h" />
+    <ClInclude Include="PointLightCount.h" />
     <ClInclude Include="Scene.h" />
     <ClInclude Include="Shader.h" />
     <ClInclude Include="lamp.vs" />
@@ -201,6 +203,8 @@
     <ClInclude Include="SoundDevice.h" />
     <ClInclude Include="SoundSource.h" />
     <ClInclude Include="SoundTrack.h" />
+    <ClInclude Include="SpotLight.h" />
+    <ClInclude Include="SpotLightCount.h" />
     <ClInclude Include="Window.h" />
   </ItemGroup>
   <ItemGroup>

@@ -105,6 +105,12 @@ glm::vec3 Camera::GetFront() {
 
 }
 
+glm::vec3 Camera::GetUp() {
+
+	return this->up;
+
+}
+
 void Camera::UpdateCameraVectors()
 {
 	// calculations for movement of the camera

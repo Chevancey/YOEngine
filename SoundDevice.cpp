@@ -48,3 +48,43 @@ SoundDevice::~SoundDevice()
 	if (!alcCloseDevice(p_ALCDevice))
 		throw("failed to close sound device");
 }
+
+void SoundDevice::SetGain(const float& val)
+{
+	// clamp between 0 and 5
+	float newVol = val;
+	if (newVol < 0.f)
+		newVol = 0.f;
+	else if (newVol > 5.f)
+		newVol = 5.f;
+
+	alListenerf(AL_GAIN, newVol);
+	alGetError();
+}
+
+void SoundDevice::SetAttunation(int key)
+{
+	if (key < 0xD001 || key > 0xD006)
+		throw("bad attunation key");
+
+	alDistanceModel(key);
+	alGetError();
+}
+
+void SoundDevice::Update() 
+{
+	alListener3f(AL_POSITION, position.x, position.y, position.z);
+	//AL_CheckAndThrow();
+}
+
+void SoundDevice::SetOrientation(glm::vec3 at, glm::vec3 up)
+{
+	std::vector<float> ori;
+	ori.push_back(at.x);
+	ori.push_back(at.y);
+	ori.push_back(at.z);
+	ori.push_back(up.x);
+	ori.push_back(up.y);
+	ori.push_back(up.z);
+	alListenerfv(AL_ORIENTATION, ori.data());
+}

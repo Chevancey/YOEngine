@@ -8,7 +8,6 @@ DirLight::DirLight(bool shadowsOn_, bool ifOn_, glm::vec3 position_, glm::vec3 d
 	char tmpa[] = "res/models/lamp/uploads_files_2558223_Lightbulb.obj";
 	lampModel = new GameObject(tmpa);
 
-
 	shader = new Shader("model.vs", "model.frag");
 
 	this->ifOn = ifOn_;
@@ -131,10 +130,4 @@ void DirLight::lamp()
 void DirLight::state(bool ifOn_) 
 {
 	this->ifOn = ifOn_;
-}
-
-void DirLight::print() 
-{
-	//std::cout << glm::to_string(this->position) << std::endl;
-	//std::cout << this->lampOn << std::endl;
 }
