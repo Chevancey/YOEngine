@@ -17,10 +17,12 @@ public:
 	void draw();
 
 	void setPosition(glm::vec3 position_);
-
 	void setRotation(glm::vec3 rotation_);
-
 	void setScale(glm::vec3 scale_);
+
+	glm::vec3 getPosition();
+	glm::vec3 getRotation();
+	glm::vec3 getScale();
 
 	//std::shared_ptr<Shader> shader = std::make_shared<Shader>("model.vs", "model.frag");
 

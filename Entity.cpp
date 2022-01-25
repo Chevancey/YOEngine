@@ -32,3 +32,18 @@ void Entity::setScale(glm::vec3 scale_)
 {
 	this->scale = scale_;
 }
+
+glm::vec3 Entity::getPosition()
+{
+	return position;
+}
+
+glm::vec3 Entity::getRotation()
+{
+	return rotation;
+}
+
+glm::vec3 Entity::getScale()
+{
+	return scale;
+}

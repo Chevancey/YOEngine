@@ -69,3 +69,13 @@ bool SoundSource::isPlaying()
 	// value is Playing
 	return (playState == AL_PLAYING);
 }
+
+void SoundSource::Update()
+{
+	alSource3f(p_Source, AL_POSITION, p_Position[0], p_Position[1], p_Position[2]);
+}
+
+//float SoundSource::p_Position[3]()
+//{ 
+//	return position.x, position.y, position.z;
+//}

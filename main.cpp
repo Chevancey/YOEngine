@@ -40,22 +40,22 @@
 #include "Inputs.h"
 
 
-//void KeyCallback(GLFWwindow* window, int key, int scancode, int action, int mode);
-//void MouseCallback(GLFWwindow* window, double xPos, double yPos);
-//void DoMovement();
+void KeyCallback(GLFWwindow* window, int key, int scancode, int action, int mode);
+void MouseCallback(GLFWwindow* window, double xPos, double yPos);
+void DoMovement(double deltaTime);
 
 Camera camera(glm::vec3(10.0f, 7.0f, 50.0f));
 
-//// Window dimensions
-//const GLuint WIDTH = 1920 / 1.25, HEIGHT = 1080 / 1.25;
-//int SCREEN_WIDTH, SCREEN_HEIGHT;
-//
-//
-////Camera and inputs variables set up
-//GLfloat lastX = WIDTH / 2.0f;
-//GLfloat lastY = HEIGHT / 2.0f;
-//bool keys[1024];
-//bool firstMouse = true;
+// Window dimensions
+const GLuint WIDTH = 1920 / 1.25, HEIGHT = 1080 / 1.25;
+int SCREEN_WIDTH, SCREEN_HEIGHT;
+
+
+//Camera and inputs variables set up
+GLfloat lastX = WIDTH / 2.0f;
+GLfloat lastY = HEIGHT / 2.0f;
+bool keys[1024];
+bool firstMouse = true;
 
 double deltaTime = 0.0f;
 double lastFrame = 0.0f;
@@ -79,12 +79,12 @@ int main()
 
 	Window windowOne("Yo Game Engine", 1920 / 1.25, 1080 / 1.25);
 
-	KeyInput input(std::vector<int>(1,2));
-	input.setupKeyInputs(windowOne);
+	//KeyInput input(std::vector<int>(1,2));
+	//input.setupKeyInputs(windowOne);
 	//input;
-	//glfwSetKeyCallback(windowOne.windowDef, KeyCallback);
+	glfwSetKeyCallback(windowOne.windowDef, KeyCallback);
 
-	//glfwSetCursorPosCallback(windowOne.windowDef, MouseCallback);
+	glfwSetCursorPosCallback(windowOne.windowDef, MouseCallback);
 
 	//---------------------------------------------------------------
 	
@@ -138,31 +138,32 @@ int main()
 
 	SoundDevice::Init();
 
-	//uint32_t sound1 = SoundBuffer::get()->addSoundEffect("res/sound/forest.wav");
-	uint32_t sound2 = SoundEffect::get()->addSoundEffect("res/sound/cock.wav");
+	uint32_t sound1 = SoundEffect::get()->addSoundEffect("res/sound/car.wav");
+	//uint32_t sound2 = SoundEffect::get()->addSoundEffect("res/sound/cock.wav");
 
 	SoundTrack mySoundTrack("res/sound/forest.wav");
 
-	SoundSource mySpeaker;
+	SoundSource carSound;
 	//SoundSource mySpeaker2;
 
-	mySpeaker.Play(sound2);
+	//mySpeaker.Play(sound1);
 	//mySpeaker.SetLooping(sound2);
-	//mySpeaker2.Play(sound2);
+	carSound.Play(sound1);
 	mySoundTrack.Play();
-	//mySoundTrack.SetLooping(true);
+	//mySoundTrack.Play();
+	carSound.SetLooping(true);
 
 	std::cout << "got here";
 	// Game loop
 	while (!windowOne.closed())
 	{
 		mySoundTrack.UpdateBufferStream();
-		std::cout << mySoundTrack.isPlaying() << std::endl;
-		if (mySoundTrack.isPlaying())
-		{
-			mySoundTrack.Stop();
-			//mySoundTrack.Play();
-		}
+		//std::cout << mySoundTrack.isPlaying() << std::endl;
+		//if (mySoundTrack.isPlaying())
+		//{
+		//	mySoundTrack.Stop();
+		//	//mySoundTrack.Play();
+		//}
 		//handling deltaTime and fps.
 		double initialTime = glfwGetTime();
 		deltaTime = initialTime - finalTime;
@@ -177,8 +178,8 @@ int main()
 			//FPS = 0;
 			//lastFrame = currentFrame;
 		//}
-
-		//inputs.DoMovement(deltaTime);
+		//glfwPollEvents();
+		DoMovement(deltaTime);
 
 		windowOne.Clear(0.53f,0.81f,0.92f);
 
@@ -309,7 +310,8 @@ int main()
 		sceneOne.carModel->setPosition(glm::vec3(carPostition,0.2f,24.0f));
 		sceneOne.carModel->setRotation(glm::vec3(0.0f, 1.57079632679f,0.0f));
 		sceneOne.carModel->setScale(glm::vec3(1.5f, 1.5f, 1.5f));
-
+		carSound.setPosition(glm::vec3(carPostition, 0.2f, 24.0f));
+		carSound.Update();
 		//sceneOne.carModel2->draw(shader);
 		
 		sceneOne.carModel2->setPosition(glm::vec3(-carPostition, 0.2f, 32.0f));
@@ -340,109 +342,109 @@ int main()
 	return 1;
 }
 
-//void DoMovement()
-//{
-//	// Key movement processed
-//	if (keys[GLFW_KEY_W])
-//	{
-//		camera.ProcessKeyboard(FORWARD, deltaTime);
-//	}
-//
-//	if (keys[GLFW_KEY_S])
-//	{
-//		camera.ProcessKeyboard(BACKWARD, deltaTime);
-//	}
-//
-//	if (keys[GLFW_KEY_A])
-//	{
-//		camera.ProcessKeyboard(LEFT, deltaTime);
-//	}
-//
-//	if (keys[GLFW_KEY_D])
-//	{
-//		camera.ProcessKeyboard(RIGHT, deltaTime);
-//	}
-//
-//	if (keys[GLFW_KEY_SPACE])
-//	{
-//		camera.ProcessKeyboard(UP, deltaTime);
-//	}
-//
-//	if (keys[GLFW_KEY_LEFT_SHIFT])
-//	{
-//		camera.ProcessKeyboard(DOWN, deltaTime);
-//	}
-//
-//	if (keys[GLFW_KEY_F])
-//	{
-//		glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);
-//	}
-//	else 
-//	{
-//		glPolygonMode(GL_FRONT_AND_BACK, GL_FILL);
-//	}
-//
-//	if (keys[GLFW_KEY_RIGHT])
-//	{
-//		timeForward = 1;
-//	}
-//	else if (keys[GLFW_KEY_LEFT])
-//	{
-//		timeForward = -1;
-//	}
-//	else 
-//	{
-//		timeForward = 0;
-//	}
-//
-//	if (keys[GLFW_KEY_UP])
-//	{
-//		timeSolstice = 1;
-//	}
-//	else if (keys[GLFW_KEY_DOWN])
-//	{
-//		timeSolstice = -1;
-//	}
-//	else
-//	{
-//		timeSolstice = 0;
-//	}
-//}
+void DoMovement(double deltaTime)
+{
+	// Key movement processed
+	if (keys[GLFW_KEY_W])
+	{
+		camera.ProcessKeyboard(FORWARD, deltaTime);
+	}
 
-//void KeyCallback(GLFWwindow *window, int key, int scancode, int action, int mode)
-//{
-//	if (GLFW_KEY_ESCAPE == key && GLFW_PRESS == action)
-//	{
-//		glfwSetWindowShouldClose(window, GL_TRUE);
-//	}
-//	// all available keys are assigned
-//	if (key >= 0 && key < 1024)
-//	{
-//		if (action == GLFW_PRESS)
-//		{
-//			keys[key] = true;
-//		}
-//		if (action == GLFW_RELEASE)
-//		{
-//			keys[key] = false;
-//		}
-//	}
-//}
-//
-//void MouseCallback(GLFWwindow* window, double xPos, double yPos)
-//{
-//	// mouse inputs captured
-//	if (firstMouse)
-//	{
-//		lastX = xPos;
-//		lastY = yPos;
-//		firstMouse = false;
-//	}
-//	GLfloat xOffset = xPos - lastX;
-//	GLfloat yOffset = lastY - yPos;
-//
-//	lastX = xPos;
-//	lastY = yPos;
-//
-//	camera.MouseMovement(xOffset, yOffset, true);
-//}
+	if (keys[GLFW_KEY_S])
+	{
+		camera.ProcessKeyboard(BACKWARD, deltaTime);
+	}
+
+	if (keys[GLFW_KEY_A])
+	{
+		camera.ProcessKeyboard(LEFT, deltaTime);
+	}
+
+	if (keys[GLFW_KEY_D])
+	{
+		camera.ProcessKeyboard(RIGHT, deltaTime);
+	}
+
+	if (keys[GLFW_KEY_SPACE])
+	{
+		camera.ProcessKeyboard(UP, deltaTime);
+	}
+
+	if (keys[GLFW_KEY_LEFT_SHIFT])
+	{
+		camera.ProcessKeyboard(DOWN, deltaTime);
+	}
+
+	if (keys[GLFW_KEY_F])
+	{
+		glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);
+	}
+	else 
+	{
+		glPolygonMode(GL_FRONT_AND_BACK, GL_FILL);
+	}
+
+	if (keys[GLFW_KEY_RIGHT])
+	{
+		timeForward = 1;
+	}
+	else if (keys[GLFW_KEY_LEFT])
+	{
+		timeForward = -1;
+	}
+	else 
+	{
+		timeForward = 0;
+	}
+
+	if (keys[GLFW_KEY_UP])
+	{
+		timeSolstice = 1;
+	}
+	else if (keys[GLFW_KEY_DOWN])
+	{
+		timeSolstice = -1;
+	}
+	else
+	{
+		timeSolstice = 0;
+	}
+}
+
+void KeyCallback(GLFWwindow *window, int key, int scancode, int action, int mode)
+{
+	if (GLFW_KEY_ESCAPE == key && GLFW_PRESS == action)
+	{
+		glfwSetWindowShouldClose(window, GL_TRUE);
+	}
+	// all available keys are assigned
+	if (key >= 0 && key < 1024)
+	{
+		if (action == GLFW_PRESS)
+		{
+			keys[key] = true;
+		}
+		if (action == GLFW_RELEASE)
+		{
+			keys[key] = false;
+		}
+	}
+}
+
+void MouseCallback(GLFWwindow* window, double xPos, double yPos)
+{
+	// mouse inputs captured
+	if (firstMouse)
+	{
+		lastX = xPos;
+		lastY = yPos;
+		firstMouse = false;
+	}
+	GLfloat xOffset = xPos - lastX;
+	GLfloat yOffset = lastY - yPos;
+
+	lastX = xPos;
+	lastY = yPos;
+
+	camera.MouseMovement(xOffset, yOffset, true);
+}

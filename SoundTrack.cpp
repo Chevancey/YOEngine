@@ -63,7 +63,7 @@ void SoundTrack::UpdateBufferStream()
 
 	// clear error 
 	alGetError();
-	/* Get relevant source info */
+	// information on source for buffer
 	alGetSourcei(p_Source, AL_SOURCE_STATE, &state);
 	alGetSourcei(p_Source, AL_BUFFERS_PROCESSED, &processed);
 	if (alGetError() != AL_NO_ERROR)
@@ -83,13 +83,14 @@ void SoundTrack::UpdateBufferStream()
 		/* Read the next chunk of data, refill the buffer, and queue it
 		 * back on the source */
 		slen = sf_readf_short(p_SndFile, p_Membuf, BUFFER_SAMPLES);
+		
 		if (slen > 0)
 		{
 			slen *= p_Sfinfo.channels * (sf_count_t)sizeof(short);
-			alBufferData(bufid, p_Format, p_Membuf, (ALsizei)slen,
-				p_Sfinfo.samplerate);
+			alBufferData(bufid, p_Format, p_Membuf, (ALsizei)slen, p_Sfinfo.samplerate);
 			alSourceQueueBuffers(p_Source, 1, &bufid);
 		}
+
 		if (alGetError() != AL_NO_ERROR)
 		{
 			throw("error buffering music data");
@@ -100,9 +101,11 @@ void SoundTrack::UpdateBufferStream()
 	if (state != AL_PLAYING && state != AL_PAUSED)
 	{
 		ALint queued;
-
+		alSourcePlay(p_Source);
 		/* If no buffers are queued, playback is finished */
 		alGetSourcei(p_Source, AL_BUFFERS_QUEUED, &queued);
+		//std::cout << queued << std::endl;
+
 		if (queued == 0)
 			return;
 
@@ -125,7 +128,7 @@ void SoundTrack::Play()
 	alSourceRewind(p_Source);
 	//clear buffer
 	alSourcei(p_Source, AL_BUFFER, 0);
-
+	
 	// Filling all 4 buffers with data
 	for (i = 0; i < NUM_BUFFERS; i++)
 	{
@@ -177,6 +180,12 @@ bool SoundTrack::isPlaying()
 	alGetSourcei(p_Source, AL_SOURCE_STATE, &playState);
 	// value is Playing
 	return (playState == AL_PLAYING);
+}
+
+void SoundTrack::SetLooping(const bool& loop)
+{
+	// giving instruction to loop sound effect
+	alSourcei(p_Source, AL_LOOPING, (ALint)loop);
 }
 
 ALint SoundTrack::getSource()

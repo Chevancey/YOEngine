@@ -5,6 +5,7 @@
 #include <cstddef>
 #include <AL/alext.h>
 #include <malloc.h>
+#include <iostream>
 
 class SoundTrack
 {
