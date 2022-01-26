@@ -121,8 +121,7 @@ void DirLight::draw()
 
 void DirLight::lamp()
 {
-	lampShader = new Shader("model.vs", "lamp.frag");
-	lampModel->draw(*lampShader);
+	lampModel->draw(*shader);
 	lampModel->setPosition(position * 30.0f);
 	lampModel->setScale(glm::vec3(3.0f, 3.0f, 3.0f));
 }

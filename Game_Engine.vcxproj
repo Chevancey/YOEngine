@@ -173,6 +173,7 @@
     <ClCompile Include="ShadowCubeMap.cpp" />
     <ClCompile Include="ShadowMap.cpp" />
     <ClCompile Include="PointLightCount.cpp" />
+    <ClCompile Include="Skybox.cpp" />
     <ClCompile Include="SoundEffect.cpp" />
     <ClCompile Include="SoundDevice.cpp" />
     <ClCompile Include="SoundSource.cpp" />
@@ -199,6 +200,7 @@
     <ClInclude Include="Model.h" />
     <ClInclude Include="ShadowCubeMap.h" />
     <ClInclude Include="ShadowMap.h" />
+    <ClInclude Include="Skybox.h" />
     <ClInclude Include="SoundEffect.h" />
     <ClInclude Include="SoundDevice.h" />
     <ClInclude Include="SoundSource.h" />
@@ -216,6 +218,8 @@
     <None Include="shadowCube.frag" />
     <None Include="shadowCube.geom" />
     <None Include="shadowCube.vs" />
+    <None Include="skybox.frag" />
+    <None Include="skybox.vs" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

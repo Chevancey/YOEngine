@@ -25,7 +25,7 @@ bool Window::Init()
     glfwWindowHint(GLFW_OPENGL_FORWARD_COMPAT, GL_TRUE);
     glfwWindowHint(GLFW_RESIZABLE, GL_TRUE);
 
-    windowDef = glfwCreateWindow(Width, Height, Title, NULL, NULL);
+    windowDef = glfwCreateWindow(initWidth, initHeight, Title, NULL, NULL);
     glfwSetKeyCallback(windowDef, key_callback);
     glfwSetFramebufferSizeCallback(windowDef, framebuffer_size_callback);
     glfwSetInputMode(windowDef, GLFW_CURSOR, GLFW_CURSOR_DISABLED);
@@ -58,8 +58,8 @@ bool Window::Init()
 Window::Window(const char* title_, int width_, int height_) 
     : 
     Title(title_),
-    Width(width_),
-    Height(height_)
+    initWidth(width_),
+    initHeight(height_)
 {
     Init();
 }
@@ -107,6 +107,16 @@ void Window::SetMatrices(Shader& ShaderProgram, Camera& camera)
 
 Window::~Window()
 {
-    glfwTerminate();
     glfwDestroyWindow(windowDef);
+    glfwTerminate();
+}
+
+int Window::getWidth()
+{
+    return width;
+}
+
+int Window::getHeight()
+{
+    return height;
 }

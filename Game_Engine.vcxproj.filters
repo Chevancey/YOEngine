@@ -83,6 +83,9 @@
     <ClCompile Include="SpotLightCount.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="Skybox.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Camera.h">
@@ -157,6 +160,9 @@
     <ClInclude Include="SpotLightCount.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="Skybox.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="model.frag">
@@ -181,6 +187,12 @@
       <Filter>Shader</Filter>
     </None>
     <None Include="shadowCube.geom">
+      <Filter>Shader</Filter>
+    </None>
+    <None Include="skybox.vs">
+      <Filter>Shader</Filter>
+    </None>
+    <None Include="skybox.frag">
       <Filter>Shader</Filter>
     </None>
   </ItemGroup>

@@ -5,6 +5,7 @@
 #include <GLFW/glfw3.h>
 #include"Camera.h"
 #include"Shader.h"
+
 class Window
 {
 public:
@@ -17,11 +18,15 @@ public:
     void ResetViewport();
     void SetMatrices(Shader& ShaderProgram, Camera& camera);
     bool closed() { return glfwWindowShouldClose(windowDef); };
+    int getWidth();
+    int getHeight();
 
 private:
+
     int width, height;
-    //int widthUpdate, heightUpdate;
-    int Width, Height;
+
+    int initWidth, initHeight;
     const char* Title;
     bool Init();
+
 };

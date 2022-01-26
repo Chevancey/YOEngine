@@ -8,7 +8,6 @@ SpotLight::SpotLight(glm::vec3 position_, glm::vec3 direction_, float scale_,
 	lampModel = new GameObject(tmpa);
 
 	shader = new Shader("model.vs", "model.frag");
-	lampShader = new Shader("lamp.vs", "lamp.frag");
 
 	index = getSpotCount() - 1;
 
@@ -43,7 +42,7 @@ void SpotLight::print()
 
 void SpotLight::lamp() 
 {
-	lampModel->draw(*lampShader);
+	lampModel->drawDifShader(*shader);
 	lampModel->setPosition(position);
 	lampModel->setScale(glm::vec3(3.0f, 3.0f, 3.0f));
 }

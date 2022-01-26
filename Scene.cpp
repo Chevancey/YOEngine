@@ -73,6 +73,7 @@ SetScene::~SetScene()
 
 void SetScene::DisplayScene(Shader &shaderProgram)
 {
+	shaderProgram.Use();
 	// Here is where we render the objects in the scene.
 	carModel->draw(shaderProgram);
 	carModel2->draw(shaderProgram);

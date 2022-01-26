@@ -39,6 +39,7 @@
 #include "SoundSource.h"
 #include "SoundTrack.h"
 #include "Inputs.h"
+#include "Skybox.h"
 
 
 void KeyCallback(GLFWwindow* window, int key, int scancode, int action, int mode);
@@ -88,12 +89,13 @@ int main()
 	//---------------------------------------------------------------
 	
 	// Creating the lamp shader program (box)
-	//Shader lampShader("lamp.vs", "lamp.frag");
+	Shader lampShader("lamp.vs", "lamp.frag");
 	// Creating the model shader Programs
 	Shader shader("model.vs", "model.frag");
 	//extern Shader shader;
 	// Creating the shadow shader Programs
 	Shader shadow("shadow.vs", "shadow.frag");
+	Shader skyboxShader("skybox.vs", "skybox.frag");
 	//shadow program shadowCube shader program
 	Shader shadowCube("shadowCube.vs", "shadowCube.frag", "shadowCube.geom");
 
@@ -106,6 +108,7 @@ int main()
 	SpotLight spotLight2;
 
 	SetScene sceneOne;
+	Skybox skybox("res/skyboxes/skyboxtry", skyboxShader);
 
 	// Setting necessary game loop variables
 	
@@ -156,6 +159,7 @@ int main()
 	// Game loop
 	while (!windowOne.closed())
 	{
+
 		SoundDevice::get()->setPosition(camera.GetPosition());
 		SoundDevice::get()->SetOrientation(camera.GetFront(), camera.GetUp());
 		SoundDevice::get()->Update();
@@ -168,7 +172,7 @@ int main()
 		DoMovement(deltaTime);
 
 		windowOne.Clear(0.53f,0.81f,0.92f);
-
+		skybox.Draw(skyboxShader, camera, windowOne.getHeight(), windowOne.getWidth());
 		// Day/night calculations
 		xSun = 1.0f * sin(time);
 		ySun = 1.0f * cos(time);
@@ -236,6 +240,7 @@ int main()
 
 		windowOne.ResetViewport();
 		windowOne.SetMatrices(shader, camera);
+
 		
 		a += 0.01f;
 
@@ -285,7 +290,7 @@ int main()
 			pointLight.ModelShadowRender(pointLightPositions, shader, 0);
 		}
 		//pointLight2.print();
-		spotLight2.print();
+		//spotLight2.print();
 
 
 		carPostition += 15.0f * deltaTime;

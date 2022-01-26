@@ -11,7 +11,6 @@ PointLight::PointLight(bool shadowsOn_, bool ifOn_, glm::vec3 position_, float s
 	lampModel = new GameObject(tmpa);
 
 	shader = new Shader("model.vs", "model.frag");
-	lampShader = new Shader("lamp.vs", "lamp.frag");
 
 	index = getPointCount() - 1;
 
@@ -157,8 +156,10 @@ void PointLight::ModelShadowRender(glm::vec3 lightPos, Shader& shaderProgram, in
 	glBindTexture(GL_TEXTURE_CUBE_MAP, depthMap);
 }
 
-void PointLight::lamp() {
-	lampModel->draw(*lampShader);
+void PointLight::lamp() 
+{
+
+	lampModel->drawDifShader(*shader);
 	lampModel->setPosition(position - glm::vec3(0.0f, 0.5f, 0.0f));
 	lampModel->setScale(glm::vec3(3.0f, 3.0f, 3.0f));
 }
