@@ -35,7 +35,7 @@ SetScene::SetScene()
 	chickenModel = std::make_shared<GameObject>(tmpc);
 	//chickenModel = new Model(tmpc);
 
-	char tmpd[] = "res/models/floor/woodsurface.obj";
+	char tmpd[] = "res/models/floor/LandScape.obj";
 	floorModel = std::make_shared<GameObject>(tmpd);
 	//floorModel = new GameObject(tmpd);
 
@@ -139,8 +139,8 @@ void SetScene::DisplayScene(Shader &shaderProgram)
 
 
 	floorModel->draw(shaderProgram);
-	floorModel->setPosition(glm::vec3(0.0f, 0.0f, 0.0f));
-	floorModel->setScale(glm::vec3(5.0f, 5.0f, 5.0f));
+	floorModel->setPosition(glm::vec3(0.0f, 0.0f, 20.0f));
+	floorModel->setScale(glm::vec3(250.0f,250.0f, 250.0f));
 	floorModel->setRotation(glm::vec3(0.0f, 0.0f, 0.0f));
 
 	//barnModel->draw();

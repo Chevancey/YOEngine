@@ -12,7 +12,7 @@ class DirLight : public Entity
 public:
 	DirLight(bool shadowsOn_ = true, bool ifOn_ = true, glm::vec3 position_ = glm::vec3(0.0f, 1.0f, 0.0f),
 			 glm::vec3 diffuse_ = glm::vec3(0.7f, 0.7f, 0.7f), glm::vec3 specular_ = glm::vec3(0.0f, 0.0f, 0.0f), 
-			 glm::vec3 ambient_ = glm::vec3(0.25f, 0.25f, 0.25f));
+			 glm::vec3 ambient_ = glm::vec3(0.15f, 0.15f, 0.15f));
 	
 	~DirLight();
 

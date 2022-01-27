@@ -1,6 +1,6 @@
 #include "Skybox.h"
 
-Skybox::Skybox(const char* path, Shader &shader)
+Skybox::Skybox(const char* path, const char* format, Shader &shader)
 {
 	shader.Use();
 	shader.setInt("skybox", 0);
@@ -24,12 +24,12 @@ Skybox::Skybox(const char* path, Shader &shader)
 	// All the faces of the cubemap (make sure they are in this exact order)
 	std::string facesCubemap[6] =
 	{
-		pathToSkybox + "/right.png",
-		pathToSkybox + "/left.png",
-		pathToSkybox + "/top.png",
-		pathToSkybox + "/bottom.png",
-		pathToSkybox + "/front.png",
-		pathToSkybox + "/back.png"
+		pathToSkybox + "/right" + format,
+		pathToSkybox + "/left" + format,
+		pathToSkybox + "/top" + format,
+		pathToSkybox + "/bottom" + format,
+		pathToSkybox + "/front" + format,
+		pathToSkybox + "/back" + format
 	};
 
 

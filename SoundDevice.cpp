@@ -10,9 +10,10 @@ SoundDevice* SoundDevice::get()
 
 void SoundDevice::Init()
 {
-
 	if (_instance == nullptr)
+	{
 		_instance = new SoundDevice();
+	}
 }
 
 SoundDevice::SoundDevice() 

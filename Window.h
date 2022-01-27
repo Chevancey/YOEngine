@@ -18,10 +18,10 @@ public:
     void Update();
     void ResetViewport();
     void SetMatrices(Shader& ShaderProgram, Shader& skyboxShader, Camera& camera);
-    bool closed() { return glfwWindowShouldClose(windowDef); };
+    void Close();
     int getWidth();
     int getHeight();
-
+    bool closed();
 private:
 
     GLint width, height;

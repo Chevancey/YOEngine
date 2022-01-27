@@ -2,11 +2,13 @@
 
 #include "glm/gtx/string_cast.hpp""
 
-static void key_callback(GLFWwindow* window, int key, int scancode, int action, int mods)
-{
-    if (key == GLFW_KEY_ESCAPE && action == GLFW_PRESS)
-        glfwSetWindowShouldClose(window, GLFW_TRUE);
-}
+//static void key_callback(GLFWwindow* window, int key, int scancode, int action, int mods)
+//{
+//    if (key == GLFW_KEY_ESCAPE && action == GLFW_PRESS)
+//    {
+//        glfwSetWindowShouldClose(window, GLFW_TRUE);
+//    }
+//}
 
 void framebuffer_size_callback(GLFWwindow* window, int width, int height)
 {
@@ -28,7 +30,7 @@ bool Window::Init()
     glfwWindowHint(GLFW_RESIZABLE, GL_TRUE);
 
     windowDef = glfwCreateWindow(initWidth, initHeight, Title, NULL, NULL);
-    glfwSetKeyCallback(windowDef, key_callback);
+    //glfwSetKeyCallback(windowDef, key_callback);
     glfwSetFramebufferSizeCallback(windowDef, framebuffer_size_callback);
     glfwSetInputMode(windowDef, GLFW_CURSOR, GLFW_CURSOR_DISABLED);
     glfwMakeContextCurrent(windowDef);
@@ -96,7 +98,7 @@ void Window::SetMatrices(Shader& ShaderProgram, Shader& skyboxShader, Camera& ca
 	glm::mat4 view(1);
 	view = camera.GetViewMatrix();
 
-    glm::mat4 projection = glm::perspective(45.0f, (GLfloat)width / (GLfloat)height, 0.1f, 200.0f);
+    glm::mat4 projection = glm::perspective(45.0f, (GLfloat)width / (GLfloat)height, 0.1f, 500.0f);
 
 	GLint viewPosLoc = glGetUniformLocation(ShaderProgram.Program, "viewPos");
 	glUniform3f(viewPosLoc, camera.GetPosition().x, camera.GetPosition().y, camera.GetPosition().z);
@@ -115,6 +117,16 @@ void Window::SetMatrices(Shader& ShaderProgram, Shader& skyboxShader, Camera& ca
     skyboxShader.setMat4("projection", projection);
     glDepthFunc(GL_LESS);
     ShaderProgram.Use();
+}
+
+void Window::Close()
+{
+    glfwSetWindowShouldClose(windowDef, GLFW_TRUE);
+}
+
+bool Window::closed()
+{
+    return glfwWindowShouldClose(windowDef);
 }
 
 Window::~Window()

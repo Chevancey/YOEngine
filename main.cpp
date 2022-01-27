@@ -40,11 +40,13 @@
 #include "SoundTrack.h"
 #include "Inputs.h"
 #include "Skybox.h"
+#include "SphereCollider.h"
+#include "CollisionCheck.h"
 
 
 void KeyCallback(GLFWwindow* window, int key, int scancode, int action, int mode);
 void MouseCallback(GLFWwindow* window, double xPos, double yPos);
-void DoMovement(double deltaTime);
+void DoMovement(double deltaTime, Inputs& input);
 
 Camera camera(glm::vec3(10.0f, 7.0f, 50.0f));
 
@@ -53,8 +55,8 @@ const GLuint WIDTH = 1536, HEIGHT = 864;
 int SCREEN_WIDTH, SCREEN_HEIGHT;
 
 //Camera and inputs variables set up
-GLfloat lastX = WIDTH / 2.0f;
-GLfloat lastY = HEIGHT / 2.0f;
+GLfloat lastX = WIDTH;
+GLfloat lastY = HEIGHT;
 bool keys[1024];
 bool firstMouse = true;
 
@@ -78,12 +80,13 @@ int main()
 	// boot up time (uncoment this as well as the results before the while loop if you want the time)
 	//std::chrono::steady_clock::time_point time1 = std::chrono::high_resolution_clock::now();
 
+	//Window windowOne("Yo Game Engine", 1536, 864);
 	Window windowOne("Yo Game Engine", 1536, 864);
-
-	//KeyInput input(std::vector<int>(1,2));
-	//input.setupKeyInputs(windowOne);
-	//input;
-	glfwSetKeyCallback(windowOne.windowDef, KeyCallback);
+	Inputs input(windowOne, camera);
+	////KeyInput input(std::vector<int>(1,2));
+	////input.setupKeyInputs(windowOne);
+	//Inputs input(windowOne, camera);
+	//glfwSetKeyCallback(windowOne.windowDef, KeyCallback);
 	glfwSetCursorPosCallback(windowOne.windowDef, MouseCallback);
 
 	//---------------------------------------------------------------
@@ -108,7 +111,7 @@ int main()
 	SpotLight spotLight2;
 
 	SetScene sceneOne;
-	Skybox skybox("res/skyboxes/green", skyboxShader);
+	Skybox skybox("res/skyboxes/night", ".jpg", skyboxShader);
 
 	// Setting necessary game loop variables
 	
@@ -140,6 +143,7 @@ int main()
 	// Sound Track
 	SoundTrack mySoundTrack("res/sound/forest.wav");
 	mySoundTrack.Play();
+	//mySoundTrack.SetLooping(true);
 	// Sound Effects
 	uint32_t sound1 = SoundEffect::get()->addSoundEffect("res/sound/car.wav");
 	uint32_t sound2 = SoundEffect::get()->addSoundEffect("res/sound/chicken.wav");
@@ -155,7 +159,8 @@ int main()
 	SoundSource chickenSound;
 	chickenSound.Play(sound2);
 	chickenSound.SetLooping(true);
-
+	SphereCollider cameraCollider;
+	SphereCollider paintingCollider;
 	// Game loop
 	while (!windowOne.closed())
 	{
@@ -169,7 +174,11 @@ int main()
 		double initialTime = glfwGetTime();
 		deltaTime = initialTime - finalTime;
 
-		DoMovement(deltaTime);
+		DoMovement(deltaTime, input);
+		//camera.MouseMovement(input.xOffset, input.yOffset, true);
+
+		//int present = glfwJoystickPresent(GLFW_JOYSTICK_1);
+		//std::cout << present << std::endl;
 
 		windowOne.Clear(0.53f,0.81f,0.92f);
 
@@ -177,18 +186,18 @@ int main()
 		xSun = 1.0f * sin(time);
 		ySun = 1.0f * cos(time);
 		zSun = 1.0f * -sin(timeS);
-		time += 0.15f * deltaTime;
+		//time += 0.15f * deltaTime;
 		// time
-		//if (timeForward == 1) {
-		//	time += 0.75f * deltaTime;
-		//}
-		//else if (timeForward == -1) {
-		//	time -= 0.75f * deltaTime;
-		//}
-		//else 
-		//{
-		//	time = time;
-		//}
+		if (timeForward == 1) {
+			time += 0.75f * deltaTime;
+		}
+		else if (timeForward == -1) {
+			time -= 0.75f * deltaTime;
+		}
+		else 
+		{
+			time = time;
+		}
 
 		// light direction
 		if (timeSolstice == 1) {
@@ -227,6 +236,12 @@ int main()
 		{
 			pointLightPositions = glm::vec3(camera.GetPosition().x, camera.GetPosition().y, camera.GetPosition().z);
 		}
+		
+		cameraCollider.center = glm::vec3(camera.GetPosition().x, camera.GetPosition().y, camera.GetPosition().z);
+		if (ColliderCheck::get()->SphereToSphere(&cameraCollider, &paintingCollider))
+		{
+			std::cout << "IT WORRRKKKS" << std::endl;
+		}
 
 		// Draw to depth shader _____________________________________________________________________________
 		//seting up necessary passes to the shadow shaderand them then drawing the scene to the shadow shader
@@ -241,7 +256,6 @@ int main()
 		windowOne.ResetViewport();
 		windowOne.SetMatrices(shader, skyboxShader, camera);
 
-		
 		a += 0.01f;
 
 		if (isSun) 
@@ -341,6 +355,10 @@ int main()
 		finalTime = initialTime;
 		// Swap the screen buffers
 		//glfwSwapBuffers(windowOne.windowDef);
+		if (input.keys[GLFW_KEY_ESCAPE]) 
+		{
+			windowOne.Close();
+		}
 		windowOne.Update();
 	}
 
@@ -349,40 +367,40 @@ int main()
 	return 1;
 }
 
-void DoMovement(double deltaTime)
+void DoMovement(double deltaTime, Inputs &input)
 {
 	// Key movement processed
-	if (keys[GLFW_KEY_W])
+	if (input.keys[GLFW_KEY_W])
 	{
 		camera.ProcessKeyboard(FORWARD, deltaTime);
 	}
 
-	if (keys[GLFW_KEY_S])
+	if (input.keys[GLFW_KEY_S])
 	{
 		camera.ProcessKeyboard(BACKWARD, deltaTime);
 	}
 
-	if (keys[GLFW_KEY_A])
+	if (input.keys[GLFW_KEY_A])
 	{
 		camera.ProcessKeyboard(LEFT, deltaTime);
 	}
 
-	if (keys[GLFW_KEY_D])
+	if (input.keys[GLFW_KEY_D])
 	{
 		camera.ProcessKeyboard(RIGHT, deltaTime);
 	}
 
-	if (keys[GLFW_KEY_SPACE])
+	if (input.keys[GLFW_KEY_SPACE])
 	{
 		camera.ProcessKeyboard(UP, deltaTime);
 	}
 
-	if (keys[GLFW_KEY_LEFT_SHIFT])
+	if (input.keys[GLFW_KEY_LEFT_SHIFT])
 	{
 		camera.ProcessKeyboard(DOWN, deltaTime);
 	}
 
-	if (keys[GLFW_KEY_F])
+	if (input.keys[GLFW_KEY_F])
 	{
 		glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);
 	}
@@ -391,11 +409,11 @@ void DoMovement(double deltaTime)
 		glPolygonMode(GL_FRONT_AND_BACK, GL_FILL);
 	}
 
-	if (keys[GLFW_KEY_RIGHT])
+	if (input.keys[GLFW_KEY_RIGHT])
 	{
 		timeForward = 1;
 	}
-	else if (keys[GLFW_KEY_LEFT])
+	else if (input.keys[GLFW_KEY_LEFT])
 	{
 		timeForward = -1;
 	}
@@ -404,11 +422,11 @@ void DoMovement(double deltaTime)
 		timeForward = 0;
 	}
 
-	if (keys[GLFW_KEY_UP])
+	if (input.keys[GLFW_KEY_UP])
 	{
 		timeSolstice = 1;
 	}
-	else if (keys[GLFW_KEY_DOWN])
+	else if (input.keys[GLFW_KEY_DOWN])
 	{
 		timeSolstice = -1;
 	}
@@ -418,25 +436,25 @@ void DoMovement(double deltaTime)
 	}
 }
 
-void KeyCallback(GLFWwindow *window, int key, int scancode, int action, int mode)
-{
-	if (GLFW_KEY_ESCAPE == key && GLFW_PRESS == action)
-	{
-		glfwSetWindowShouldClose(window, GL_TRUE);
-	}
-	// all available keys are assigned
-	if (key >= 0 && key < 1024)
-	{
-		if (action == GLFW_PRESS)
-		{
-			keys[key] = true;
-		}
-		if (action == GLFW_RELEASE)
-		{
-			keys[key] = false;
-		}
-	}
-}
+//void KeyCallback(GLFWwindow *window, int key, int scancode, int action, int mode)
+//{
+//	if (GLFW_KEY_ESCAPE == key && GLFW_PRESS == action)
+//	{
+//		glfwSetWindowShouldClose(window, GL_TRUE);
+//	}
+//	// all available keys are assigned
+//	if (key >= 0 && key < 1024)
+//	{
+//		if (action == GLFW_PRESS)
+//		{
+//			keys[key] = true;
+//		}
+//		if (action == GLFW_RELEASE)
+//		{
+//			keys[key] = false;
+//		}
+//	}
+//}
 
 void MouseCallback(GLFWwindow* window, double xPos, double yPos)
 {

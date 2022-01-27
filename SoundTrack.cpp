@@ -184,7 +184,7 @@ bool SoundTrack::isPlaying()
 
 void SoundTrack::SetLooping(const bool& loop)
 {
-	// giving instruction to loop sound effect
+	// giving instruction to loop music
 	alSourcei(p_Source, AL_LOOPING, (ALint)loop);
 }
 

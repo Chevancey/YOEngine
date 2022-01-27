@@ -1,29 +1,29 @@
-//#pragma once
-//
-////STD
-//#include <memory>
-//#include <map>
-//#include <vector>
-//#include <algorithm>
-//#include <iostream>
-//
-////GlEW
-//#include <GL/glew.h>
-//
-//// GLFW
-//#include <GLFW/glfw3.h>
-//
-////GLM
-//#include <glm/glm.hpp>
-//#include <glm/gtc/matrix_transform.hpp>
-//#include <glm/gtc/type_ptr.hpp>
-//#include <glm/gtx/string_cast.hpp>
-//
-////#include "Camera.h"
-//#include "Window.h"
-//#include <map>
-//#include <vector>
-//
+#pragma once
+
+//STD
+#include <memory>
+#include <map>
+#include <vector>
+#include <algorithm>
+#include <iostream>
+
+//GlEW
+#include <GL/glew.h>
+
+// GLFW
+#include <GLFW/glfw3.h>
+
+//GLM
+#include <glm/glm.hpp>
+#include <glm/gtc/matrix_transform.hpp>
+#include <glm/gtc/type_ptr.hpp>
+#include <glm/gtx/string_cast.hpp>
+
+//#include "Camera.h"
+#include "Window.h"
+#include <map>
+#include <vector>
+
 //class KeyInput {
 //    // Main KeyInput functionality
 //public:
@@ -55,32 +55,42 @@
 //    // Keep a list of all KeyInput instances and notify them all of key events
 //    static std::vector<KeyInput*> _instances;
 //};
-//
-////class Inputs{
-////public:
-////
-////	Inputs(Window& window_, Camera& camera);
-////	~Inputs();
-////
-////	int height, width;
-////
-////	GLfloat lastX = width / 2.0f;
-////	GLfloat lastY = height / 2.0f;
-////
-////	bool keys[1024];
-////	bool firstMouse;
-////
-////	void DoMovement(double deltaTime);
-////
-////private:
-////
-////	static void KeyCallbackStatic(GLFWwindow* window, int key, int scancode, int action, int mode);
-////	void KeyCallback(GLFWwindow* window, int key, int scancode, int action, int mode);
-////
-////	static void MouseCallbackStatic(GLFWwindow* window, double xPos, double yPos);
-////	void MouseCallback(GLFWwindow* window, double xPos, double yPos);
-////
-////	Window* currentWindow;
-////	Camera* currentCamera;
-////
-////};
+
+class Inputs{
+public:
+
+	Inputs(Window& window_, Camera& camera_);
+	~Inputs();
+
+	//static int height, width;
+
+	static float lastX;
+	static float lastY;
+
+	//static float xOffset;
+	//static float yOffset;
+
+	//GLfloat xOffset;
+	//GLfloat yOffset;
+	//GLfloat lastX;
+	//GLfloat lastY;
+
+	static bool keys[1024];
+	static bool firstMouse;
+
+	float getX();
+	float getY();
+	//void DoMovement(double deltaTime);
+
+private:
+
+	static void KeyCallbackStatic(GLFWwindow* window, int key, int scancode, int action, int mode);
+	void KeyCallback(GLFWwindow* window, int key, int scancode, int action, int mode);
+
+	static void MouseCallbackStatic(GLFWwindow* window, double xPos, double yPos);
+	void MouseCallback(GLFWwindow* window, double xPos, double yPos);
+
+	Window* currentWindow;
+	Camera* currentCamera;
+
+};

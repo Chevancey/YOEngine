@@ -19,7 +19,7 @@
 class Skybox 
 {
 public:
-	Skybox(const char* path, Shader& shader);
+	Skybox(const char* path, const char* format, Shader& shader);
 	~Skybox();
 	void Draw(Shader& shader, Camera& camera, int widowWidth, int windowHeight);
 private:

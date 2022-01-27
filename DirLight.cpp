@@ -111,7 +111,7 @@ void DirLight::draw()
 	else
 	{
 		shader->setVec3("dirLight.position", position.x, position.y, position.z);
-		shader->setVec3("dirLight.ambient", 0.0f, 0.0f, 0.0f);
+		shader->setVec3("dirLight.ambient", 0.15f, 0.15f, 0.15f);
 		shader->setVec3("dirLight.diffuse", 0.0f, 0.0f, 0.0f);
 		shader->setVec3("dirLight.specular", 0.0f, 0.0f, 0.0f);
 
