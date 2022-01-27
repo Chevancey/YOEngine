@@ -1,4 +1,5 @@
 #pragma once
+#include <string>
 #include <iostream>
 //GLFW
 #include <GL/glew.h>
@@ -16,16 +17,17 @@ public:
     void Clear(float r, float g, float b);
     void Update();
     void ResetViewport();
-    void SetMatrices(Shader& ShaderProgram, Camera& camera);
+    void SetMatrices(Shader& ShaderProgram, Shader& skyboxShader, Camera& camera);
     bool closed() { return glfwWindowShouldClose(windowDef); };
     int getWidth();
     int getHeight();
 
 private:
 
-    int width, height;
+    GLint width, height;
 
     int initWidth, initHeight;
+
     const char* Title;
     bool Init();
 

@@ -24,12 +24,12 @@ Skybox::Skybox(const char* path, Shader &shader)
 	// All the faces of the cubemap (make sure they are in this exact order)
 	std::string facesCubemap[6] =
 	{
-		pathToSkybox + "/right.jpg",
-		pathToSkybox + "/left.jpg",
-		pathToSkybox + "/top.jpg",
-		pathToSkybox + "/bottom.jpg",
-		pathToSkybox + "/front.jpg",
-		pathToSkybox + "/back.jpg"
+		pathToSkybox + "/right.png",
+		pathToSkybox + "/left.png",
+		pathToSkybox + "/top.png",
+		pathToSkybox + "/bottom.png",
+		pathToSkybox + "/front.png",
+		pathToSkybox + "/back.png"
 	};
 
 
@@ -42,7 +42,6 @@ Skybox::Skybox(const char* path, Shader &shader)
 	glTexParameteri(GL_TEXTURE_CUBE_MAP, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
 	glTexParameteri(GL_TEXTURE_CUBE_MAP, GL_TEXTURE_WRAP_R, GL_CLAMP_TO_EDGE);
 
- 
 	//glEnable(GL_TEXTURE_CUBE_MAP_SEAMLESS);
 
 	for (unsigned int i = 0; i < 6; i++)
@@ -68,18 +67,7 @@ Skybox::~Skybox() {}
 void Skybox::Draw(Shader& shader, Camera& camera, int windowWidth, int windowHeight)
 {
 	glDepthFunc(GL_EQUAL);
-
 	shader.Use();
-	GLfloat w = (1920 / 1.25);
-	GLfloat h = (1080 / 1.25);
-
-	glm::mat4 view(1.0f);
-	glm::mat4 projection(1.0f);
-	view = glm::mat4(glm::mat3(glm::lookAt(camera.GetPosition(), camera.GetPosition() + camera.GetFront(), camera.GetPosition())));
-	projection = glm::perspective(glm::radians(45.0f), w / h, 0.1f, 200.0f);
-	shader.setMat4("view", view);
-	shader.setMat4("projection", projection);
-
 	glBindVertexArray(skyboxVAO);
 	glActiveTexture(GL_TEXTURE0);
 	glBindTexture(GL_TEXTURE_CUBE_MAP, cubemapTexture);

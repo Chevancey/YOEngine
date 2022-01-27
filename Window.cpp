@@ -1,5 +1,7 @@
 #include "Window.h"
 
+#include "glm/gtx/string_cast.hpp""
+
 static void key_callback(GLFWwindow* window, int key, int scancode, int action, int mods)
 {
     if (key == GLFW_KEY_ESCAPE && action == GLFW_PRESS)
@@ -86,7 +88,7 @@ void Window::ResetViewport()
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 }
 
-void Window::SetMatrices(Shader& ShaderProgram, Camera& camera)
+void Window::SetMatrices(Shader& ShaderProgram, Shader& skyboxShader, Camera& camera)
 {
     glfwGetFramebufferSize(windowDef, &width, &height);
 
@@ -103,6 +105,16 @@ void Window::SetMatrices(Shader& ShaderProgram, Camera& camera)
 	glUniformMatrix4fv(glGetUniformLocation(ShaderProgram.Program, "view"), 1, GL_FALSE, glm::value_ptr(view));
 
 	glUniform1f(glGetUniformLocation(ShaderProgram.Program, "material.shininess"), 32.0f);
+
+    //---------------------------------------------------------------
+
+    glDepthFunc(GL_EQUAL);
+    skyboxShader.Use();
+    view = glm::mat4(glm::mat3(glm::lookAt(camera.GetPosition(), camera.GetPosition() + camera.GetFront(), camera.GetUp())));
+    skyboxShader.setMat4("view", view);
+    skyboxShader.setMat4("projection", projection);
+    glDepthFunc(GL_LESS);
+    ShaderProgram.Use();
 }
 
 Window::~Window()
@@ -111,12 +123,12 @@ Window::~Window()
     glfwTerminate();
 }
 
-int Window::getWidth()
+GLint Window::getWidth()
 {
     return width;
 }
 
-int Window::getHeight()
+GLint Window::getHeight()
 {
     return height;
 }

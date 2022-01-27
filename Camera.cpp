@@ -1,14 +1,4 @@
 #pragma once
-
-#include <vector>
-
-// GLEW
-#include <GL/glew.h>
-
-//GLM
-#include <glm/glm.hpp>
-#include <glm/gtc/matrix_transform.hpp>
-
 #include "Camera.h"
 
 //enum for movement vectors
@@ -102,12 +92,13 @@ glm::vec3 Camera::GetPosition()
 glm::vec3 Camera::GetFront() {
 
 	return this->front;
-
+	//return glm::vec3(0.0f, 0.0f, -1.0f);
 }
 
 glm::vec3 Camera::GetUp() {
 
 	return this->up;
+	//return glm::vec3(0.0f, 1.0f, 0.0f);
 
 }
 

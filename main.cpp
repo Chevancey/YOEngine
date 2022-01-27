@@ -49,7 +49,7 @@ void DoMovement(double deltaTime);
 Camera camera(glm::vec3(10.0f, 7.0f, 50.0f));
 
 // Window dimensions
-const GLuint WIDTH = 1920 / 1.25, HEIGHT = 1080 / 1.25;
+const GLuint WIDTH = 1536, HEIGHT = 864;
 int SCREEN_WIDTH, SCREEN_HEIGHT;
 
 //Camera and inputs variables set up
@@ -78,7 +78,7 @@ int main()
 	// boot up time (uncoment this as well as the results before the while loop if you want the time)
 	//std::chrono::steady_clock::time_point time1 = std::chrono::high_resolution_clock::now();
 
-	Window windowOne("Yo Game Engine", 1920 / 1.25, 1080 / 1.25);
+	Window windowOne("Yo Game Engine", 1536, 864);
 
 	//KeyInput input(std::vector<int>(1,2));
 	//input.setupKeyInputs(windowOne);
@@ -89,13 +89,13 @@ int main()
 	//---------------------------------------------------------------
 	
 	// Creating the lamp shader program (box)
-	Shader lampShader("lamp.vs", "lamp.frag");
+	//Shader lampShader("lamp.vs", "lamp.frag");
 	// Creating the model shader Programs
 	Shader shader("model.vs", "model.frag");
-	//extern Shader shader;
+	//shader
+	Shader skyboxShader("skybox.vs", "skybox.frag");
 	// Creating the shadow shader Programs
 	Shader shadow("shadow.vs", "shadow.frag");
-	Shader skyboxShader("skybox.vs", "skybox.frag");
 	//shadow program shadowCube shader program
 	Shader shadowCube("shadowCube.vs", "shadowCube.frag", "shadowCube.geom");
 
@@ -108,7 +108,7 @@ int main()
 	SpotLight spotLight2;
 
 	SetScene sceneOne;
-	Skybox skybox("res/skyboxes/skyboxtry", skyboxShader);
+	Skybox skybox("res/skyboxes/green", skyboxShader);
 
 	// Setting necessary game loop variables
 	
@@ -172,23 +172,23 @@ int main()
 		DoMovement(deltaTime);
 
 		windowOne.Clear(0.53f,0.81f,0.92f);
-		skybox.Draw(skyboxShader, camera, windowOne.getHeight(), windowOne.getWidth());
+
 		// Day/night calculations
 		xSun = 1.0f * sin(time);
 		ySun = 1.0f * cos(time);
 		zSun = 1.0f * -sin(timeS);
-
+		time += 0.15f * deltaTime;
 		// time
-		if (timeForward == 1) {
-			time += 0.75f * deltaTime;
-		}
-		else if (timeForward == -1) {
-			time -= 0.75f * deltaTime;
-		}
-		else 
-		{
-			time = time;
-		}
+		//if (timeForward == 1) {
+		//	time += 0.75f * deltaTime;
+		//}
+		//else if (timeForward == -1) {
+		//	time -= 0.75f * deltaTime;
+		//}
+		//else 
+		//{
+		//	time = time;
+		//}
 
 		// light direction
 		if (timeSolstice == 1) {
@@ -239,7 +239,7 @@ int main()
 		// Draw to normal shader ____________________________________________________________________________
 
 		windowOne.ResetViewport();
-		windowOne.SetMatrices(shader, camera);
+		windowOne.SetMatrices(shader, skyboxShader, camera);
 
 		
 		a += 0.01f;
@@ -334,7 +334,7 @@ int main()
 
 		//finaly, we render the scene as normal!
 		sceneOne.DisplayScene(shader);
-
+		skybox.Draw(skyboxShader, camera, windowOne.getHeight(), windowOne.getWidth());
 		//---------------------------------------------------------------------------------
 
 		// time elapsed
