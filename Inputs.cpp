@@ -1,70 +1,26 @@
 #include "Inputs.h"
 
-
-//std::vector<KeyInput*> KeyInput::_instances;
-//
-//KeyInput::KeyInput(std::vector<int> keysToMonitor) : _isEnabled(true) {
-//    for (int key : keysToMonitor) {
-//        _keys[key] = false;
-//    }
-//     Add this instance to the list of instances
-//    KeyInput::_instances.push_back(this);
-//}
-//
-//KeyInput::~KeyInput() {
-//     Remove this instance from the list of instances
-//    _instances.erase(std::remove(_instances.begin(), _instances.end(), this), _instances.end());
-//}
-//
-//bool KeyInput::getIsKeyDown(int key) {
-//    bool result = false;
-//    if (_isEnabled) {
-//        std::map<int, bool>::iterator it = _keys.find(key);
-//        if (it != _keys.end()) {
-//            result = _keys[key];
-//        }
-//    }
-//    return result;
-//}
-//
-//void KeyInput::setIsKeyDown(int key, bool isDown) {
-//    std::map<int, bool>::iterator it = _keys.find(key);
-//    if (it != _keys.end()) {
-//        _keys[key] = isDown;
-//    }
-//}
-//
-//void KeyInput::setupKeyInputs(Window& window) {
-//    glfwSetKeyCallback(window.windowDef, KeyInput::callback);
-//}
-//
-//void KeyInput::callback(GLFWwindow* window, int key, int scancode, int action, int mods) {
-//     Send key event to all KeyInput instances
-//    for (KeyInput* keyInput : _instances) {
-//        std::cout << std::to_string(key) << std::endl;
-//        keyInput->setIsKeyDown(key, action != GLFW_RELEASE);
-//    }
-//}
-
 bool Inputs::keys[1024] = { false };
 bool Inputs::firstMouse = true;
-float Inputs::lastX = 1536.0f;
-float Inputs::lastY = 864.0f;
-//float Inputs::xOffset;
-//float Inputs::yOffset;
+//
+//GLfloat Inputs::lastX = 1536.0f;
+//GLfloat Inputs::lastY = 864.0f;
+//GLfloat Inputs::xOffset;
+//GLfloat Inputs::yOffset;
+
 
 Inputs::Inputs(Window& window_, Camera& camera_)
 	:
-	//currentWindow(&window_),
+	currentWindow(&window_),
 	currentCamera(&camera_)
 {
-	currentWindow = &window_;
+
 	//currentWindow = window_;
 	//width = currentWindow->getWidth();
 	//height = currentWindow->getHeight();
 
 	glfwSetKeyCallback(currentWindow->windowDef, KeyCallbackStatic);
-	glfwSetCursorPosCallback(currentWindow->windowDef, MouseCallbackStatic);
+	//glfwSetCursorPosCallback(currentWindow->windowDef, MouseCallback);
 }
 
 Inputs::~Inputs()
@@ -93,32 +49,37 @@ void Inputs::KeyCallback(GLFWwindow* window, int key, int scancode, int action, 
 	}
 }
 
-void Inputs::MouseCallbackStatic(GLFWwindow* window, double xPos, double yPos)
-{
-	Inputs* that = static_cast<Inputs*>(glfwGetWindowUserPointer(window));
-	that->MouseCallback(window, xPos, yPos);
-}
+//void Inputs::MouseCallbackStatic(GLFWwindow* window, double xPos, double yPos)
+//{
+//	Inputs* that = static_cast<Inputs*>(glfwGetWindowUserPointer(window));
+//	that->MouseCallback(window, xPos, yPos);
+//}
 
-void Inputs::MouseCallback(GLFWwindow* window, double xPos, double yPos)
-{
-	// mouse inputs captured
-	if (firstMouse)
-	{
-		lastX = xPos;
-		lastY = yPos;
-		firstMouse = false;
-	}
+//void Inputs::MouseCallback(GLFWwindow* window, double xPos, double yPos)
+//{
+//	// mouse inputs captured
+//	if (firstMouse)
+//	{
+//		lastX = xPos;
+//		lastY = yPos;
+//		firstMouse = false;
+//	}
+//
+//	xOffset = xPos - lastX;
+//	yOffset = lastY - yPos;
+//
+//	lastX = xPos;
+//	lastY = yPos;
+//	//getX(xOffset);
+//	currentCamera->MouseMovement(xOffset, yOffset, true);
+//}
 
-	GLfloat xOffset = xPos - lastX;
-	GLfloat yOffset = lastY - yPos;
-
-	lastX = xPos;
-	lastY = yPos;
-	
-	currentCamera->MouseMovement(xOffset, yOffset, true);
-}
-
-//float Inputs::getX() 
+//void Inputs::getX(GLfloat x)
+//{
+//	xpos = x;
+//}
+//
+//float Inputs::getX()
 //{
 //	return xOffset;
 //}

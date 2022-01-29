@@ -57,8 +57,8 @@ int SCREEN_WIDTH, SCREEN_HEIGHT;
 //Camera and inputs variables set up
 GLfloat lastX = WIDTH;
 GLfloat lastY = HEIGHT;
-bool keys[1024];
 bool firstMouse = true;
+
 
 double deltaTime = 0.0f;
 double lastFrame = 0.0f;
@@ -80,14 +80,9 @@ int main()
 	// boot up time (uncoment this as well as the results before the while loop if you want the time)
 	//std::chrono::steady_clock::time_point time1 = std::chrono::high_resolution_clock::now();
 
-	//Window windowOne("Yo Game Engine", 1536, 864);
-	Window windowOne("Yo Game Engine", 1536, 864);
-	Inputs input(windowOne, camera);
-	////KeyInput input(std::vector<int>(1,2));
-	////input.setupKeyInputs(windowOne);
-	//Inputs input(windowOne, camera);
-	//glfwSetKeyCallback(windowOne.windowDef, KeyCallback);
-	glfwSetCursorPosCallback(windowOne.windowDef, MouseCallback);
+	Window window("Yo Game Engine", 1536, 864);
+	Inputs input(window, camera);
+	glfwSetCursorPosCallback(window.windowDef, MouseCallback);
 
 	//---------------------------------------------------------------
 	
@@ -162,7 +157,7 @@ int main()
 	SphereCollider cameraCollider;
 	SphereCollider paintingCollider;
 	// Game loop
-	while (!windowOne.closed())
+	while (!window.closed())
 	{
 
 		SoundDevice::get()->setPosition(camera.GetPosition());
@@ -173,15 +168,15 @@ int main()
 
 		double initialTime = glfwGetTime();
 		deltaTime = initialTime - finalTime;
-
+		const GLuint WIDTH = window.getWidth(), HEIGHT = window.getHeight();
 		DoMovement(deltaTime, input);
-		//camera.MouseMovement(input.xOffset, input.yOffset, true);
+		//camera.MouseMovement(input.getX(), input.getY(), true);
 
 		//int present = glfwJoystickPresent(GLFW_JOYSTICK_1);
 		//std::cout << present << std::endl;
 
-		windowOne.Clear(0.53f,0.81f,0.92f);
-
+		window.Clear(0.53f,0.81f,0.92f);
+		//std::cout << input.xpos << std::endl;
 		// Day/night calculations
 		xSun = 1.0f * sin(time);
 		ySun = 1.0f * cos(time);
@@ -215,9 +210,9 @@ int main()
 		glm::vec3 lightPos = glm::vec3(xSun, ySun, zSun);
 
 		// switch light handling
-		bool tCurrentlyPressed = glfwGetKey(windowOne.windowDef, GLFW_KEY_T) == GLFW_PRESS;
+		bool tCurrentlyPressed = glfwGetKey(window.windowDef, GLFW_KEY_T) == GLFW_PRESS;
 
-		bool rCurrentlyPressed = glfwGetKey(windowOne.windowDef, GLFW_KEY_R) == GLFW_PRESS;
+		bool rCurrentlyPressed = glfwGetKey(window.windowDef, GLFW_KEY_R) == GLFW_PRESS;
 
 		// on and off torch system, as if it was not done this way it would have caused flickering
 		if (!tPressed && tCurrentlyPressed)
@@ -238,9 +233,9 @@ int main()
 		}
 		
 		cameraCollider.center = glm::vec3(camera.GetPosition().x, camera.GetPosition().y, camera.GetPosition().z);
+
 		if (ColliderCheck::get()->SphereToSphere(&cameraCollider, &paintingCollider))
 		{
-			std::cout << "IT WORRRKKKS" << std::endl;
 		}
 
 		// Draw to depth shader _____________________________________________________________________________
@@ -253,8 +248,8 @@ int main()
 		sceneOne.DisplayScene(shadowCube);
 		// Draw to normal shader ____________________________________________________________________________
 
-		windowOne.ResetViewport();
-		windowOne.SetMatrices(shader, skyboxShader, camera);
+		window.ResetViewport();
+		window.SetMatrices(shader, skyboxShader, camera);
 
 		a += 0.01f;
 
@@ -348,7 +343,7 @@ int main()
 
 		//finaly, we render the scene as normal!
 		sceneOne.DisplayScene(shader);
-		skybox.Draw(skyboxShader, camera, windowOne.getHeight(), windowOne.getWidth());
+		skybox.Draw(skyboxShader, camera, window.getHeight(), window.getWidth());
 		//---------------------------------------------------------------------------------
 
 		// time elapsed
@@ -357,11 +352,10 @@ int main()
 		//glfwSwapBuffers(windowOne.windowDef);
 		if (input.keys[GLFW_KEY_ESCAPE]) 
 		{
-			windowOne.Close();
+			window.Close();
 		}
-		windowOne.Update();
+		window.Update();
 	}
-
 	// safely closes GLFW window
 	glfwTerminate();
 	return 1;
