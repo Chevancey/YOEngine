@@ -1,4 +1,7 @@
 #pragma once
+
+/// This is just a container of all the neccesary header files for the main.cpp
+
 #include "Scene.h"
 #include "Shader.h"
 #include "Camera.h"

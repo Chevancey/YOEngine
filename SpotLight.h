@@ -2,6 +2,9 @@
 #include"PointLight.h"
 #include"SpotLightCount.h"
 
+/// This the class for spotlights. It is similar in behavior to pointlights however doesnt contain information for shadows. It also would not be good to enherit from point lights as in needs its own counted instances.
+/// There are also limitations to too many childrens in terms of performance.
+
 class SpotLight : public DirLight, public SpotLightCount
 {
 public:

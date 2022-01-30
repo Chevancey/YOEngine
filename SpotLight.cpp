@@ -42,7 +42,7 @@ void SpotLight::print()
 
 void SpotLight::lamp() 
 {
-	lampModel->drawDifShader(*shader);
+	lampModel->draw(*shader);
 	lampModel->setPosition(position);
 	lampModel->setScale(glm::vec3(3.0f, 3.0f, 3.0f));
 }

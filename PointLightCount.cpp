@@ -1,5 +1,6 @@
 #include "PointLightCount.h"
 
+
 int PointLightCount::countPoint = 0;
 
 void PointLightCount::showCount() {

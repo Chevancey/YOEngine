@@ -7,6 +7,8 @@
 #include <malloc.h>
 #include <iostream>
 
+/// Sound Track class is for creating a sound source which contains 4 buffer to play long pieces of soundtracks suchas music or ambient noise.
+
 class SoundTrack
 {
 public:

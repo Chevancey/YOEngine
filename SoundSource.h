@@ -7,6 +7,8 @@
 
 #include "Entity.h"
 
+/// Sound Sources enherits from entity class as it needs a position. It's purpose is to assign a sound effect to 3D space.
+
 class SoundSource : public Entity
 {
 public:

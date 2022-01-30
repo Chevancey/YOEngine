@@ -3,23 +3,20 @@
 #include <memory>
 
 #include "GameObject.h"
-//#include "DirLight.h"
-//#include "PointLight.h"
+
 #include "Shader.h"
 #include "Camera.h"
-//#include "SpotLight.h"
+
+/// This class is responsible for instanciating any game objects. This is done is such a matter so that shadows can be displayed for these objects.
+/// It does not limit the user for updating position, rotation or scale as the can be accessed through the scene its self.
 
 class SetScene
 {
 public:
 	SetScene();
 	~SetScene();
-	//void LoadScene();
-	//void SetMatrices(Shader &shader, Camera &camera);
-	void DisplayScene(Shader &shader, int sceneID);
-	//void DisplayScene(Shader &shader, SceneID);
 
-	void renderObj(Shader& shaderProgram, Model& model, glm::vec3 pos, glm::vec3 scale, glm::vec3 angles);
+	void DisplayScene(Shader &shader, int sceneID);
 
 	//Game Objects
 	std::shared_ptr<GameObject> crateModel;
@@ -33,10 +30,6 @@ public:
 	//static Models
 	std::shared_ptr<GameObject> streetModel;
 	std::shared_ptr<GameObject> streetlightModel;
-
-	//Static lighting
-	//SpotLight* streetlightLight;
-
 
 private:
 	int street;

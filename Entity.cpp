@@ -1,7 +1,5 @@
 #include "Entity.h"
 
-
-
 Entity::Entity() 
 {
 	position = glm::vec3(0.0, 0.0, 0.0);
@@ -9,10 +7,7 @@ Entity::Entity()
 	scale = glm::vec3(1.0, 1.0, 1.0);
 }
 
-Entity::~Entity()
-{
-
-}
+Entity::~Entity() {}
 
 void Entity::draw() {
 	

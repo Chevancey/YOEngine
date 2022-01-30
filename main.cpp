@@ -34,7 +34,6 @@ GLfloat lastX = WIDTH;
 GLfloat lastY = HEIGHT;
 bool firstMouse = true;
 
-
 double deltaTime = 0.0f;
 double lastFrame = 0.0f;
 double finalTime = 0.0f;
@@ -91,6 +90,7 @@ int main()
 	float time = 0.0f;
 	float timeS = 0.0f;
 
+
 	// Switch light toggle
 	bool tPressed = false;
 
@@ -100,6 +100,7 @@ int main()
 	// poly and line
 	bool fPressed = false;
 
+	glm::vec3 dirLightPosition = glm::vec3(0.0f, 1.0f, 0.0f);
 	glm::vec3 pointLightPositions = glm::vec3(22.0f, 3.25f, 17.0f);
 
 	float carPostition = -80;
@@ -144,6 +145,19 @@ int main()
 		DoMovement(deltaTime, input);
 
 		window.Clear(0.53f,0.81f,0.92f);
+		// Draw to depth shader _____________________________________________________________________________
+		//seting up necessary passes to the shadow shaderand them then drawing the scene to the shadow shader
+
+		dirLight.ShadowRender(dirLightPosition, shadow);
+		scene.DisplayScene(shadow, 1);
+		//-------------------------------------------------------------------------------------------------------
+		pointLight.ShadowRender(pointLightPositions, shadowCube);
+		scene.DisplayScene(shadowCube, 1);
+		// Draw to normal shader ____________________________________________________________________________
+
+		window.ResetViewport();
+		window.SetMatrices(shader, skyboxShader, camera);
+
 		//std::cout << input.xpos << std::endl;
 		// Day/night calculations
 		xSun = 1.0f * sin(time);
@@ -175,7 +189,7 @@ int main()
 		}
 		
 		// point light positions
-		glm::vec3 lightPos = glm::vec3(xSun, ySun, zSun);
+		dirLightPosition = glm::vec3(xSun, ySun, zSun);
 
 		// switch light handling
 		bool tCurrentlyPressed = glfwGetKey(window.windowDef, GLFW_KEY_T) == GLFW_PRESS;
@@ -212,18 +226,7 @@ int main()
 			std::cout << "point to Sphere" << std::endl;
 		}
 
-		// Draw to depth shader _____________________________________________________________________________
-		//seting up necessary passes to the shadow shaderand them then drawing the scene to the shadow shader
 
-		dirLight.ShadowRender(lightPos, shadow);
-		scene.DisplayScene(shadow, 1);
-		//-------------------------------------------------------------------------------------------------------
-		pointLight.ShadowRender(pointLightPositions, shadowCube);
-		scene.DisplayScene(shadowCube, 1);
-		// Draw to normal shader ____________________________________________________________________________
-
-		window.ResetViewport();
-		window.SetMatrices(shader, skyboxShader, camera);
 
 		for (int i = -4; i < 7; i++)
 		{
@@ -231,16 +234,17 @@ int main()
 			streetlightLight.setPosition(scene.streetlightModel->getPosition()+glm::vec3(0.0f, 20.0f, 0.0f));
 			streetlightLight.lamp();
 		}
+
 		a += 0.01f;
 
 		if (isSun) 
 		{
 
 			dirLight.state(true);
-			dirLight.setPosition(lightPos);
+			dirLight.setPosition(dirLightPosition);
 			dirLight.lamp();
 			dirLight.draw();
-			dirLight.ModelShadowRender(lightPos, shader);
+			dirLight.ModelShadowRender(dirLightPosition, shader);
 
 			pointLight.state(false);
 			pointLight.draw();
@@ -278,8 +282,6 @@ int main()
 
 			pointLight.ModelShadowRender(pointLightPositions, shader, 0);
 		}
-		//pointLight2.print();
-		//spotLight2.print();
 
 
 		carPostition += 15.0f * deltaTime;

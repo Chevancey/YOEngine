@@ -52,7 +52,7 @@ DirLight::DirLight(bool shadowsOn_, bool ifOn_, glm::vec3 position_, glm::vec3 d
 DirLight::~DirLight() 
 {
 	delete lampModel;
-	//delete shadow;
+	delete shader;
 }
 
 glm::mat4 DirLight::LightMatSetup(glm::vec3 lightPos)

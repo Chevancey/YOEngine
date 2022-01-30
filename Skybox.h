@@ -16,19 +16,19 @@
 #include "Camera.h"
 #include "Window.h"
 
+/// This is the skybox class, it is used to open 6 .png or .jpg to load for each sides of the skybox. 
+/// There is then a special vertex shader and fragment shader to handle this as the ordenary one can not be use.
+/// adresses to camera and window are neccesary for calculating the position and size of the skybox.
+
 class Skybox 
 {
 public:
+
 	Skybox(const char* path, const char* format, Shader& shader);
 	~Skybox();
 	void Draw(Shader& shader, Camera& camera, int widowWidth, int windowHeight);
+
 private:
-
-
-	//glm::mat4 view;
-	//glm::mat4 projection;
-
-	//Shader* skyboxShader;
 
 	unsigned int skyboxVAO, skyboxVBO, skyboxEBO;
 	unsigned int cubemapTexture;

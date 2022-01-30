@@ -60,6 +60,12 @@ PointLight::PointLight(bool shadowsOn_, bool ifOn_, glm::vec3 position_, float s
 	}
 }
 
+PointLight::~PointLight()
+{
+	//delete shader;
+	//delete lampModel;
+}
+
 void PointLight::print()
 {
 	//std::cout << index << std::endl;
@@ -159,7 +165,7 @@ void PointLight::ModelShadowRender(glm::vec3 lightPos, Shader& shaderProgram, in
 void PointLight::lamp() 
 {
 
-	lampModel->drawDifShader(*shader);
+	lampModel->draw(*shader);
 	lampModel->setPosition(position - glm::vec3(0.0f, 0.5f, 0.0f));
 	lampModel->setScale(glm::vec3(3.0f, 3.0f, 3.0f));
 }

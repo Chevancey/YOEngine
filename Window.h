@@ -7,6 +7,9 @@
 #include"Camera.h"
 #include"Shader.h"
 
+/// The window can be instanciated multiple time if neccessary. It contains the creation of a GLFW window. as well as The update for matrices sent to the model shader and skybox shader.
+/// Functions to update the view port is also here incase it is neccessary for new shaders.
+
 class Window
 {
 public:
@@ -22,6 +25,7 @@ public:
     int getWidth();
     int getHeight();
     bool closed();
+
 private:
 
     GLint width, height;

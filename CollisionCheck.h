@@ -7,6 +7,9 @@
 #include <glm/gtx/string_cast.hpp>
 #include "SphereCollider.h"
 
+
+/// This class is a singleton, it is responsible for the calculations related to collisions. Variables are returned as Booleans.
+
 class ColliderCheck 
 {
 public:

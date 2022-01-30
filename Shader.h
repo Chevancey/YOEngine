@@ -20,6 +20,8 @@
 #include <glm/gtx/transform.hpp>
 #include <glm/gtc/matrix_transform.hpp>
 
+/// This class is for the creation of the shader program. Shader.Use() is called for whenever a shader must be declared in use. Shortcuts to send variables to the shaders is created here for ease of access if needed.
+
 class Shader
 {
 public:

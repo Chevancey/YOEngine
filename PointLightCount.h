@@ -1,5 +1,8 @@
 #pragma once
 #include <iostream>
+
+/// Simple object counter for point lights.
+
 class PointLightCount
 {
 

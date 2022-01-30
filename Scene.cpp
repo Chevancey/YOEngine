@@ -145,18 +145,18 @@ void SetScene::DisplayScene(Shader &shaderProgram, int sceneID)
 	glBindFramebuffer(GL_FRAMEBUFFER, 0);
 }
 
-void SetScene::renderObj(Shader& shaderProgram, Model& model, glm::vec3 pos, glm::vec3 scale, glm::vec3 angles)
-{
-	glm::mat4 obj(1);
-	obj = glm::translate(obj, pos);
-	obj = glm::rotate(obj, angles.x, glm::vec3(1.0, 0.0, 0.0));
-	obj = glm::rotate(obj, angles.y, glm::vec3(0.0, 1.0, 0.0));
-	obj = glm::rotate(obj, angles.z, glm::vec3(0.0, 0.0, 1.0));
-	obj = glm::scale(obj, scale);
-
-	glUniformMatrix4fv(glGetUniformLocation(shaderProgram.Program, "model"), 1, GL_FALSE, glm::value_ptr(obj));
-	model.Draw(shaderProgram);
-}
+//void SetScene::renderObj(Shader& shaderProgram, Model& model, glm::vec3 pos, glm::vec3 scale, glm::vec3 angles)
+//{
+//	glm::mat4 obj(1);
+//	obj = glm::translate(obj, pos);
+//	obj = glm::rotate(obj, angles.x, glm::vec3(1.0, 0.0, 0.0));
+//	obj = glm::rotate(obj, angles.y, glm::vec3(0.0, 1.0, 0.0));
+//	obj = glm::rotate(obj, angles.z, glm::vec3(0.0, 0.0, 1.0));
+//	obj = glm::scale(obj, scale);
+//
+//	glUniformMatrix4fv(glGetUniformLocation(shaderProgram.Program, "model"), 1, GL_FALSE, glm::value_ptr(obj));
+//	model.Draw(shaderProgram);
+//}
 
 //void SetScene::SetMatrices(Shader& ShaderProgram, Camera& camera, glm::mat4 projection) 
 //{

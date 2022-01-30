@@ -18,15 +18,18 @@ void SoundDevice::Init()
 
 SoundDevice::SoundDevice() 
 {
-	p_ALCDevice = alcOpenDevice(nullptr); // nullptr = get default device
+	// nullptr = get default device
+	p_ALCDevice = alcOpenDevice(nullptr); 
 	if (!p_ALCDevice)
 		throw("failed to get sound device");
 
-	p_ALCContext = alcCreateContext(p_ALCDevice, nullptr);  // create context
+	// create context
+	p_ALCContext = alcCreateContext(p_ALCDevice, nullptr); 
 	if (!p_ALCContext)
 		throw("Failed to set sound context");
 
-	if (!alcMakeContextCurrent(p_ALCContext))   // make context current
+	// make context current
+	if (!alcMakeContextCurrent(p_ALCContext)) 
 		throw("failed to make context current");
 
 	const ALCchar* name = nullptr;

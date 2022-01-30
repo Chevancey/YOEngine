@@ -1,10 +1,12 @@
 #pragma once
 #include"Shader.h"
-
 #include <glm/glm.hpp>
 #include <glm/gtc/matrix_transform.hpp>
 #include <glm/gtc/type_ptr.hpp>
 #include <glm/gtx/string_cast.hpp>
+
+
+/// This class is simple. However, it holds all neccesary values and (set and get) functions so that code is not repeated for entity children.
 
 class Entity 
 {
@@ -24,11 +26,8 @@ public:
 	glm::vec3 getRotation();
 	glm::vec3 getScale();
 
-	//std::shared_ptr<Shader> shader = std::make_shared<Shader>("model.vs", "model.frag");
-
 protected:
-	
-	
+
 	Shader* shader;
 
 	glm::vec3 position;

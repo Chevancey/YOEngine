@@ -26,6 +26,9 @@ const GLfloat SPEED = 15.0f;
 const GLfloat SENS = 0.25f;
 const GLfloat ZOOM = 45.0f;
 
+///This class is responsible for handling the camera. It contains all values necessary to move the camera as well as functions to calibrate them. 
+///It also contains functions which enables the user to use key inputs in any fashion to move it (see fun ProcessKeyboard and MouseMovement).
+
 class Camera
 {
 public:
@@ -65,3 +68,4 @@ private:
 
 	void UpdateCameraVectors();
 };
+

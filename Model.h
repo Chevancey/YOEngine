@@ -17,7 +17,7 @@
 
 #include "Mesh.h"
 
-//GLint TextureFromFile(const char* path, std::string directory);
+/// The model class is used to load the model using the assimp library through mesh.
 
 class Model
 {

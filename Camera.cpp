@@ -1,9 +1,9 @@
 #pragma once
 #include "Camera.h"
 
-//enum for movement vectors
 
-	// setting and Using the camera function paramters
+
+// first camera constructor
 Camera::Camera(glm::vec3 position, glm::vec3 up, GLfloat yaw, GLfloat pitch) :
 		front(glm::vec3(0.0f, 0.0f, -1.0f)), movementSpeed(SPEED), mouseSens(SENS), zoom(ZOOM)
 {
@@ -13,7 +13,7 @@ Camera::Camera(glm::vec3 position, glm::vec3 up, GLfloat yaw, GLfloat pitch) :
 	this->pitch = pitch;
 	this->UpdateCameraVectors();
 }
-
+//second camera constructor
 Camera::Camera(GLfloat posX, GLfloat posY, GLfloat posZ, GLfloat upX, GLfloat upY, GLfloat upZ, GLfloat yaw, GLfloat pitch) :
 		front(glm::vec3(0.0f, 0.0f, -1.0f)), movementSpeed(SPEED), mouseSens(SENS), zoom(ZOOM)
 {
@@ -23,12 +23,12 @@ Camera::Camera(GLfloat posX, GLfloat posY, GLfloat posZ, GLfloat upX, GLfloat up
 	this->pitch = pitch;
 	this->UpdateCameraVectors();
 }
-	// returning glm view matrix
+// returning glm view matrix
 glm::mat4 Camera::GetViewMatrix()
 {
 	return glm::lookAt(this->position, this->position + this->front, this->up);
 }
-
+//camera movement
 void Camera::ProcessKeyboard(CameraMovement direction, GLfloat deltaTime)
 {
 	// setting the enum to the direction

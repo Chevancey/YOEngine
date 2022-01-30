@@ -1,10 +1,11 @@
 #pragma once
-//#include "Shader.h"
+
 #include "Entity.h"
-//#include "ShadowMap.h"
 #include "GameObject.h"
 #include "Scene.h"
 
+
+/// This class is responsible for the creation of directional light. Values specified are sent to shader and received to adjust to appropriate lighting. Shadows are optional and specified in constructor.
 
 
 class DirLight : public Entity
