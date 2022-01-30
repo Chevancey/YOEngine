@@ -42,13 +42,20 @@ SetScene::SetScene()
 	char tmpe[] = "res/models/fence/gatefence.obj";
 	fenceModel = std::make_shared<GameObject>(tmpe);
 	//fenceModel = new Model(tmpe);
+
+	char paintingpath[] = "res/models/painting/uploads_files_2547269_painting.obj";
+	paintingModel = std::make_shared<GameObject>(paintingpath);	
 	
+	char citypath[] = "res/models/city/city!.obj";
+	cityModel = std::make_shared<GameObject>(citypath);
+
 	char carPath[] = "res/models/car/free_car_001.obj";
 	carModel = std::make_shared<GameObject>(carPath);
 	carModel2 = std::make_shared<GameObject>(carPath);
 
 	char tmpf[] = "res/models/street - Copy/street.obj";
 	streetModel = std::make_shared<GameObject>(tmpf);
+
 	char streetlightpath [] = "res/models/streetlight/streetlight.obj";
 	streetlightModel = std::make_shared<GameObject>(streetlightpath);
 	street = -4;
@@ -76,15 +83,13 @@ void SetScene::DisplayScene(Shader &shaderProgram, int sceneID)
 {
 	shaderProgram.Use();
 
-	switch (sceneID) {
-	case 1:
+	if (sceneID == 1) {
 		carModel->draw(shaderProgram);
 		carModel2->draw(shaderProgram);
 
 		barnModel->draw(shaderProgram);
 		barnModel->setPosition(glm::vec3(20.0f, 0.0f, 0.0f));
 		barnModel->setScale(glm::vec3(0.01f, 0.01f, 0.01f));
-
 
 		fenceModel->draw(shaderProgram);
 		fenceModel->setPosition(glm::vec3(25.0f, -0.1f, 4.0f));
@@ -112,6 +117,11 @@ void SetScene::DisplayScene(Shader &shaderProgram, int sceneID)
 		chickenModel->setPosition(glm::vec3(5.0f, 0.0f, 7.0f));
 		chickenModel->setScale(glm::vec3(0.01f, 0.01f, 0.01f));
 
+		paintingModel->draw(shaderProgram);
+		paintingModel->setPosition(glm::vec3(17.0f, 1.0f, 8.5f));
+		paintingModel->setScale(glm::vec3(1.0f, 1.0f, 1.0f));
+		paintingModel->setRotation(glm::vec3(0.0f, -1.57079632679f, 0.0f));
+
 		floorModel->draw(shaderProgram);
 		floorModel->setPosition(glm::vec3(0.0f, 0.0f, 20.0f));
 		floorModel->setScale(glm::vec3(250.0f, 250.0f, 250.0f));
@@ -131,16 +141,18 @@ void SetScene::DisplayScene(Shader &shaderProgram, int sceneID)
 			streetlightModel->draw(shaderProgram);
 			streetlightModel->setPosition(glm::vec3(38.50f * i, -0.2f, 37.0f));
 			streetlightModel->setScale(glm::vec3(2.0f, 2.0f, 2.0f));
-			//streetlightLight->draw();
-			//streetlightLight->setPosition(streetlightModel->getPosition()+glm::vec3(20.0f, 20.0f, 20.0f));
-			//streetlightLight->lamp();
 		}
-
-	//case 2:
-		
-	//case 3:
-		
 	}
+
+	if (sceneID == 2) 
+	{
+		
+		cityModel->draw(shaderProgram);
+		cityModel->setPosition(glm::vec3(0.0f, 0.0f, 0.0f));
+		cityModel->setScale(glm::vec3(20.0f, 20.0f, 20.0f));
+	
+	}
+
 
 	glBindFramebuffer(GL_FRAMEBUFFER, 0);
 }

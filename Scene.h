@@ -26,6 +26,8 @@ public:
 	std::shared_ptr<GameObject> fenceModel;
 	std::shared_ptr<GameObject> carModel;
 	std::shared_ptr<GameObject> carModel2;
+	std::shared_ptr<GameObject> paintingModel;
+	std::shared_ptr<GameObject> cityModel;
 	
 	//static Models
 	std::shared_ptr<GameObject> streetModel;

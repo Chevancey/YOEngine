@@ -51,23 +51,21 @@ int timeSolstice = 0;
 
 int main()
 {
+	// Game Engine ===========================================================
+
 	Window window("Yo Game Engine", 1536, 864);
 	Inputs input(window, camera);
 	glfwSetCursorPosCallback(window.windowDef, MouseCallback);
-
-	//---------------------------------------------------------------
-	
-	// Creating the lamp shader program (box)
-	//Shader lampShader("lamp.vs", "lamp.frag");
-	// Creating the model shader Programs
 	Shader shader("model.vs", "model.frag");
-	//shader
 	Shader skyboxShader("skybox.vs", "skybox.frag");
-	// Creating the shadow shader Programs
-	Shader shadow("shadow.vs", "shadow.frag");
-	//shadow program shadowCube shader program
+	Shader shadow("shadow.vs", "shadow.frag");								
 	Shader shadowCube("shadowCube.vs", "shadowCube.frag", "shadowCube.geom");
+	SetScene scene;
+	SoundDevice::Init();
+	SoundDevice::get()->SetAttunation(AL_EXPONENT_DISTANCE_CLAMPED);
 
+	// Game  ================================================================
+	// Lights ---------------------------------------------------------------
 	DirLight dirLight(true, true);
 	PointLight pointLight(true, true);
 	PointLight pointLight2(false, true);
@@ -75,12 +73,35 @@ int main()
 
 	SpotLight spotLight;
 	SpotLight spotLight2;
-	SpotLight streetlightLight;
+	SpotLight streetlightLight1;
 
-	SetScene scene;
-	Skybox skybox("res/skyboxes/night", ".jpg", skyboxShader);
+	Skybox skybox1("res/skyboxes/night", ".jpg", skyboxShader);
+	Skybox skybox2("res/skyboxes/green", ".png", skyboxShader);
+	// Game Sound specification ---------------------------------------------
+	// Sound Track
+	SoundTrack mySoundTrack("res/sound/forest.wav");
+	mySoundTrack.Play();
+	// Sound Effects
+	uint32_t sound1 = SoundEffect::get()->addSoundEffect("res/sound/car.wav");
+	uint32_t sound2 = SoundEffect::get()->addSoundEffect("res/sound/chicken.wav");
 
-	// Setting necessary game loop variables
+	SoundSource car1Sound;
+	car1Sound.Play(sound1);
+	car1Sound.SetLooping(true);
+
+	SoundSource car2Sound;
+	car2Sound.Play(sound1);
+	car2Sound.SetLooping(true);
+
+	SoundSource chickenSound;
+	chickenSound.Play(sound2);
+	chickenSound.SetLooping(true);
+
+	// Collisions -----------------------------------------------------------
+	SphereCollider cameraCollider;
+	SphereCollider paintingCollider;
+
+	// Setting necessary game loop variables --------------------------------
 	
 	//day / night values
 	float xSun = 0.0f;
@@ -89,7 +110,6 @@ int main()
 
 	float time = 0.0f;
 	float timeS = 0.0f;
-
 
 	// Switch light toggle
 	bool tPressed = false;
@@ -106,59 +126,38 @@ int main()
 	float carPostition = -80;
 
 	float a = 0.0f;
+	int sceneID = 1;
 
-	SoundDevice::Init();
-	SoundDevice::get()->SetAttunation(AL_EXPONENT_DISTANCE_CLAMPED);
-	// Sound Track
-	SoundTrack mySoundTrack("res/sound/forest.wav");
-	mySoundTrack.Play();
-	//mySoundTrack.SetLooping(true);
-	// Sound Effects
-	uint32_t sound1 = SoundEffect::get()->addSoundEffect("res/sound/car.wav");
-	uint32_t sound2 = SoundEffect::get()->addSoundEffect("res/sound/chicken.wav");
-
-	SoundSource car1Sound;
-	car1Sound.Play(sound1);
-	car1Sound.SetLooping(true);
-
-	SoundSource car2Sound;
-	car2Sound.Play(sound1);
-	car2Sound.SetLooping(true);
-
-	SoundSource chickenSound;
-	chickenSound.Play(sound2);
-	chickenSound.SetLooping(true);
-	SphereCollider cameraCollider;
-	SphereCollider paintingCollider;
-	// Game loop
+	// Game loop ===========================================================
 	while (!window.closed())
 	{
+		// Delta time ------------------------------------------------------
+		double initialTime = glfwGetTime();
+		deltaTime = initialTime - finalTime;
+		const GLuint WIDTH = window.getWidth(), HEIGHT = window.getHeight();
+
+		// Clear -----------------------------------------------------------
+		window.Clear(0.53f,0.81f,0.92f);
+
+		// Shadows ---------------------------------------------------------
+		dirLight.ShadowRender(dirLightPosition, shadow);
+		scene.DisplayScene(shadow, 1);
+		pointLight.ShadowRender(pointLightPositions, shadowCube);
+		scene.DisplayScene(shadowCube, 1);
+
+		//Sound -----------------------------------------------------------
 		SoundDevice::get()->setPosition(camera.GetPosition());
 		SoundDevice::get()->SetOrientation(camera.GetFront(), camera.GetUp());
 		SoundDevice::get()->Update();
 
-		mySoundTrack.UpdateBufferStream();
-
-		double initialTime = glfwGetTime();
-		deltaTime = initialTime - finalTime;
-		const GLuint WIDTH = window.getWidth(), HEIGHT = window.getHeight();
-		DoMovement(deltaTime, input);
-
-		window.Clear(0.53f,0.81f,0.92f);
-		// Draw to depth shader _____________________________________________________________________________
-		//seting up necessary passes to the shadow shaderand them then drawing the scene to the shadow shader
-
-		dirLight.ShadowRender(dirLightPosition, shadow);
-		scene.DisplayScene(shadow, 1);
-		//-------------------------------------------------------------------------------------------------------
-		pointLight.ShadowRender(pointLightPositions, shadowCube);
-		scene.DisplayScene(shadowCube, 1);
-		// Draw to normal shader ____________________________________________________________________________
-
+		// Skybox ---------------------------------------------------------
 		window.ResetViewport();
 		window.SetMatrices(shader, skyboxShader, camera);
 
-		//std::cout << input.xpos << std::endl;
+		// Movement
+		DoMovement(deltaTime, input);
+		
+		
 		// Day/night calculations
 		xSun = 1.0f * sin(time);
 		ySun = 1.0f * cos(time);
@@ -213,119 +212,135 @@ int main()
 		{
 			pointLightPositions = glm::vec3(camera.GetPosition().x, camera.GetPosition().y, camera.GetPosition().z);
 		}
-		
+
 		cameraCollider.center = glm::vec3(camera.GetPosition().x, camera.GetPosition().y, camera.GetPosition().z);
-
-		if (ColliderCheck::get()->SphereToSphere(&cameraCollider, &paintingCollider))
-		{
-			std::cout << "Sphere to Sphere" << std::endl;
-		}
-
-		if (ColliderCheck::get()->PointToSphere(camera.GetPosition(), paintingCollider))
-		{
-			std::cout << "point to Sphere" << std::endl;
-		}
-
-
-
-		for (int i = -4; i < 7; i++)
-		{
-			streetlightLight.draw();
-			streetlightLight.setPosition(scene.streetlightModel->getPosition()+glm::vec3(0.0f, 20.0f, 0.0f));
-			streetlightLight.lamp();
-		}
-
-		a += 0.01f;
-
-		if (isSun) 
-		{
-
-			dirLight.state(true);
-			dirLight.setPosition(dirLightPosition);
-			dirLight.lamp();
-			dirLight.draw();
-			dirLight.ModelShadowRender(dirLightPosition, shader);
-
-			pointLight.state(false);
-			pointLight.draw();
-
-			pointLight2.state(false);
-			pointLight2.draw();
-
-			pointLight3.state(false);
-			pointLight3.draw();
-
-		}
-		else if (!isSun)
-		{
-
-			dirLight.state(false);
-			dirLight.draw();
-
-			pointLight.state(true);
-			pointLight.setPosition(pointLightPositions);
-			pointLight.setScale(a);
-			pointLight.lamp();
-			pointLight.draw();
-
-			pointLight2.state(true);
-			pointLight2.setPosition(pointLightPositions + glm::vec3(-20.0f, 0.0f, 0.0f));
-			pointLight2.setScale(a);
-			pointLight2.lamp();
-			pointLight2.draw();
-
-			pointLight3.state(true);
-			pointLight3.setPosition(pointLightPositions + glm::vec3(20.0f, 0.0f, 0.0f));
-			pointLight3.setScale(a);
-			pointLight3.lamp();
-			pointLight3.draw();
-
-			pointLight.ModelShadowRender(pointLightPositions, shader, 0);
-		}
-
-
-		carPostition += 15.0f * deltaTime;
-		if (carPostition > 125.0f) 
-		{
-			carPostition = -125.0f;
-		}
-
-
-		scene.carModel->setPosition(glm::vec3(carPostition,0.2f,24.0f));
-		scene.carModel->setRotation(glm::vec3(0.0f, 1.57079632679f, 0.0f));
-		scene.carModel->setScale(glm::vec3(1.5f, 1.5f, 1.5f));
-
-		car1Sound.setPosition(glm::vec3(carPostition, 0.2f, 24.0f));
-		car1Sound.Update();
+		paintingCollider.center = glm::vec3(glm::vec3(scene.paintingModel->getPosition().x, scene.paintingModel->getPosition().y, (scene.paintingModel->getPosition().z) - 1.0f));
 		
-		spotLight.state(true);
-		spotLight.setPosition(glm::vec3(carPostition, 5.0f, 24.0f));
-		spotLight.setDirection(glm::vec3(1.0f, -0.5f, 0.0f));
-		spotLight.lamp();
-		spotLight.draw();
+		if (sceneID == 1)
+		{
+			mySoundTrack.UpdateBufferStream();
+
+			if (ColliderCheck::get()->SphereToSphere(&cameraCollider, &paintingCollider))
+			{
+				std::cout << "Sphere to Sphere" << std::endl;
+				sceneID = 2;
+			}
+
+			for (int i = -4; i < 7; i++)
+			{
+				streetlightLight1.draw();
+				streetlightLight1.setPosition(scene.streetlightModel->getPosition() + glm::vec3(0.0f, 20.0f, 0.0f));
+				streetlightLight1.lamp();
+			}
+
+			a += 0.01f;
+
+			if (isSun)
+			{
+				dirLight.state(true);
+				dirLight.setPosition(dirLightPosition);
+				dirLight.lamp();
+				dirLight.draw();
+				dirLight.ModelShadowRender(dirLightPosition, shader);
+
+				pointLight.state(false);
+				pointLight.draw();
+
+				pointLight2.state(false);
+				pointLight2.draw();
+
+				pointLight3.state(false);
+				pointLight3.draw();
+			}
+			else if (!isSun)
+			{
+				dirLight.state(false);
+				dirLight.draw();
+
+				pointLight.state(true);
+				pointLight.setPosition(pointLightPositions);
+				pointLight.setScale(a);
+				pointLight.lamp();
+				pointLight.draw();
+
+				pointLight2.state(true);
+				pointLight2.setPosition(pointLightPositions + glm::vec3(-20.0f, 0.0f, 0.0f));
+				pointLight2.setScale(a);
+				pointLight2.lamp();
+				pointLight2.draw();
+
+				pointLight3.state(true);
+				pointLight3.setPosition(pointLightPositions + glm::vec3(20.0f, 0.0f, 0.0f));
+				pointLight3.setScale(a);
+				pointLight3.lamp();
+				pointLight3.draw();
+
+				pointLight.ModelShadowRender(pointLightPositions, shader, 0);
+			}
+
+			carPostition += 15.0f * deltaTime;
+			if (carPostition > 125.0f)
+			{
+				carPostition = -125.0f;
+			}
+
+			scene.carModel->setPosition(glm::vec3(carPostition, 0.2f, 24.0f));
+			scene.carModel->setRotation(glm::vec3(0.0f, 1.57079632679f, 0.0f));
+			scene.carModel->setScale(glm::vec3(1.5f, 1.5f, 1.5f));
+
+			car1Sound.setPosition(glm::vec3(carPostition, 0.2f, 24.0f));
+			car1Sound.Update();
+
+			spotLight.state(true);
+			spotLight.setPosition(glm::vec3(carPostition, 5.0f, 24.0f));
+			spotLight.setDirection(glm::vec3(1.0f, -0.5f, 0.0f));
+			spotLight.lamp();
+			spotLight.draw();
+
+
+
+			scene.carModel2->setPosition(glm::vec3(-carPostition, 0.2f, 32.0f));
+			scene.carModel2->setRotation(glm::vec3(0.0f, -1.57079632679f, 0.0f));
+			scene.carModel2->setScale(glm::vec3(1.5f, 1.5f, 1.5f));
+
+			car2Sound.setPosition(glm::vec3(-carPostition, 10.0f, 32.0f));
+			car2Sound.Update();
+
+			spotLight2.state(true);
+			spotLight2.setPosition(glm::vec3(-carPostition, 5.0f, 32.0f));
+			spotLight2.setDirection(glm::vec3(-1.0f, -0.5f, 0.0f));
+			spotLight2.lamp();
+			spotLight2.draw();
+
+
+			chickenSound.setPosition(scene.chickenModel->getPosition());
+			chickenSound.Update();
+		}
 		
+		if(sceneID == 2) 
+		{
+			chickenSound.Stop();
+			car1Sound.Stop();
+			car2Sound.Stop();
+			//scene.cityModel->draw(shader);
+		}
 
 
-		scene.carModel2->setPosition(glm::vec3(-carPostition, 0.2f, 32.0f));
-		scene.carModel2->setRotation(glm::vec3(0.0f, -1.57079632679f, 0.0f));
-		scene.carModel2->setScale(glm::vec3(1.5f, 1.5f, 1.5f));
 
-		car2Sound.setPosition(glm::vec3(-carPostition, 10.0f, 32.0f));
-		car2Sound.Update();
-
-		spotLight2.state(true);
-		spotLight2.setPosition(glm::vec3(-carPostition, 5.0f, 32.0f));
-		spotLight2.setDirection(glm::vec3(-1.0f, -0.5f, 0.0f));
-		spotLight2.lamp();
-		spotLight2.draw();
-
-
-		chickenSound.setPosition(scene.chickenModel->getPosition());
-		chickenSound.Update();
-
+		std::cout << sceneID << std::endl;
 		//finaly, we render the scene as normal!
-		scene.DisplayScene(shader, 1);
-		skybox.Draw(skyboxShader, camera, window.getHeight(), window.getWidth());
+		scene.DisplayScene(shader, sceneID);
+
+		if (sceneID == 1)
+		{
+			skybox1.Draw(skyboxShader, camera, window.getHeight(), window.getWidth());
+		}
+
+		if (sceneID == 2)
+		{
+			skybox2.Draw(skyboxShader, camera, window.getHeight(), window.getWidth());
+		}
+
 		//---------------------------------------------------------------------------------
 
 		// time elapsed
