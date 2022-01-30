@@ -1,8 +1,6 @@
 #pragma once
 #include "Entity.h"
 #include "Model.h"
-#include "ShadowMap.h"
-#include "ShadowCubeMap.h"
 
 class GameObject : public Entity
 {
@@ -12,8 +10,4 @@ public:
 	void drawDifShader(Shader& shaderProgram);
 private:
 	Model* model;
-
-	//Shader* shadow;
-	//Shader* shadowCube;
-	//GLchar *path;
 };

@@ -164,15 +164,12 @@
     <ClCompile Include="Entity.cpp" />
     <ClCompile Include="GameObject.cpp" />
     <ClCompile Include="Inputs.cpp" />
-    <ClCompile Include="Lamp.cpp" />
     <ClCompile Include="PointLight.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="Mesh.cpp" />
     <ClCompile Include="Model.cpp" />
     <ClCompile Include="Scene.cpp" />
     <ClCompile Include="Shader.cpp" />
-    <ClCompile Include="ShadowCubeMap.cpp" />
-    <ClCompile Include="ShadowMap.cpp" />
     <ClCompile Include="PointLightCount.cpp" />
     <ClCompile Include="Skybox.cpp" />
     <ClCompile Include="SoundEffect.cpp" />
@@ -191,18 +188,13 @@
     <ClInclude Include="Entity.h" />
     <ClInclude Include="GameObject.h" />
     <ClInclude Include="Inputs.h" />
-    <ClInclude Include="Lamp.h" />
     <ClInclude Include="PointLight.h" />
     <ClInclude Include="model.vs" />
     <ClInclude Include="PointLightCount.h" />
     <ClInclude Include="Scene.h" />
     <ClInclude Include="Shader.h" />
-    <ClInclude Include="lamp.vs" />
-    <ClInclude Include="lamp.frag" />
     <ClInclude Include="Mesh.h" />
     <ClInclude Include="Model.h" />
-    <ClInclude Include="ShadowCubeMap.h" />
-    <ClInclude Include="ShadowMap.h" />
     <ClInclude Include="Skybox.h" />
     <ClInclude Include="SoundEffect.h" />
     <ClInclude Include="SoundDevice.h" />
@@ -212,10 +204,10 @@
     <ClInclude Include="SpotLight.h" />
     <ClInclude Include="SpotLightCount.h" />
     <ClInclude Include="Window.h" />
+    <ClInclude Include="YoGameEngine.h" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="DepthDebug.frag" />
-    <None Include="DepthDebug.vs" />
+    <None Include="ClassDiagram.cd" />
     <None Include="model.frag" />
     <None Include="shadow.frag" />
     <None Include="shadow.vs" />

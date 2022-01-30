@@ -1,50 +1,25 @@
 #include <iostream>
 #include <chrono>
 #include <filesystem>
-
 //GLEW
 #include <GL/glew.h>
-
 //GLFW
 #include <GLFW/glfw3.h>
-
 //GLM
 #include <glm/glm.hpp>
 #include <glm/gtc/matrix_transform.hpp>
 #include <glm/gtc/type_ptr.hpp>
 #include <glm/gtx/string_cast.hpp>
-
 //SOIL
 #include <SOIL2/SOIL2.h>
-
 //ASSIMP
 #include<assimp/Importer.hpp>
 #include<assimp/scene.h>
 #include<assimp/postprocess.h>
 
-//Shader and necessary header files
-#include "Scene.h"
-#include "Shader.h"
-#include "Camera.h"
-#include "Model.h"
-//#include "Lamp.h"
-#include "Window.h"
-//#include "ShadowMap.h"
-//#include "ShadowCubeMap.h"
-#include "DirLight.h"
-#include "PointLight.h"
-#include "SpotLight.h"
-#include "SoundDevice.h"
-#include "SoundEffect.h"
-#include "SoundSource.h"
-#include "SoundTrack.h"
-#include "Inputs.h"
-#include "Skybox.h"
-#include "SphereCollider.h"
-#include "CollisionCheck.h"
+//Necessary header files
+#include "YoGameEngine.h"
 
-
-void KeyCallback(GLFWwindow* window, int key, int scancode, int action, int mode);
 void MouseCallback(GLFWwindow* window, double xPos, double yPos);
 void DoMovement(double deltaTime, Inputs& input);
 
@@ -77,9 +52,6 @@ int timeSolstice = 0;
 
 int main()
 {
-	// boot up time (uncoment this as well as the results before the while loop if you want the time)
-	//std::chrono::steady_clock::time_point time1 = std::chrono::high_resolution_clock::now();
-
 	Window window("Yo Game Engine", 1536, 864);
 	Inputs input(window, camera);
 	glfwSetCursorPosCallback(window.windowDef, MouseCallback);
@@ -104,8 +76,9 @@ int main()
 
 	SpotLight spotLight;
 	SpotLight spotLight2;
+	SpotLight streetlightLight;
 
-	SetScene sceneOne;
+	SetScene scene;
 	Skybox skybox("res/skyboxes/night", ".jpg", skyboxShader);
 
 	// Setting necessary game loop variables
@@ -159,7 +132,6 @@ int main()
 	// Game loop
 	while (!window.closed())
 	{
-
 		SoundDevice::get()->setPosition(camera.GetPosition());
 		SoundDevice::get()->SetOrientation(camera.GetFront(), camera.GetUp());
 		SoundDevice::get()->Update();
@@ -170,10 +142,6 @@ int main()
 		deltaTime = initialTime - finalTime;
 		const GLuint WIDTH = window.getWidth(), HEIGHT = window.getHeight();
 		DoMovement(deltaTime, input);
-		//camera.MouseMovement(input.getX(), input.getY(), true);
-
-		//int present = glfwJoystickPresent(GLFW_JOYSTICK_1);
-		//std::cout << present << std::endl;
 
 		window.Clear(0.53f,0.81f,0.92f);
 		//std::cout << input.xpos << std::endl;
@@ -181,7 +149,7 @@ int main()
 		xSun = 1.0f * sin(time);
 		ySun = 1.0f * cos(time);
 		zSun = 1.0f * -sin(timeS);
-		//time += 0.15f * deltaTime;
+		time += 0.15f * deltaTime;
 		// time
 		if (timeForward == 1) {
 			time += 0.75f * deltaTime;
@@ -236,21 +204,33 @@ int main()
 
 		if (ColliderCheck::get()->SphereToSphere(&cameraCollider, &paintingCollider))
 		{
+			std::cout << "Sphere to Sphere" << std::endl;
+		}
+
+		if (ColliderCheck::get()->PointToSphere(camera.GetPosition(), paintingCollider))
+		{
+			std::cout << "point to Sphere" << std::endl;
 		}
 
 		// Draw to depth shader _____________________________________________________________________________
 		//seting up necessary passes to the shadow shaderand them then drawing the scene to the shadow shader
 
 		dirLight.ShadowRender(lightPos, shadow);
-		sceneOne.DisplayScene(shadow);
+		scene.DisplayScene(shadow, 1);
 		//-------------------------------------------------------------------------------------------------------
 		pointLight.ShadowRender(pointLightPositions, shadowCube);
-		sceneOne.DisplayScene(shadowCube);
+		scene.DisplayScene(shadowCube, 1);
 		// Draw to normal shader ____________________________________________________________________________
 
 		window.ResetViewport();
 		window.SetMatrices(shader, skyboxShader, camera);
 
+		for (int i = -4; i < 7; i++)
+		{
+			streetlightLight.draw();
+			streetlightLight.setPosition(scene.streetlightModel->getPosition()+glm::vec3(0.0f, 20.0f, 0.0f));
+			streetlightLight.lamp();
+		}
 		a += 0.01f;
 
 		if (isSun) 
@@ -309,9 +289,9 @@ int main()
 		}
 
 
-		sceneOne.carModel->setPosition(glm::vec3(carPostition,0.2f,24.0f));
-		sceneOne.carModel->setRotation(glm::vec3(0.0f, 1.57079632679f, 0.0f));
-		sceneOne.carModel->setScale(glm::vec3(1.5f, 1.5f, 1.5f));
+		scene.carModel->setPosition(glm::vec3(carPostition,0.2f,24.0f));
+		scene.carModel->setRotation(glm::vec3(0.0f, 1.57079632679f, 0.0f));
+		scene.carModel->setScale(glm::vec3(1.5f, 1.5f, 1.5f));
 
 		car1Sound.setPosition(glm::vec3(carPostition, 0.2f, 24.0f));
 		car1Sound.Update();
@@ -324,9 +304,9 @@ int main()
 		
 
 
-		sceneOne.carModel2->setPosition(glm::vec3(-carPostition, 0.2f, 32.0f));
-		sceneOne.carModel2->setRotation(glm::vec3(0.0f, -1.57079632679f, 0.0f));
-		sceneOne.carModel2->setScale(glm::vec3(1.5f, 1.5f, 1.5f));
+		scene.carModel2->setPosition(glm::vec3(-carPostition, 0.2f, 32.0f));
+		scene.carModel2->setRotation(glm::vec3(0.0f, -1.57079632679f, 0.0f));
+		scene.carModel2->setScale(glm::vec3(1.5f, 1.5f, 1.5f));
 
 		car2Sound.setPosition(glm::vec3(-carPostition, 10.0f, 32.0f));
 		car2Sound.Update();
@@ -338,11 +318,11 @@ int main()
 		spotLight2.draw();
 
 
-		chickenSound.setPosition(sceneOne.chickenModel->getPosition());
+		chickenSound.setPosition(scene.chickenModel->getPosition());
 		chickenSound.Update();
 
 		//finaly, we render the scene as normal!
-		sceneOne.DisplayScene(shader);
+		scene.DisplayScene(shader, 1);
 		skybox.Draw(skyboxShader, camera, window.getHeight(), window.getWidth());
 		//---------------------------------------------------------------------------------
 
@@ -429,26 +409,6 @@ void DoMovement(double deltaTime, Inputs &input)
 		timeSolstice = 0;
 	}
 }
-
-//void KeyCallback(GLFWwindow *window, int key, int scancode, int action, int mode)
-//{
-//	if (GLFW_KEY_ESCAPE == key && GLFW_PRESS == action)
-//	{
-//		glfwSetWindowShouldClose(window, GL_TRUE);
-//	}
-//	// all available keys are assigned
-//	if (key >= 0 && key < 1024)
-//	{
-//		if (action == GLFW_PRESS)
-//		{
-//			keys[key] = true;
-//		}
-//		if (action == GLFW_RELEASE)
-//		{
-//			keys[key] = false;
-//		}
-//	}
-//}
 
 void MouseCallback(GLFWwindow* window, double xPos, double yPos)
 {

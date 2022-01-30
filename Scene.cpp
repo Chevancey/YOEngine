@@ -42,18 +42,19 @@ SetScene::SetScene()
 	char tmpe[] = "res/models/fence/gatefence.obj";
 	fenceModel = std::make_shared<GameObject>(tmpe);
 	//fenceModel = new Model(tmpe);
-
-	char tmpf[] = "res/models/street - Copy/street.obj";
-	streetModel = std::make_shared<Model>(tmpf);
-	
 	
 	char carPath[] = "res/models/car/free_car_001.obj";
 	carModel = std::make_shared<GameObject>(carPath);
-	//GameObject carModel(bruh);
-	//carModel = new GameObject(bruh);
-
-	//char bruh2[] = "res/models/car/free_car_001.obj";
 	carModel2 = std::make_shared<GameObject>(carPath);
+
+	char tmpf[] = "res/models/street - Copy/street.obj";
+	streetModel = std::make_shared<GameObject>(tmpf);
+	char streetlightpath [] = "res/models/streetlight/streetlight.obj";
+	streetlightModel = std::make_shared<GameObject>(streetlightpath);
+	street = -4;
+
+	//static light
+	//streetlightLight = new SpotLight;
 
 }
 
@@ -71,82 +72,75 @@ SetScene::~SetScene()
 }
 
 
-void SetScene::DisplayScene(Shader &shaderProgram)
+void SetScene::DisplayScene(Shader &shaderProgram, int sceneID)
 {
 	shaderProgram.Use();
-	// Here is where we render the objects in the scene.
-	carModel->draw(shaderProgram);
-	carModel2->draw(shaderProgram);
 
-	//barnModel->draw(shaderProgram);
-	//renderObj(shaderProgram, (*floorModel), glm::vec3(0.0f, 0.0f, 0.0f), glm::vec3(5.0f, 5.0f, 5.0f), glm::vec3(0.0f, 0.0f, 0.0f));
-	
-	//floorModel->draw();
-	//floorModel->setPosition(glm::vec3(0.0f, 0.0f, 0.0f));
-	//floorModel->setScale(glm::vec3(5.0f, 5.0f, 5.0f));
+	switch (sceneID) {
+	case 1:
+		carModel->draw(shaderProgram);
+		carModel2->draw(shaderProgram);
 
-	barnModel->draw(shaderProgram);
-	barnModel->setPosition(glm::vec3(20.0f, 0.0f, 0.0f));
-	barnModel->setScale(glm::vec3(0.01f, 0.01f, 0.01f));
+		barnModel->draw(shaderProgram);
+		barnModel->setPosition(glm::vec3(20.0f, 0.0f, 0.0f));
+		barnModel->setScale(glm::vec3(0.01f, 0.01f, 0.01f));
 
 
-	fenceModel->draw(shaderProgram);
-	fenceModel->setPosition(glm::vec3(25.0f, -0.1f, 4.0f));
-	fenceModel->setScale(glm::vec3(0.75f, 0.75f, 0.75f));
-	fenceModel->setRotation(glm::vec3(0.0f, -3.1415f, 0.0f));
+		fenceModel->draw(shaderProgram);
+		fenceModel->setPosition(glm::vec3(25.0f, -0.1f, 4.0f));
+		fenceModel->setScale(glm::vec3(0.75f, 0.75f, 0.75f));
+		fenceModel->setRotation(glm::vec3(0.0f, -3.1415f, 0.0f));
 
-	fenceModel->draw(shaderProgram);
-	fenceModel->setPosition(glm::vec3(glm::vec3(0.0f, -0.1f, 19.0f)));
-	fenceModel->setScale(glm::vec3(0.75f, 0.75f, 0.75f));
-	fenceModel->setRotation(glm::vec3(0.0f, 0.0f, 0.0f));
+		fenceModel->draw(shaderProgram);
+		fenceModel->setPosition(glm::vec3(glm::vec3(0.0f, -0.1f, 19.0f)));
+		fenceModel->setScale(glm::vec3(0.75f, 0.75f, 0.75f));
+		fenceModel->setRotation(glm::vec3(0.0f, 0.0f, 0.0f));
 
-	crateModel->draw(shaderProgram);
-	crateModel->setPosition(glm::vec3(20.0f, 0.0f, 15.0f));
-	crateModel->setScale(glm::vec3(1.0f, 1.0f, 1.0f));
+		crateModel->draw(shaderProgram);
+		crateModel->setPosition(glm::vec3(20.0f, 0.0f, 15.0f));
+		crateModel->setScale(glm::vec3(1.0f, 1.0f, 1.0f));
 
-	crateModel->draw(shaderProgram);
-	crateModel->setPosition(glm::vec3(20.1f, 0.95f, 15.1f));
-	crateModel->setScale(glm::vec3(1.0f, 1.0f, 1.0f));
+		crateModel->draw(shaderProgram);
+		crateModel->setPosition(glm::vec3(20.1f, 0.95f, 15.1f));
+		crateModel->setScale(glm::vec3(1.0f, 1.0f, 1.0f));
 
-	crateModel->draw(shaderProgram);
-	crateModel->setPosition(glm::vec3(20.1f, 0.95f, 15.1f));
-	crateModel->setScale(glm::vec3(1.0f, 1.0f, 1.0f));
+		crateModel->draw(shaderProgram);
+		crateModel->setPosition(glm::vec3(20.1f, 0.95f, 15.1f));
+		crateModel->setScale(glm::vec3(1.0f, 1.0f, 1.0f));
 
-	chickenModel->draw(shaderProgram);
-	chickenModel->setPosition(glm::vec3(5.0f, 0.0f, 7.0f));
-	chickenModel->setScale(glm::vec3(0.01f, 0.01f, 0.01f));
+		chickenModel->draw(shaderProgram);
+		chickenModel->setPosition(glm::vec3(5.0f, 0.0f, 7.0f));
+		chickenModel->setScale(glm::vec3(0.01f, 0.01f, 0.01f));
 
-	//renderObj(shaderProgram, (*barnModel), glm::vec3(20.0f, 0.0f, 0.0f), glm::vec3(0.01f, 0.01f, 0.01f), glm::vec3(0.0f, 0.0f, 0.0f));
-
-	//renderObj(shaderProgram, (*fenceModel), glm::vec3(25.0f, -0.1f, 4.0f), glm::vec3(0.75f, 0.75f, 0.75f), glm::vec3(0.0f, -3.1415f, 0.0f));
-
-	//renderObj(shaderProgram, (*fenceModel), glm::vec3(0.0f, -0.1f, 19.0f), glm::vec3(0.75f, 0.75f, 0.75f), glm::vec3(0.0f, 0.0f, 0.0f));
-
-	//renderObj(shaderProgram, (*crateModel), glm::vec3(20.0f, 0.0f, 15.0f), glm::vec3(1.0f, 1.0f, 1.0f), glm::vec3(0.0f, 0.0f, 0.0f));
-
-	//renderObj(shaderProgram, (*crateModel), glm::vec3(20.1f, 0.95f, 15.1f), glm::vec3(1.0f, 1.0f, 1.0f), glm::vec3(0.0f, 0.0f, 0.0f));
-
-	//renderObj(shaderProgram, (*chickenModel), glm::vec3(5.0f, 0.0f, 7.0f), glm::vec3(0.01f, 0.01f, 0.01f), glm::vec3(0.0f, 0.0f, 0.0f));
-
-	renderObj(shaderProgram, (*streetModel), glm::vec3(-38.50f * 2.0f, -0.2f, 25.0f), glm::vec3(20.0f, 20.0f, 20.0f), glm::vec3(0.0f, 0.0f, 0.0f));
-	renderObj(shaderProgram, (*streetModel), glm::vec3(-38.50f, -0.2f, 25.0f), glm::vec3(20.0f, 20.0f, 20.0f), glm::vec3(0.0f, 0.0f, 0.0f));
-	renderObj(shaderProgram, (*streetModel), glm::vec3(0.0f, -0.2f, 25.0f), glm::vec3(20.0f, 20.0f, 20.0f), glm::vec3(0.0f, 0.0f, 0.0f));
-	renderObj(shaderProgram, (*streetModel), glm::vec3(38.50f, -0.2f, 25.0f), glm::vec3(20.0f, 20.0f, 20.0f), glm::vec3(0.0f, 0.0f, 0.0f));
-	renderObj(shaderProgram, (*streetModel), glm::vec3(38.50f * 2, -0.2f, 25.0f), glm::vec3(20.0f, 20.0f, 20.0f), glm::vec3(0.0f, 0.0f, 0.0f));
-	renderObj(shaderProgram, (*streetModel), glm::vec3(38.50f * 3, -0.2f, 25.0f), glm::vec3(20.0f, 20.0f, 20.0f), glm::vec3(0.0f, 0.0f, 0.0f));
-	renderObj(shaderProgram, (*streetModel), glm::vec3(38.50f * 4, -0.2f, 25.0f), glm::vec3(20.0f, 20.0f, 20.0f), glm::vec3(0.0f, 0.0f, 0.0f));
-	
+		floorModel->draw(shaderProgram);
+		floorModel->setPosition(glm::vec3(0.0f, 0.0f, 20.0f));
+		floorModel->setScale(glm::vec3(250.0f, 250.0f, 250.0f));
+		floorModel->setRotation(glm::vec3(0.0f, 0.0f, 0.0f));
 
 
-	floorModel->draw(shaderProgram);
-	floorModel->setPosition(glm::vec3(0.0f, 0.0f, 20.0f));
-	floorModel->setScale(glm::vec3(250.0f,250.0f, 250.0f));
-	floorModel->setRotation(glm::vec3(0.0f, 0.0f, 0.0f));
+		for (int i = -4; i < 7; i++)
+		{
+			streetModel->draw(shaderProgram);
+			streetModel->setPosition(glm::vec3(38.50f * i, -0.2f, 25.0f));
+			streetModel->setScale(glm::vec3(20.0f, 20.0f, 20.0f));
 
-	//barnModel->draw();
-	//barnModel->setPosition(glm::vec3(20.0f, 0.0f, 0.0f));
-	//barnModel->setScale(glm::vec3(0.01f, 0.01f, 0.01f));
-	//barnModel->setRotation(glm::vec3(0.0f, 0.0f, 0.0f));
+		}
+
+		for(int i = -4; i < 7; i++) 
+		{
+			streetlightModel->draw(shaderProgram);
+			streetlightModel->setPosition(glm::vec3(38.50f * i, -0.2f, 37.0f));
+			streetlightModel->setScale(glm::vec3(2.0f, 2.0f, 2.0f));
+			//streetlightLight->draw();
+			//streetlightLight->setPosition(streetlightModel->getPosition()+glm::vec3(20.0f, 20.0f, 20.0f));
+			//streetlightLight->lamp();
+		}
+
+	//case 2:
+		
+	//case 3:
+		
+	}
 
 	glBindFramebuffer(GL_FRAMEBUFFER, 0);
 }

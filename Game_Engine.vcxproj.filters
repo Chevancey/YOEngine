@@ -20,16 +20,7 @@
     <ClCompile Include="main.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="ShadowMap.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="ShadowCubeMap.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
     <ClCompile Include="Scene.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="Lamp.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="Shader.cpp">
@@ -106,23 +97,8 @@
     <ClInclude Include="Shader.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Lamp.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="ShadowMap.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="lamp.vs">
-      <Filter>Shader</Filter>
-    </ClInclude>
     <ClInclude Include="model.vs">
       <Filter>Shader</Filter>
-    </ClInclude>
-    <ClInclude Include="lamp.frag">
-      <Filter>Shader</Filter>
-    </ClInclude>
-    <ClInclude Include="ShadowCubeMap.h">
-      <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Scene.h">
       <Filter>Header Files</Filter>
@@ -175,6 +151,9 @@
     <ClInclude Include="CollisionCheck.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="YoGameEngine.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="model.frag">
@@ -184,12 +163,6 @@
       <Filter>Shader</Filter>
     </None>
     <None Include="shadow.vs">
-      <Filter>Shader</Filter>
-    </None>
-    <None Include="DepthDebug.vs">
-      <Filter>Shader</Filter>
-    </None>
-    <None Include="DepthDebug.frag">
       <Filter>Shader</Filter>
     </None>
     <None Include="shadowCube.frag">
@@ -206,6 +179,9 @@
     </None>
     <None Include="skybox.frag">
       <Filter>Shader</Filter>
+    </None>
+    <None Include="ClassDiagram.cd">
+      <Filter>Header Files</Filter>
     </None>
   </ItemGroup>
 </Project>

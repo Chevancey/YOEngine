@@ -14,13 +14,7 @@ Inputs::Inputs(Window& window_, Camera& camera_)
 	currentWindow(&window_),
 	currentCamera(&camera_)
 {
-
-	//currentWindow = window_;
-	//width = currentWindow->getWidth();
-	//height = currentWindow->getHeight();
-
 	glfwSetKeyCallback(currentWindow->windowDef, KeyCallbackStatic);
-	//glfwSetCursorPosCallback(currentWindow->windowDef, MouseCallback);
 }
 
 Inputs::~Inputs()
