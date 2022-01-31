@@ -28,11 +28,13 @@ public:
 	std::shared_ptr<GameObject> carModel2;
 	std::shared_ptr<GameObject> paintingModel;
 	std::shared_ptr<GameObject> cityModel;
+	std::shared_ptr<GameObject> grassModel;
+	std::shared_ptr<GameObject> clockModel;
 	
-	//static Models
-	std::shared_ptr<GameObject> streetModel;
-	std::shared_ptr<GameObject> streetlightModel;
+
 
 private:
-	int street;
+	//repeated Models
+	std::shared_ptr<GameObject> streetModel;
+	std::shared_ptr<GameObject> streetlightModel;
 };

@@ -49,6 +49,14 @@ SetScene::SetScene()
 	char citypath[] = "res/models/city/city!.obj";
 	cityModel = std::make_shared<GameObject>(citypath);
 
+	char grasspath[] = "res/models/floor/woodsurface.obj";
+	grassModel = std::make_shared<GameObject>(grasspath);
+
+	char clockpath[] = "res/models/clock_tower/clock_obj.obj";
+	clockModel = std::make_shared<GameObject>(clockpath);
+
+
+
 	char carPath[] = "res/models/car/free_car_001.obj";
 	carModel = std::make_shared<GameObject>(carPath);
 	carModel2 = std::make_shared<GameObject>(carPath);
@@ -58,25 +66,10 @@ SetScene::SetScene()
 
 	char streetlightpath [] = "res/models/streetlight/streetlight.obj";
 	streetlightModel = std::make_shared<GameObject>(streetlightpath);
-	street = -4;
-
-	//static light
-	//streetlightLight = new SpotLight;
 
 }
 
-//SetScene::SetScene() {}
-
-SetScene::~SetScene() 
-{
-	//delete crateModel;
-	//delete barnModel;
-	//delete chickenModel;
-	//delete floorModel;
-	//delete fenceModel;
-	//delete treeModel;
-
-}
+SetScene::~SetScene() {}
 
 
 void SetScene::DisplayScene(Shader &shaderProgram, int sceneID)
@@ -146,11 +139,28 @@ void SetScene::DisplayScene(Shader &shaderProgram, int sceneID)
 
 	if (sceneID == 2) 
 	{
-		
 		cityModel->draw(shaderProgram);
-		cityModel->setPosition(glm::vec3(0.0f, 0.0f, 0.0f));
-		cityModel->setScale(glm::vec3(20.0f, 20.0f, 20.0f));
-	
+		cityModel->setPosition(glm::vec3(0.0f, -10.0f, 0.0f));
+		cityModel->setScale(glm::vec3(5.0f, 5.0f, 5.0f));
+		
+
+		chickenModel->draw(shaderProgram);
+		chickenModel->setPosition(glm::vec3(0.0f, 0.0f, 0.0f));
+		chickenModel->setScale(glm::vec3(0.01f, 0.01f, 0.01f));
+	}
+
+
+	if (sceneID == 3)
+	{
+		grassModel->draw(shaderProgram);
+		grassModel->setPosition(glm::vec3(0.0f, 0.0f, 0.0f));
+		grassModel->setScale(glm::vec3(5.0f, 5.0f, 5.0f));
+
+		clockModel->draw(shaderProgram);
+		clockModel->setPosition(glm::vec3(0.0f, -4.0f, 0.0f));
+		clockModel->setScale(glm::vec3(5.0f, 5.0f, 5.0f));
+
+		chickenModel->draw(shaderProgram);
 	}
 
 
