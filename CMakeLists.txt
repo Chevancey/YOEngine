@@ -1,4 +1,4 @@
-set(PROJECT_NAME Game_Engine)
+set(PROJECT_NAME YO-Engine)
 
 ################################################################################
 # Source groups
@@ -81,7 +81,7 @@ set(ALL_FILES
 add_executable(${PROJECT_NAME} ${ALL_FILES})
 
 use_props(${PROJECT_NAME} "${CMAKE_CONFIGURATION_TYPES}" "${DEFAULT_CXX_PROPS}")
-set(ROOT_NAMESPACE My3DGraphicsProgramming)
+set(ROOT_NAMESPACE YOEngine)
 
 set_target_properties(${PROJECT_NAME} PROPERTIES
     VS_GLOBAL_KEYWORD "Win32Proj"

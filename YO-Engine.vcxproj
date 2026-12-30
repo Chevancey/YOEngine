@@ -22,8 +22,8 @@
     <VCProjectVersion>15.0</VCProjectVersion>
     <ProjectGuid>{DDDA1B3D-3912-4B07-BF4C-83BD784FEE5E}</ProjectGuid>
     <Keyword>Win32Proj</Keyword>
-    <RootNamespace>My3DGraphicsProgramming</RootNamespace>
-    <ProjectName>Game_Engine</ProjectName>
+    <RootNamespace>YOEngine</RootNamespace>
+    <ProjectName>YO-Engine</ProjectName>
     <WindowsTargetPlatformVersion>10.0.19041.0</WindowsTargetPlatformVersion>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
