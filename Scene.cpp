@@ -2,7 +2,7 @@
 
 SetScene::SetScene()
 {
-	//char tmpa[] = "res/models/crate/box 01.obj";
+	//char tmpa[] = "res/models/original_crate/crate.obj";
 	//crateModel = std::make_shared<GameObject>(tmpa);
 	////crateModel = new Model(tmpa);
 
@@ -23,7 +23,7 @@ SetScene::SetScene()
 
 	//_____________________________________________________________
 
-	char tmpa[] = "res/models/crate/box 01.obj";
+	char tmpa[] = "res/models/original_crate/crate.obj";
 	crateModel = std::make_shared<GameObject>(tmpa);
 	//crateModel = new Model(tmpa);
 
