@@ -1,4 +1,4 @@
-set(PROJECT_NAME YO-Engine)
+set(PROJECT_NAME YOEngine)
 
 ################################################################################
 # Source groups
