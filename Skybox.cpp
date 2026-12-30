@@ -66,7 +66,8 @@ Skybox::~Skybox() {}
 
 void Skybox::Draw(Shader& shader, Camera& camera, int windowWidth, int windowHeight)
 {
-	glDepthFunc(GL_EQUAL);
+	glDepthFunc(GL_LEQUAL);
+	glDepthMask(GL_FALSE);
 	shader.Use();
 	glBindVertexArray(skyboxVAO);
 	glActiveTexture(GL_TEXTURE0);
@@ -74,6 +75,7 @@ void Skybox::Draw(Shader& shader, Camera& camera, int windowWidth, int windowHei
 	glDrawElements(GL_TRIANGLES, 36, GL_UNSIGNED_INT, 0);
 	glBindVertexArray(0);
 
+	glDepthMask(GL_TRUE);
 	glDepthFunc(GL_LESS);
 }
 
