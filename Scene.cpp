@@ -6,19 +6,19 @@ SetScene::SetScene()
 	//crateModel = std::make_shared<GameObject>(tmpa);
 	////crateModel = new Model(tmpa);
 
-	//char tmpb[] = "res/models/barn/Rbarn15.obj";
+	//char tmpb[] = "res/models/barn/model.obj";
 	//barnModel = std::make_shared<GameObject>(tmpb);
 	////barnModel = new Model(tmpb);
 
-	//char tmpc[] = "res/models/chicken/Chicky.obj";
+	//char tmpc[] = "res/models/chicken/model.obj";
 	//chickenModel = std::make_shared<GameObject>(tmpc);
 	////chickenModel = new Model(tmpc);
 
-	//char tmpd[] = "res/models/floor/woodsurface.obj";
+	//char tmpd[] = "res/models/grass/model.obj";
 	//floorModel = std::make_shared<GameObject>(tmpd);
 	////floorModel = new Model(tmpd);
 
-	//char tmpe[] = "res/models/fence/gatefence.obj";
+	//char tmpe[] = "res/models/fence/model.obj";
 	//fenceModel = std::make_shared<GameObject>(tmpe);
 
 	//_____________________________________________________________
@@ -27,44 +27,44 @@ SetScene::SetScene()
 	crateModel = std::make_shared<GameObject>(tmpa);
 	//crateModel = new Model(tmpa);
 
-	char tmpb[] = "res/models/barn/Rbarn15.obj";
+	char tmpb[] = "res/models/barn/model.obj";
 	barnModel = std::make_shared<GameObject>(tmpb);
 	//barnModel = new Model(tmpb);
 
-	char tmpc[] = "res/models/chicken/Chicky.obj";
+	char tmpc[] = "res/models/chicken/model.obj";
 	chickenModel = std::make_shared<GameObject>(tmpc);
 	//chickenModel = new Model(tmpc);
 
-	char tmpd[] = "res/models/floor/LandScape.obj";
+	char tmpd[] = "res/models/landscape/model.obj";
 	floorModel = std::make_shared<GameObject>(tmpd);
 	//floorModel = new GameObject(tmpd);
 
-	char tmpe[] = "res/models/fence/gatefence.obj";
+	char tmpe[] = "res/models/fence/model.obj";
 	fenceModel = std::make_shared<GameObject>(tmpe);
 	//fenceModel = new Model(tmpe);
 
-	char paintingpath[] = "res/models/painting/uploads_files_2547269_painting.obj";
+	char paintingpath[] = "res/models/painting/model.obj";
 	paintingModel = std::make_shared<GameObject>(paintingpath);	
-	
-	char citypath[] = "res/models/city/city!.obj";
+
+	char citypath[] = "res/models/city/model.obj";
 	cityModel = std::make_shared<GameObject>(citypath);
 
-	char grasspath[] = "res/models/floor/woodsurface.obj";
+	char grasspath[] = "res/models/grass/model.obj";
 	grassModel = std::make_shared<GameObject>(grasspath);
 
-	char clockpath[] = "res/models/clock_tower/clock_obj.obj";
+	char clockpath[] = "res/models/clock_tower/model.obj";
 	clockModel = std::make_shared<GameObject>(clockpath);
 
 
 
-	char carPath[] = "res/models/car/free_car_001.obj";
+	char carPath[] = "res/models/car/model.obj";
 	carModel = std::make_shared<GameObject>(carPath);
 	carModel2 = std::make_shared<GameObject>(carPath);
 
-	char tmpf[] = "res/models/street - Copy/street.obj";
+	char tmpf[] = "res/models/street/model.obj";
 	streetModel = std::make_shared<GameObject>(tmpf);
 
-	char streetlightpath [] = "res/models/streetlight/streetlight.obj";
+	char streetlightpath [] = "res/models/streetlight/model.obj";
 	streetlightModel = std::make_shared<GameObject>(streetlightpath);
 
 }
@@ -107,13 +107,14 @@ void SetScene::DisplayScene(Shader &shaderProgram, int sceneID)
 		crateModel->setScale(glm::vec3(1.0f, 1.0f, 1.0f));
 
 		chickenModel->draw(shaderProgram);
-		chickenModel->setPosition(glm::vec3(5.0f, 0.0f, 7.0f));
+		chickenModel->setPosition(glm::vec3(5.0f, -0.08f, 7.0f));
 		chickenModel->setScale(glm::vec3(0.01f, 0.01f, 0.01f));
 
-		paintingModel->draw(shaderProgram);
-		paintingModel->setPosition(glm::vec3(17.0f, 1.0f, 8.5f));
+		// Mount the back of the frame just outside the barn's rear wall (z = 9.4226).
+		paintingModel->setPosition(glm::vec3(17.0f, 1.0f, 9.4226f));
 		paintingModel->setScale(glm::vec3(1.0f, 1.0f, 1.0f));
 		paintingModel->setRotation(glm::vec3(0.0f, -1.57079632679f, 0.0f));
+		paintingModel->draw(shaderProgram);
 
 		floorModel->draw(shaderProgram);
 		floorModel->setPosition(glm::vec3(0.0f, 0.0f, 20.0f));
@@ -139,14 +140,22 @@ void SetScene::DisplayScene(Shader &shaderProgram, int sceneID)
 
 	if (sceneID == 2) 
 	{
-		cityModel->draw(shaderProgram);
 		cityModel->setPosition(glm::vec3(0.0f, -10.0f, 0.0f));
 		cityModel->setScale(glm::vec3(5.0f, 5.0f, 5.0f));
-		
+		cityModel->draw(shaderProgram);
 
-		chickenModel->draw(shaderProgram);
-		chickenModel->setPosition(glm::vec3(0.0f, 0.0f, 0.0f));
+		// First chicken stands on the central street, whose surface is at y = -9.
+		chickenModel->setPosition(glm::vec3(0.0f, -9.0f, 0.0f));
 		chickenModel->setScale(glm::vec3(0.01f, 0.01f, 0.01f));
+		chickenModel->setRotation(glm::vec3(0.0f, 0.0f, 0.0f));
+		chickenModel->draw(shaderProgram);
+
+
+		// The generated chimney cap is at y = -10 + 5 * 25 * 0.927 = 105.875.
+		chickenModel->setPosition(glm::vec3(10.5f, 105.875f, -35.0f));
+		chickenModel->setScale(glm::vec3(0.01f, 0.01f, 0.01f));
+		chickenModel->setRotation(glm::vec3(0.0f, 0.0f, 0.0f));
+		chickenModel->draw(shaderProgram);
 	}
 
 

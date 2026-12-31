@@ -65,7 +65,7 @@ int main()
 	SpotLight spotLight2;
 	//SpotLight streetlightLight1;
 
-	Skybox skybox1("res/skyboxes/night", ".jpg", skyboxShader);
+	Skybox skybox1("res/skyboxes/night", ".png", skyboxShader);
 	Skybox skybox2("res/skyboxes/green", ".png", skyboxShader);
 	// Game Sound specification ---------------------------------------------
 	// Sound Track
@@ -74,7 +74,7 @@ int main()
 	// Sound Effects
 	uint32_t sound1 = SoundEffect::get()->addSoundEffect("res/sound/car.wav");
 	uint32_t sound2 = SoundEffect::get()->addSoundEffect("res/sound/chicken.wav");
-	uint32_t sound3 = SoundEffect::get()->addSoundEffect("res/sound/chim-chiminy.wav");
+	uint32_t sound3 = SoundEffect::get()->addSoundEffect("res/sound/chime_effect.wav");
 	uint32_t sound4 = SoundEffect::get()->addSoundEffect("res/sound/clock-ticking.wav");
 
 
@@ -175,7 +175,7 @@ int main()
 		// Scene 1
 		if (sceneID == 1)
 		{
-			paintingCollider.center = glm::vec3(glm::vec3(scene.paintingModel->getPosition().x, scene.paintingModel->getPosition().y, (scene.paintingModel->getPosition().z) - 1.0f));
+			paintingCollider.center = glm::vec3(glm::vec3(scene.paintingModel->getPosition().x, scene.paintingModel->getPosition().y, (scene.paintingModel->getPosition().z) + 0.5f));
 			mySoundTrack.UpdateBufferStream();
 
 			if (ColliderCheck::get()->SphereToSphere(&cameraCollider, &paintingCollider))
@@ -281,8 +281,6 @@ int main()
 			chickenSound2.setPosition(scene.chickenModel->getPosition());
 			chickenSound2.Update();
 			
-			scene.chickenModel->draw(shader);
-			scene.chickenModel->setPosition(glm::vec3(8.0f, 105.0f, -35.0f));
 			paintingCollider.center = glm::vec3(8.0f, 100.0f, -35.0f);
 			paintingCollider.radious = 5.0f;
 

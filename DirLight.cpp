@@ -5,7 +5,7 @@ DirLight::DirLight(bool shadowsOn_, bool ifOn_, glm::vec3 position_, glm::vec3 d
 				   glm::vec3 ambient_) : shadowsOn(shadowsOn_)
 {
 
-	char tmpa[] = "res/models/lamp/uploads_files_2558223_Lightbulb.obj";
+	char tmpa[] = "res/models/lamp/model.obj";
 	lampModel = new GameObject(tmpa);
 
 	shader = new Shader("model.vs", "model.frag");

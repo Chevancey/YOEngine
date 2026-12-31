@@ -1,0 +1,7 @@
+newmtl green
+Ka 0.1 0.1 0.1
+Kd 1 1 1
+Ks 0.15 0.15 0.15
+Ns 16
+map_Kd green.png
+

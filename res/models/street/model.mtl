@@ -1,0 +1,21 @@
+newmtl asphalt
+Ka 0.1 0.1 0.1
+Kd 1 1 1
+Ks 0.15 0.15 0.15
+Ns 16
+map_Kd asphalt.png
+
+newmtl gray
+Ka 0.1 0.1 0.1
+Kd 1 1 1
+Ks 0.15 0.15 0.15
+Ns 16
+map_Kd gray.png
+
+newmtl line
+Ka 0.1 0.1 0.1
+Kd 1 1 1
+Ks 0.15 0.15 0.15
+Ns 16
+map_Kd line.png
+

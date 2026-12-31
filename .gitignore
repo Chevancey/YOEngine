@@ -1,0 +1,11 @@
+# Local dependencies and generated build output (not redistributed)
+/External Resources/
+/*.dll
+/*.pdb
+/*.exe
+/*.vcxproj.user
+/.vs/
+/build/
+/Debug/
+/Release/
+/vcpkg_installed/

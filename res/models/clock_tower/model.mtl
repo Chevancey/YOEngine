@@ -1,0 +1,35 @@
+newmtl brick
+Ka 0.1 0.1 0.1
+Kd 1 1 1
+Ks 0.15 0.15 0.15
+Ns 16
+map_Kd brick.png
+
+newmtl cream
+Ka 0.1 0.1 0.1
+Kd 1 1 1
+Ks 0.15 0.15 0.15
+Ns 16
+map_Kd cream.png
+
+newmtl dark
+Ka 0.1 0.1 0.1
+Kd 1 1 1
+Ks 0.15 0.15 0.15
+Ns 16
+map_Kd dark.png
+
+newmtl face
+Ka 0.1 0.1 0.1
+Kd 1 1 1
+Ks 0.15 0.15 0.15
+Ns 16
+map_Kd face.png
+
+newmtl roof
+Ka 0.1 0.1 0.1
+Kd 1 1 1
+Ks 0.15 0.15 0.15
+Ns 16
+map_Kd roof.png
+

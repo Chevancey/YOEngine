@@ -4,7 +4,7 @@ SpotLight::SpotLight(glm::vec3 position_, glm::vec3 direction_, float scale_,
 	glm::vec3 diffuse_, glm::vec3 specular_, glm::vec3 ambient_,
 	GLfloat constant_, GLfloat linear_, GLfloat quadratic_, GLfloat cutOff_, GLfloat outerCutOff_) 
 {
-	char tmpa[] = "res/models/lamp/uploads_files_2558223_Lightbulb.obj";
+	char tmpa[] = "res/models/lamp/model.obj";
 	lampModel = new GameObject(tmpa);
 
 	shader = new Shader("model.vs", "model.frag");

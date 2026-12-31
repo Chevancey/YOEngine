@@ -7,7 +7,7 @@ PointLight::PointLight(bool shadowsOn_, bool ifOn_, glm::vec3 position_, float s
 {
 	//shader = new Shader("model.vs", "model.frag");
 	//objCount = new ObjectCount;
-	char tmpa[] = "res/models/lamp/uploads_files_2558223_Lightbulb.obj";
+	char tmpa[] = "res/models/lamp/model.obj";
 	lampModel = new GameObject(tmpa);
 
 	shader = new Shader("model.vs", "model.frag");

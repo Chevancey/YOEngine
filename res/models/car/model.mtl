@@ -1,0 +1,42 @@
+newmtl blue
+Ka 0.1 0.1 0.1
+Kd 1 1 1
+Ks 0.15 0.15 0.15
+Ns 16
+map_Kd blue.png
+
+newmtl dark
+Ka 0.1 0.1 0.1
+Kd 1 1 1
+Ks 0.15 0.15 0.15
+Ns 16
+map_Kd dark.png
+
+newmtl glass
+Ka 0.1 0.1 0.1
+Kd 1 1 1
+Ks 0.15 0.15 0.15
+Ns 16
+map_Kd glass.png
+
+newmtl gray
+Ka 0.1 0.1 0.1
+Kd 1 1 1
+Ks 0.15 0.15 0.15
+Ns 16
+map_Kd gray.png
+
+newmtl red
+Ka 0.1 0.1 0.1
+Kd 1 1 1
+Ks 0.15 0.15 0.15
+Ns 16
+map_Kd red.png
+
+newmtl white
+Ka 0.1 0.1 0.1
+Kd 1 1 1
+Ks 0.15 0.15 0.15
+Ns 16
+map_Kd white.png
+

@@ -1,0 +1,49 @@
+newmtl asphalt
+Ka 0.1 0.1 0.1
+Kd 1 1 1
+Ks 0.15 0.15 0.15
+Ns 16
+map_Kd asphalt.png
+
+newmtl blue
+Ka 0.1 0.1 0.1
+Kd 1 1 1
+Ks 0.15 0.15 0.15
+Ns 16
+map_Kd blue.png
+
+newmtl brick
+Ka 0.1 0.1 0.1
+Kd 1 1 1
+Ks 0.15 0.15 0.15
+Ns 16
+map_Kd brick.png
+
+newmtl cream
+Ka 0.1 0.1 0.1
+Kd 1 1 1
+Ks 0.15 0.15 0.15
+Ns 16
+map_Kd cream.png
+
+newmtl glass
+Ka 0.1 0.1 0.1
+Kd 1 1 1
+Ks 0.15 0.15 0.15
+Ns 16
+map_Kd glass.png
+
+newmtl gray
+Ka 0.1 0.1 0.1
+Kd 1 1 1
+Ks 0.15 0.15 0.15
+Ns 16
+map_Kd gray.png
+
+newmtl roof
+Ka 0.1 0.1 0.1
+Kd 1 1 1
+Ks 0.15 0.15 0.15
+Ns 16
+map_Kd roof.png
+
